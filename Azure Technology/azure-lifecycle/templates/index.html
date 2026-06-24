@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Header -->
+<header class="header">
+  <div class="header-logo">
+    <svg viewBox="0 0 24 24" fill="white"><path d="M1 1h10.5v10.5H1V1zm12.5 0H24v10.5H13.5V1zM1 13.5h10.5V24H1V13.5zm12.5 0H24V24H13.5V13.5z" opacity="0.9"/></svg>
+    <h1>Azure <span>Lifecycle Manager</span></h1>
+  </div>
+  <div class="header-actions">
+    <a class="header-btn" href="/api/export" title="Export to CSV">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+      Export
+    </a>
+    <button class="header-btn" onclick="toggleTheme()" id="themeBtn" title="Toggle theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- Sidebar -->
+<nav class="sidebar" id="sidebar">
+  <div class="nav-section">
+    <div class="nav-label">Navigation</div>
+    <div class="nav-item active" data-view="dashboard" onclick="switchView('dashboard')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard
+    </div>
+    <div class="nav-item" data-view="catalog" onclick="switchView('catalog')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h6"/></svg>
+      Service Catalog
+    </div>
+    <div class="nav-item" data-view="timeline" onclick="switchView('timeline')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      Timeline View
+    </div>
+    <div class="nav-item" data-view="alerts" onclick="switchView('alerts')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
+      Alerts
+      <span class="nav-badge" id="alertBadge">0</span>
+    </div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Quick Filters</div>
+    <div class="nav-item" onclick="quickFilter('eol')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+      End of Life
+    </div>
+    <div class="nav-item" onclick="quickFilter('deprecated')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0zM12 9v4M12 17h.01"/></svg>
+      Deprecated
+    </div>
+    <div class="nav-item" onclick="quickFilter('critical')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v10l4.2 2.1"/><circle cx="12" cy="12" r="10"/></svg>
+      Critical Risk
+    </div>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<main class="main">
+  <!-- Dashboard View -->
+  <div class="view active" id="view-dashboard">
+    <div class="stats-grid" id="statsGrid"></div>
+    <div class="alerts-panel" id="dashAlerts">
+      <div class="alerts-header">
+        <h3>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg>
+          Upcoming Lifecycle Events
+        </h3>
+      </div>
+      <div id="alertsList"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div class="alerts-panel">
+        <div class="alerts-header"><h3>Services by Category</h3></div>
+        <div id="categoryBreakdown" style="padding:16px"></div>
+      </div>
+      <div class="alerts-panel">
+        <div class="alerts-header"><h3>Risk Distribution</h3></div>
+        <div id="riskBreakdown" style="padding:16px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Catalog View -->
+  <div class="view" id="view-catalog">
+    <div class="toolbar">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" id="searchInput" placeholder="Search services..." oninput="filterTable()">
+      </div>
+      <select class="filter-select" id="filterCategory" onchange="filterTable()">
+        <option value="">All Categories</option>
+      </select>
+      <select class="filter-select" id="filterStatus" onchange="filterTable()">
+        <option value="">All Statuses</option>
+        <option value="Preview">Preview</option>
+        <option value="GA">Generally Available</option>
+        <option value="Deprecated">Deprecated</option>
+        <option value="End of Life">End of Life</option>
+      </select>
+      <select class="filter-select" id="filterRisk" onchange="filterTable()">
+        <option value="">All Risk Levels</option>
+        <option value="Critical">Critical</option>
+        <option value="High">High</option>
+        <option value="Medium">Medium</option>
+        <option value="Low">Low</option>
+      </select>
+      <button class="btn" onclick="clearFilters()">Clear</button>
+    </div>
+    <div class="table-container">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th onclick="sortTable('name')">Service Name <span class="sort-icon">↕</span></th>
+              <th>Description</th>
+              <th onclick="sortTable('category')">Category <span class="sort-icon">↕</span></th>
+              <th onclick="sortTable('status')">Status <span class="sort-icon">↕</span></th>
+              <th onclick="sortTable('gaDate')">GA Date <span class="sort-icon">↕</span></th>
+              <th onclick="sortTable('eolDate')">End of Support <span class="sort-icon">↕</span></th>
+              <th onclick="sortTable('daysUntilEol')">Days to EOL <span class="sort-icon">↕</span></th>
+              <th onclick="sortTable('risk')">Risk <span class="sort-icon">↕</span></th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+      <div class="table-footer">
+        <span id="tableCount">0 services</span>
+        <span>Click a row for details</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Timeline View -->
+  <div class="view" id="view-timeline">
+    <div class="toolbar">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" id="timelineSearch" placeholder="Filter timeline..." oninput="renderTimeline()">
+      </div>
+      <select class="filter-select" id="timelineCategory" onchange="renderTimeline()">
+        <option value="">All Categories</option>
+      </select>
+    </div>
+    <div class="timeline-container" id="timelineContainer"></div>
+  </div>
+
+  <!-- Alerts View -->
+  <div class="view" id="view-alerts">
+    <div class="alerts-panel">
+      <div class="alerts-header">
+        <h3>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg>
+          All Lifecycle Alerts
+        </h3>
+      </div>
+      <div id="allAlertsList"></div>
+    </div>
+  </div>
+</main>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h2 id="modalTitle"></h2>
+        <div style="margin-top:4px" id="modalSubtitle"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+{% endblock %}
