@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/Cloud-Technology.iml" filepath="$PROJECT_DIR$/.idea/Cloud-Technology.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/cloud-technology.iml" filepath="$PROJECT_DIR$/.idea/cloud-technology.iml" />
     </modules>
   </component>
 </project>
