@@ -175,6 +175,8 @@ const LIMIT = 250000;
 const DEFAULT_SECTION = 'EVE-NG';
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let layout = (store => { try { const v = localStorage.getItem('labtime-layout'); return v === 'grid' ? 'grid' : 'list'; } catch (e) { return 'list'; } })();
+const REPO = 'ws360/LabTime', BRANCH = 'main';
+let staticMode = false;
 let db = null, user = null, canWrite = null, docs = [], loaded = false, loadErr = '', cat = 'All', view = 'home', edFor = null;
 
 const fmt = iso => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'}); };
@@ -217,7 +219,7 @@ function route() {
   renderHome();
 }
 function refresh() {
-  newBtn.hidden = !db || canWrite === false;
+  newBtn.hidden = !(staticMode || (db && canWrite !== false));
   if (view === 'editor' && edFor !== 'pending') return; // never clobber an open editor
   route();
 }
@@ -288,7 +290,7 @@ function renderHome() {
   let list = docs.filter(d => (cat === 'All' || d.category === cat) && (!q || d._hay.includes(q))).sort(byUpdated);
   let body = stateBlock();
   if (!body) {
-    if (!docs.length) body = `<div class="empty"><h2>No docs yet</h2><p>${canWrite === false ? 'Guides will show up here once they are published.' : 'Publish your first guide with New doc, or import a Markdown file from the editor.'}</p>${canWrite === false ? '' : '<p><a class="btn primary" href="#new">New doc</a></p>'}</div>`;
+    if (!docs.length) body = `<div class="empty"><h2>No docs yet</h2><p>${staticMode ? 'Add a Markdown file to content/ in the GitHub repo and it will show up here.' : canWrite === false ? 'Guides will show up here once they are published.' : 'Publish your first guide with New doc, or import a Markdown file from the editor.'}</p>${canWrite === false ? '' : '<p><a class="btn primary" href="#new">New doc</a></p>'}</div>`;
     else if (!list.length) body = `<div class="empty"><h2>No matches</h2><p>Nothing matches “${esc(qIn.value.trim())}”${cat !== 'All' ? ' in ' + esc(cat) : ''}. Try a command, an error message or a product name.</p></div>`;
     else if (q || cat !== 'All') body = `<div class="group"><div class="rows ${layout}">${list.map(rowHTML).join('')}</div></div>`;
     else body = sections().map(s => `<section class="group"><h2>${esc(s)}</h2><div class="rows ${layout}">${list.filter(d => d.section === s).map(rowHTML).join('')}</div></section>`).join('');
@@ -315,7 +317,7 @@ function renderDoc(id) {
       <h1>${esc(d.title)}</h1>
       <div class="meta"><span>Updated ${esc(fmt(d.updated))}</span>${d.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
       <div class="actions"><button class="btn sm" data-act="copymd">Copy as Markdown</button>
-        ${w ? `<a class="btn sm" href="#edit-${esc(d.id)}">Edit</a><button class="btn sm danger" data-act="del">Delete</button>` : ''}</div></header>
+        ${staticMode ? `<a class="btn sm" href="https://github.com/${REPO}/edit/${BRANCH}/content/${esc(d.id)}.md" target="_blank" rel="noopener noreferrer">Edit on GitHub</a>` : w ? `<a class="btn sm" href="#edit-${esc(d.id)}">Edit</a><button class="btn sm danger" data-act="del">Delete</button>` : ''}</div></header>
     <div class="dgrid"><article><div class="prose">${md(d.body)}</div></article>
       <aside class="toc" aria-label="On this page"><h2>On this page</h2><ol></ol></aside></div></div>`;
   decorate(app.querySelector('.prose'));
@@ -493,7 +495,12 @@ route();
   const timer = setTimeout(() => { if (!loaded) { loadErr = 'slow'; refresh(); } }, 10000);
   try { db = await use('db'); } catch (e) { db = null; }
   try { user = await use('user'); } catch (e) { user = null; }
-  if (user) { try { const c = await user.canEdit(); canWrite = (c === true || c === false) ? c : null; } catch (e) { canWrite = null; } }
+  if (user) {
+    let owner = null, edit = null;
+    try { owner = await user.isOwner(); } catch (e) {}
+    try { edit = await user.canEdit(); } catch (e) {}
+    canWrite = (owner === true || edit === true) ? true : (owner === false && edit === false) ? false : null;
+  }
   if (!db) {
     // Outside claude.ai (e.g. GitHub Pages): read-only library built from content/*.md
     try {
@@ -501,7 +508,12 @@ route();
       const arr = r.ok ? await r.json() : null;
       if (Array.isArray(arr)) {
         docs = arr.filter(o => o && typeof o.id === 'string').map(o => norm({id: o.id, exists: true, data: () => o})).filter(Boolean);
-        canWrite = false; clearTimeout(timer); loaded = true; loadErr = ''; refresh(); return;
+        canWrite = false; staticMode = true;
+        const today = new Date().toISOString().slice(0, 10) + 'T00:00:00Z';
+        const tpl = `---\ntitle: New guide title\nsection: EVE-NG\ncategory: LocalStack\ntags: [eve-ng]\nsummary: One line shown in the library.\ncreated: ${today}\nupdated: ${today}\n---\n\n## Overview\n\nWhat this guide fixes, in one or two sentences.\n`;
+        newBtn.href = `https://github.com/${REPO}/new/${BRANCH}/content?filename=new-guide.md&value=${encodeURIComponent(tpl)}`;
+        newBtn.target = '_blank'; newBtn.rel = 'noopener noreferrer'; newBtn.title = 'Opens GitHub: name the file, fill in the template, commit';
+        clearTimeout(timer); loaded = true; loadErr = ''; refresh(); return;
       }
     } catch (e) {}
     clearTimeout(timer); loadErr = 'nodb'; loaded = true; refresh(); return;
