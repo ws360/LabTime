@@ -18,7 +18,7 @@
  --bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e6f2ec);--mute:light-dark(#5a6168,#93ab9f);
  --rule:light-dark(#e3e7ea,#183126);--mist:light-dark(#eafaf2,#0c2018);--accent:light-dark(#007a47,#3fd597);
  --band:light-dark(#00a862,#0b3d27);--band-ink:light-dark(#03130b,#e6f2ec);--band-soft:light-dark(rgba(3,19,11,.72),rgba(230,242,236,.75));
- --code:light-dark(#0b0b10,#0e1f17);--marker:light-dark(#5fd4a3,#8fe9c3);--toc:light-dark(#8c949b,#a7bdb2);--code-ink:#e3efe8;--danger:light-dark(#b42318,#ff8a7a);--field:light-dark(#ffffff,#0a1a12)}
+ --code:light-dark(#0b0b10,#0e1f17);--marker:light-dark(#5fd4a3,#8fe9c3);--toc:light-dark(#8c949b,#a7bdb2);--side:light-dark(#f7f9f8,#0a1912);--code-ink:#e3efe8;--danger:light-dark(#b42318,#ff8a7a);--field:light-dark(#ffffff,#0a1a12)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:calc(var(--hdr,64px) + var(--sub,0px) + 16px)}
@@ -53,7 +53,7 @@ body.compact .hero h1{font-size:22px}
 body.compact .hero p{display:none}
 body.compact .chips{padding-top:10px}
 .dochead,.edhead{position:sticky;top:var(--hdr,64px);z-index:4;background:var(--bg);border-bottom:1px solid var(--rule)}
-.dochead{padding:24px 0 16px;margin-bottom:28px}
+.dochead{padding:4px 0 18px;margin-bottom:28px}
 .dochead .actions{border:0;padding:0}
 body.compact .dochead{padding-top:10px;padding-bottom:10px}
 body.compact .dochead h1{font-size:22px}
@@ -84,17 +84,42 @@ body.compact .dochead .actions{margin-top:8px}
 .tag{font-size:13px;padding:2px 8px;border-radius:6px;background:var(--mist);color:var(--ink)}
 .empty{padding:48px 0;color:var(--mute);max-width:56ch}
 .empty h2{color:var(--ink);font-size:26px;margin-bottom:8px}
-.docwrap{padding-block:0 72px}
-.crumbs{font-size:14px;color:var(--mute);margin-bottom:18px}
-.dgrid{display:grid;grid-template-columns:minmax(0,1080px) 260px;gap:56px;justify-content:space-between}
-.doc h1{font-size:clamp(32px,4.4vw,48px)}
+.docpage{display:grid;grid-template-columns:280px minmax(0,1fr) 272px;align-items:start}
+.sidenav{position:sticky;top:var(--hdr,64px);height:calc(100vh - var(--hdr,64px));overflow:auto;padding:20px 14px 48px;border-right:1px solid var(--rule);background:var(--side)}
+.sidenav select{width:100%;height:46px;border:1px solid var(--rule);border-radius:10px;padding:0 12px;background:var(--field);color:var(--ink);font:500 16px Inter,sans-serif;margin-bottom:16px;cursor:pointer}
+.sidenav a.home,.sidenav summary{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;cursor:pointer}
+.sidenav a.home svg,.sidenav summary svg{flex:none;color:var(--mute)}
+.sidenav details{margin-top:2px}
+.sidenav summary{list-style:none;justify-content:space-between}
+.sidenav summary span{display:flex;align-items:center;gap:10px}
+.sidenav summary::-webkit-details-marker{display:none}
+.sidenav summary::after{content:"";flex:none;width:7px;height:7px;margin-right:4px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(-45deg);transition:transform .15s}
+.sidenav details[open]>summary::after{transform:rotate(45deg)}
+.sidenav ul{list-style:none;margin:2px 0 10px 19px;padding:0 0 0 10px;border-left:1px solid var(--rule)}
+.sidenav li a{display:block;padding:7px 10px;border-radius:8px;color:var(--mute);text-decoration:none;font-size:15px;line-height:1.35}
+.sidenav a.home:hover,.sidenav summary:hover,.sidenav li a:hover{background:var(--mist);color:var(--ink)}
+.sidenav li a[aria-current=page]{color:var(--accent);font-weight:600;background:var(--mist)}
+.docmain{padding:26px clamp(20px,4vw,64px) 88px}
+.docmain>*{max-width:920px}
+.crumbs{font-size:14px;color:var(--mute);margin-bottom:22px;display:flex;flex-wrap:wrap;gap:6px}
+.crumbs a{color:var(--accent);text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.crumbs span[aria-current]{color:var(--ink);font-weight:500}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.doc h1{font-size:clamp(32px,4vw,52px)}
+.menu{position:relative;flex:none;margin-top:8px}
+.menu .list{position:absolute;right:0;top:calc(100% + 6px);min-width:220px;background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:6px;box-shadow:0 14px 34px rgba(0,0,0,.2);z-index:7}
+.menu .list a,.menu .list button{display:flex;width:100%;align-items:center;gap:10px;min-height:40px;padding:8px 12px;border:0;border-radius:8px;background:none;text-decoration:none;color:var(--ink);font-size:15px;text-align:left}
+.menu .list a:hover,.menu .list button:hover{background:var(--mist)}
+.menu .list .danger{color:var(--danger)}
+.rail{position:sticky;top:var(--hdr,64px);height:calc(100vh - var(--hdr,64px));overflow:auto;padding:26px 18px 40px;border-left:1px solid var(--rule)}
 .meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--mute);font-size:14px;margin:14px 0 18px}
 .actions{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:22px;border-bottom:1px solid var(--rule)}
-.toc{position:sticky;top:calc(var(--hdr,64px) + var(--sub,0px) + 20px);align-self:start;font-size:14px;max-height:calc(100vh - var(--hdr,64px) - var(--sub,0px) - 40px);overflow:auto;font-size:16px}
-.toc h2{font:600 17px "Space Grotesk",Inter,sans-serif;color:var(--toc);margin-bottom:12px}
+.toc{font-size:15px}
+.toc h2{display:flex;align-items:center;gap:8px;font:600 17px "Space Grotesk",Inter,sans-serif;color:var(--toc);margin-bottom:10px}
+.toc .totop{display:block;background:none;border:0;padding:6px 0 10px;color:var(--accent);font-size:15px;font-weight:500}
 .toc ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--rule)}
-.toc button{display:block;width:100%;text-align:left;background:none;border:0;padding:7px 0 7px 16px;color:var(--toc);min-height:36px;font-size:16px;line-height:1.4}
-.toc button.sub{padding-left:28px}
+.toc ol button{display:block;width:100%;text-align:left;background:none;border:0;padding:6px 0 6px 16px;color:var(--toc);min-height:34px;font-size:15px;line-height:1.4}
+.toc ol button.sub{padding-left:32px;font-size:14px}
 .toc li{position:relative}
 .toc button:hover{color:var(--accent)}
 .toc button.active{color:var(--ink);font-weight:600}
@@ -149,7 +174,9 @@ body.compact .edhead h1{font-size:22px}
 body.compact .hero-art{display:none}
 @media(max-width:900px){.hero-art{display:none}}
 @media(max-width:1000px){.panes{grid-template-columns:minmax(0,1fr)}#body{min-height:380px}}
-@media(max-width:900px){.dgrid{grid-template-columns:minmax(0,1fr)}.toc{display:none}}
+@media(max-width:1200px){.docpage{grid-template-columns:260px minmax(0,1fr)}.rail{display:none}}
+@media(max-width:900px){.docpage{grid-template-columns:minmax(0,1fr)}.sidenav{display:none}}
+@media(max-width:600px){.titlerow{flex-direction:column;gap:4px}.menu{margin-top:0}}
 @media(max-width:600px){.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.chip{flex:none}.fields{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.row .when{text-align:left}.search kbd{display:none}.prose{font-size:16px}}
 @media(prefers-reduced-motion:no-preference){.row,.chip,.toc button{transition:background .15s,color .15s}.hero h1,.dochead h1,.edhead h1{transition:font-size .15s}}
 </style>
@@ -250,8 +277,9 @@ const onScroll = () => {
 let spyFrame = 0;
 function spy() {
   const toc = app.querySelector('.toc');
-  if (view !== 'doc' || !toc || toc.hidden) return;
-  const hs = [...app.querySelectorAll('.prose h2, .prose h3')], btns = [...toc.querySelectorAll('button')];
+  if (view !== 'doc' || !toc || toc.parentElement.hidden) return;
+  const scroller = toc.closest('.rail') || toc;
+  const hs = [...app.querySelectorAll('.prose h2, .prose h3')], btns = [...toc.querySelectorAll('ol button')];
   if (!hs.length) return;
   const line = topBar.offsetHeight + (app.querySelector('.dochead')?.offsetHeight || 0) + 32;
   let idx = 0;
@@ -259,8 +287,8 @@ function spy() {
   if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) idx = hs.length - 1;
   btns.forEach((b, i) => { const on = i === idx; b.classList.toggle('active', on); if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
   const li = btns[idx] && btns[idx].parentElement;
-  if (li && toc.scrollHeight > toc.clientHeight && (li.offsetTop < toc.scrollTop + 40 || li.offsetTop > toc.scrollTop + toc.clientHeight - 40))
-    toc.scrollTop = li.offsetTop - toc.clientHeight / 2;
+  if (li && scroller.scrollHeight > scroller.clientHeight && (li.offsetTop < scroller.scrollTop + 40 || li.offsetTop > scroller.scrollTop + scroller.clientHeight - 40))
+    scroller.scrollTop = li.offsetTop - scroller.clientHeight / 2;
 }
 addEventListener('scroll', () => { onScroll(); if (!spyFrame) spyFrame = requestAnimationFrame(() => { spyFrame = 0; spy(); }); }, {passive: true});
 addEventListener('resize', spy);
@@ -307,26 +335,50 @@ function renderHome() {
   <div class="hero-art" aria-hidden="true"><i></i></div></div></section><div class="wrap list">${body}</div>`;
 }
 
+const ICON = {
+  home: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>',
+  folder: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
+  chev: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+  edit: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
+  trash: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',
+  list: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>'
+};
+let navSection = null;
+function sideNav(cur) {
+  const secs = sections(), sec = navSection && secs.includes(navSection) ? navSection : cur.section;
+  const inSec = docs.filter(x => x.section === sec);
+  const cs = [...new Set(inSec.map(x => x.category))].sort((a, b) => a.localeCompare(b));
+  return `<nav class="sidenav" aria-label="Guides">
+    <select data-act="navsec" aria-label="Section">${secs.map(s => `<option value="${esc(s)}"${s === sec ? ' selected' : ''}>${esc(s)}</option>`).join('')}</select>
+    <a class="home" href="#">${ICON.home}All guides</a>
+    ${cs.map(c => `<details open><summary><span>${ICON.folder}${esc(c)}</span></summary><ul>${inSec.filter(x => x.category === c).sort((a, b) => a.title.localeCompare(b.title)).map(x => `<li><a href="#doc-${esc(x.id)}"${x.id === cur.id ? ' aria-current="page"' : ''}>${esc(x.title)}</a></li>`).join('')}</ul></details>`).join('')}
+  </nav>`;
+}
 function renderDoc(id) {
   view = 'doc';
   const d = docs.find(x => x.id === id);
   if (!d) { app.innerHTML = `<div class="wrap">${stateBlock() || `<div class="empty"><h2>Doc not found</h2><p>It may have been renamed or deleted. <a href="#">Back to all docs</a></p></div>`}</div>`; return; }
   document.title = d.title + ' · LabTime Docs';
   const w = canWrite !== false && db;
-  app.innerHTML = `<div class="wrap docwrap"><header class="dochead doc"><nav class="crumbs"><a href="#">All docs</a> / ${esc(d.section)} / ${esc(d.category)}</nav>
-      <h1>${esc(d.title)}</h1>
-      <div class="meta"><span>Updated ${esc(fmt(d.updated))}</span>${d.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
-      <div class="actions"><button class="btn sm" data-act="copymd">Copy as Markdown</button>
-        ${staticMode ? `<a class="btn sm" href="https://github.com/${REPO}/edit/${BRANCH}/content/${esc(d.id)}.md" target="_blank" rel="noopener noreferrer">Edit on GitHub</a>` : w ? `<a class="btn sm" href="#edit-${esc(d.id)}">Edit</a><button class="btn sm danger" data-act="del">Delete</button>` : ''}</div></header>
-    <div class="dgrid"><article><div class="prose">${md(d.body)}</div></article>
-      <aside class="toc" aria-label="On this page"><h2>On this page</h2><ol></ol></aside></div></div>`;
+  const menuItems = `<button type="button" data-act="copymd">${ICON.copy}Copy as Markdown</button>` +
+    (staticMode ? `<a href="https://github.com/${REPO}/edit/${BRANCH}/content/${esc(d.id)}.md" target="_blank" rel="noopener noreferrer">${ICON.edit}Edit on GitHub</a>`
+      : w ? `<a href="#edit-${esc(d.id)}">${ICON.edit}Edit</a><button type="button" class="danger" data-act="del">${ICON.trash}Delete</button>` : '');
+  app.innerHTML = `<div class="docpage">${sideNav(d)}
+    <main class="docmain"><header class="dochead doc">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#">Home</a><span>/</span><a href="#" data-gocat="All">${esc(d.section)}</a><span>/</span><a href="#" data-gocat="${esc(d.category)}">${esc(d.category)}</a><span>/</span><span aria-current="page">${esc(d.title)}</span></nav>
+      <div class="titlerow"><h1>${esc(d.title)}</h1>
+        <div class="menu"><button class="btn sm" type="button" data-act="menu" aria-haspopup="true" aria-expanded="false">${ICON.copy}Copy page${ICON.chev}</button><div class="list" role="menu" hidden>${menuItems}</div></div></div>
+      <div class="meta"><span>Updated ${esc(fmt(d.updated))}</span>${d.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div></header>
+      <article><div class="prose">${md(d.body)}</div></article></main>
+    <aside class="rail"><div class="toc" aria-label="On this page"><h2>${ICON.list}On this page</h2><button type="button" class="totop" data-act="totop">Back to top</button><ol></ol></div></aside></div>`;
   decorate(app.querySelector('.prose'));
   const hs = [...app.querySelectorAll('.prose h2, .prose h3')];
   const toc = app.querySelector('.toc');
   hs.forEach((h, i) => { h.id = 'sec-' + i; });
   toc.querySelector('ol').innerHTML = hs.map((h, i) => `<li><button class="${h.tagName === 'H3' ? 'sub' : ''}" data-to="sec-${i}"></button></li>`).join('');
-  toc.querySelectorAll('button').forEach((b, i) => { b.textContent = hs[i].textContent; });
-  toc.hidden = hs.length < 2;
+  toc.querySelectorAll('ol button').forEach((b, i) => { b.textContent = hs[i].textContent; });
+  toc.parentElement.hidden = hs.length < 2;
   spy();
 }
 
@@ -446,12 +498,17 @@ function confirmDelete(d) {
 }
 
 app.addEventListener('click', e => {
+  const gocat = e.target.closest('[data-gocat]');
+  if (gocat) { e.preventDefault(); cat = gocat.dataset.gocat; qIn.value = ''; document.title = 'LabTime Docs'; go(''); return; }
+  const menuBtn = e.target.closest('[data-act="menu"]');
+  if (menuBtn) { const list = menuBtn.nextElementSibling, open = list.hidden; list.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open)); return; }
+  if (e.target.closest('[data-act="totop"]')) { scrollTo({top: 0, behavior: reduced ? 'auto' : 'smooth'}); return; }
   const lay = e.target.closest('[data-layout]');
   if (lay) { layout = lay.dataset.layout; try { localStorage.setItem('labtime-layout', layout); } catch (err) {} renderHome(); return; }
   const chip = e.target.closest('[data-cat]');
   if (chip) { cat = chip.dataset.cat; renderHome(); return; }
   const to = e.target.closest('[data-to]');
-  if (to) { document.getElementById(to.dataset.to)?.scrollIntoView({behavior: reduced ? 'auto' : 'smooth'}); app.querySelectorAll('.toc button').forEach(b => b.classList.toggle('active', b === to)); return; }
+  if (to) { document.getElementById(to.dataset.to)?.scrollIntoView({behavior: reduced ? 'auto' : 'smooth'}); app.querySelectorAll('.toc ol button').forEach(b => b.classList.toggle('active', b === to)); return; }
   const actEl = e.target.closest('[data-act]'), act = actEl?.dataset.act;
   const cur = docs.find(x => x.id === decodeURIComponent(location.hash.slice(5)));
   if (act === 'copycode') { const pre = actEl.closest('.code').querySelector('pre'); copyText(pre.innerText.replace(/\n$/, ''), actEl); }
@@ -469,6 +526,10 @@ app.addEventListener('click', e => {
   }
 });
 
+const closeMenus = () => app.querySelectorAll('.menu .list').forEach(l => { if (!l.hidden) { l.hidden = true; l.previousElementSibling.setAttribute('aria-expanded', 'false'); } });
+document.addEventListener('click', e => { if (!e.target.closest('.menu') || e.target.closest('.menu .list')) closeMenus(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenus(); });
+app.addEventListener('change', e => { if (e.target.matches('[data-act="navsec"]')) { navSection = e.target.value; const cur = docs.find(x => x.id === decodeURIComponent(location.hash.slice(5))); const nav = app.querySelector('.sidenav'); if (cur && nav) nav.outerHTML = sideNav(cur); } });
 qIn.addEventListener('input', () => { if (view !== 'home') { cat = 'All'; go(''); } else renderHome(); });
 document.addEventListener('keydown', e => {
   if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); qIn.focus(); }
