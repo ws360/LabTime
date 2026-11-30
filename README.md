@@ -1,35 +1,33 @@
 <p align="center"><img src="assets/labtime-logo.svg" alt="LabTime" width="320"></p>
 
-# LabTime Docs
+# LabTime
 
-Runbooks and fixes from the LabTime lab (EVE-NG Pro on bare metal): searchable guides with copy-ready commands.
+Runbooks and fixes from an EVE-NG Pro home lab: what broke, why, and the exact commands that fixed it. Every guide is tested on real hardware, with the error messages written out so you can search for them.
 
-- **Live site:** published from this repo to GitHub Pages by `.github/workflows/pages.yml` (read-only).
-- **Editable copy:** the same page runs as a Claude artifact, where docs are written and published in the browser editor.
+**[Browse the guides on the site](https://ws360.github.io/LabTime/)** · [Add a guide](#add-a-guide)
 
-## Layout
+## Guides
 
-| Path | What it is |
-| --- | --- |
-| `index.html` | The whole site: library, doc view, editor. One self-contained page. |
-| `content/*.md` | One guide per file. The file name is the doc's address (`#doc-<name>`). |
-| `content/docs.json` | Generated from `content/*.md`. The page reads it when it runs outside claude.ai. |
-| `tools/build_docs.py` | Builds `content/docs.json`. The Pages workflow runs it on every push. |
-| `scripts/fix-localstack-images.sh` | Rebuilds LocalStack images so they start as EVE-NG Pro Docker nodes. |
-| `assets/` | LabTime icon and logo (SVG, 512px PNG). |
-| `labtime-1.png` | Illustration in the library's green band. |
+<!-- guides:start -->
+### EVE-NG
+
+**LocalStack**
+
+- [Running LocalStack on EVE-NG Pro (Docker nodes)](content/localstack-on-eve-ng-pro.md) — Fix "Failed to start node (12)" and license exit code 55 so LocalStack images run as EVE-NG Pro Docker nodes. · [Read on the site](https://ws360.github.io/LabTime/#doc-localstack-on-eve-ng-pro)  
+  `localstack` `docker` `eve-ng-pro` `aws` `azure` `snowflake`
+<!-- guides:end -->
 
 ## Add a guide
 
-1. Create `content/<short-name>.md` (lowercase letters, digits, hyphens):
+1. Create `content/<short-name>.md` (lowercase letters, digits, hyphens). The file name becomes the guide's address on the site (`#doc-<short-name>`).
 
    ```markdown
    ---
    title: Running LocalStack on EVE-NG Pro (Docker nodes)
-   section: EVE-NG        # group heading in the library
-   category: LocalStack   # tab in the library
+   section: EVE-NG        # platform: group heading on the site and in this README
+   category: LocalStack   # topic: tab on the site, sub-heading in this README
    tags: [localstack, docker]
-   summary: One line shown in the library.
+   summary: One line shown on the site and in this README.
    created: 2026-11-30T07:20:00Z
    updated: 2026-11-30T08:05:00Z
    ---
@@ -38,15 +36,31 @@ Runbooks and fixes from the LabTime lab (EVE-NG Pro on bare metal): searchable g
    ...
    ```
 
-2. Optional local check: `python3 tools/build_docs.py`, then serve the folder (`python3 -m http.server`) and open http://localhost:8000.
-3. Commit and push to `main`. The workflow rebuilds `docs.json` and redeploys the site.
+2. Commit and push to `main` (or add the file in GitHub's web editor). The workflow rebuilds the site **and this README's guide list** automatically.
+3. Optional local preview: `python3 tools/build_docs.py`, then `python3 -m http.server` and open http://localhost:8000.
 
-A guide written in the Claude editor can be moved here with **Copy as Markdown**: paste it into a new file, move the `# Title` line into the front matter, and add the other fields.
+A guide written in the Claude editor moves over with **Copy as Markdown**: paste it into a new file, move the `# Title` line into the front matter, and add the other fields.
 
-## Enable GitHub Pages (one time)
+When a guide covers a new subject, also add it to the repo's **About** description and **Topics** (⚙️ next to About), so the repo shows up in GitHub searches for that subject.
 
-Repo **Settings → Pages → Build and deployment → Source: GitHub Actions**. The site then publishes at `https://ws360.github.io/LabTime/`.
+## Layout
+
+| Path | What it is |
+| --- | --- |
+| `index.html` | The whole site: library, guide view, editor. One self-contained page. |
+| `content/*.md` | One guide per file. |
+| `content/docs.json` | Generated from `content/*.md`; the site reads it when it runs outside claude.ai. |
+| `tools/build_docs.py` | Builds `content/docs.json` and the guide list above. |
+| `scripts/` | Scripts the guides use, e.g. `fix-localstack-images.sh`. |
+| `assets/` | LabTime icon and logo (SVG, 512px PNG). |
+| `labtime-1.png` | Illustration in the site's green band. |
+
+## Publishing
+
+`.github/workflows/pages.yml` runs on every push to `main`: it rebuilds `docs.json` and this README's guide list (committing them back if they changed), then deploys the site to GitHub Pages.
+
+One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**. The site publishes at `https://ws360.github.io/LabTime/`.
 
 ## Secrets
 
-This repo is public. Never commit a LocalStack auth token or any other credential: the guides and script use the placeholder `ls-YOUR-TOKEN`, and the script takes the real token as a command-line argument.
+This repo is public. Never commit an auth token, password or other credential. Guides and scripts use placeholders such as `ls-YOUR-TOKEN`, and scripts take real values as command-line arguments.

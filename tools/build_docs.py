@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build content/docs.json from the Markdown files in content/.
+"""Build content/docs.json and the README guide list from the Markdown files in content/.
 
 Each doc is one file, content/<id>.md, where <id> becomes its address (#doc-<id>).
 Front matter between --- lines sets the metadata:
@@ -63,10 +63,55 @@ def parse(path: Path) -> dict:
     return doc
 
 
+README = ROOT / "README.md"
+SITE_URL = "https://ws360.github.io/LabTime/"
+START, END = "<!-- guides:start -->", "<!-- guides:end -->"
+
+
+def guides_markdown(docs: list) -> str:
+    """The README's guide list: grouped by section, then category, newest first."""
+    if not docs:
+        return "_No guides yet._"
+    out = []
+    for section in sorted({d["section"] for d in docs}, key=str.lower):
+        out.append(f"### {section}\n")
+        in_section = [d for d in docs if d["section"] == section]
+        for category in sorted({d["category"] for d in in_section}, key=str.lower):
+            out.append(f"**{category}**\n")
+            for d in sorted((d for d in in_section if d["category"] == category),
+                            key=lambda d: d["updated"], reverse=True):
+                line = f"- [{d['title']}](content/{d['id']}.md)"
+                if d["summary"]:
+                    line += f" — {d['summary']}"
+                line += f" · [Read on the site]({SITE_URL}#doc-{d['id']})"
+                if d["tags"]:
+                    line += "  \n  " + " ".join(f"`{t}`" for t in d["tags"])
+                out.append(line)
+            out.append("")
+    return "\n".join(out).rstrip()
+
+
+def update_readme(docs: list) -> bool:
+    if not README.exists():
+        return False
+    text = README.read_text(encoding="utf-8")
+    if START not in text or END not in text:
+        print("README.md has no guide markers; skipped")
+        return False
+    head, rest = text.split(START, 1)
+    _, tail = rest.split(END, 1)
+    new = f"{head}{START}\n{guides_markdown(docs)}\n{END}{tail}"
+    if new != text:
+        README.write_text(new, encoding="utf-8")
+        return True
+    return False
+
+
 def main() -> int:
     docs = [parse(p) for p in sorted(CONTENT.glob("*.md"))]
     OUT.write_text(json.dumps(docs, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"Wrote {OUT.relative_to(ROOT)} with {len(docs)} doc(s)")
+    print("README.md guide list " + ("updated" if update_readme(docs) else "unchanged"))
     return 0
 
 
