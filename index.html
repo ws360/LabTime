@@ -89,6 +89,7 @@ body.compact .dochead .actions{margin-top:8px}
 .dgrid{display:grid;grid-template-columns:minmax(0,1080px) 260px;gap:56px;justify-content:space-between}
 .doc h1{font-size:clamp(32px,4.4vw,48px)}
 .meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--mute);font-size:14px;margin:14px 0 18px}
+.updated{margin:48px 0 0;padding-top:16px;border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
 .actions{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:22px;border-bottom:1px solid var(--rule)}
 .toc{position:sticky;top:calc(var(--hdr,64px) + var(--sub,0px) + 20px);align-self:start;font-size:14px;max-height:calc(100vh - var(--hdr,64px) - var(--sub,0px) - 40px);overflow:auto;font-size:16px}
 .toc h2{font:600 17px "Space Grotesk",Inter,sans-serif;color:var(--toc);margin-bottom:12px}
@@ -313,10 +314,10 @@ function renderDoc(id) {
   const w = canWrite !== false && db;
   app.innerHTML = `<div class="wrap docwrap"><header class="dochead doc"><nav class="crumbs"><a href="#">All docs</a> / ${esc(d.section)} / ${esc(d.category)}</nav>
       <h1>${esc(d.title)}</h1>
-      <div class="meta"><span>Updated ${esc(fmt(d.updated))}</span>${d.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+      ${d.tags.length ? `<div class="meta">${d.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}
       <div class="actions"><button class="btn sm" data-act="copymd">Copy as Markdown</button>
         ${w ? `<a class="btn sm" href="#edit-${esc(d.id)}">Edit</a><button class="btn sm danger" data-act="del">Delete</button>` : ''}</div></header>
-    <div class="dgrid"><article><div class="prose">${md(d.body)}</div></article>
+    <div class="dgrid"><article><div class="prose">${md(d.body)}</div>${fmt(d.updated) ? `<p class="updated">Last updated ${esc(fmt(d.updated))}</p>` : ''}</article>
       <aside class="toc" aria-label="On this page"><h2>On this page</h2><ol></ol></aside></div></div>`;
   decorate(app.querySelector('.prose'));
   const hs = [...app.querySelectorAll('.prose h2, .prose h3')];
