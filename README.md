@@ -1,4 +1,10 @@
-<p align="center"><img src="assets/labtime-logo.svg" alt="LabTime" width="320"></p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/labtime-logo-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/labtime-logo.svg">
+    <img src="assets/labtime-logo.svg" alt="LabTime" width="320">
+  </picture>
+</p>
 
 # LabTime
 
@@ -52,7 +58,7 @@ When a guide covers a new subject, also add it to the repo's **About** descripti
 | `content/docs.json` | Generated from `content/*.md`; the site reads it when it runs outside claude.ai. |
 | `tools/build_docs.py` | Builds `content/docs.json` and the guide list above. |
 | `scripts/` | Scripts the guides use, e.g. `fix-localstack-images.sh`. |
-| `assets/` | LabTime icon and logo (SVG, 512px PNG). |
+| `assets/` | LabTime icon (SVG, 512px PNG) and logo: `labtime-logo.svg` (dark text, light backgrounds) and `labtime-logo-dark.svg` (white text, dark backgrounds). |
 | `labtime-1.png` | Illustration in the site's green band. |
 
 ## Publishing
