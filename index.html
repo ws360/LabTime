@@ -189,7 +189,16 @@ body.compact .hero-art{display:none}
 .navlink{height:44px;padding:0 14px;border-radius:10px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:500}
 .navlink:hover{background:var(--mist)}
 .navlink[aria-current=page]{color:var(--accent)}
-.welcome{background:var(--band);color:var(--band-ink);overflow:hidden}
+.welcome{background:var(--band);color:var(--band-ink);overflow:hidden;position:sticky;top:var(--hdr,64px);z-index:4}
+/* Frozen band: once scrolled, shrink to the title and a one-line stats row, like the library band */
+body.compact .welcome .wrap{padding-block:12px 12px}
+body.compact .welcome .eyebrow,body.compact .welcome .lede,body.compact .welcome .cta,body.compact .w-art{display:none}
+body.compact .welcome h1{font-size:22px;max-width:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.compact .w-text{max-width:none}
+body.compact .stats{margin-top:8px;padding-top:8px;gap:8px 28px}
+body.compact .stats a,body.compact .stats .when{display:flex;align-items:baseline;gap:6px}
+body.compact .stats b{font-size:16px}
+body.compact .stats .when b{font-size:14px}
 .welcome .wrap{position:relative;padding-block:clamp(44px,7vw,96px) clamp(32px,4vw,52px)}
 .eyebrow,.kicker{font:500 13px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;margin:0 0 14px}
 .welcome .eyebrow{font:600 clamp(18px,1.8vw,22px)/1.2 "JetBrains Mono",monospace;letter-spacing:.06em;color:var(--band-ink);margin-bottom:18px}
@@ -264,7 +273,7 @@ body.compact .hero-art{display:none}
 @media(max-width:900px){.docpage{grid-template-columns:minmax(0,1fr)}.sidenav{display:none}}
 @media(max-width:600px){.titlerow{flex-direction:column;gap:4px}.menu{margin-top:0}}
 @media(max-width:600px){.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.chip{flex:none}.fields{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.row .when{text-align:left}.search kbd{display:none}.prose{font-size:16px}}
-@media(prefers-reduced-motion:no-preference){.row,.chip,.toc button{transition:background .15s,color .15s}.hero h1,.dochead h1,.edhead h1{transition:font-size .15s}}
+@media(prefers-reduced-motion:no-preference){.row,.chip,.toc button{transition:background .15s,color .15s}.hero h1,.welcome h1,.dochead h1,.edhead h1{transition:font-size .15s}}
 </style>
 </head>
 <body>
@@ -347,14 +356,14 @@ function refresh() {
 const rootStyle = document.documentElement.style, topBar = $('.top');
 const setVars = () => {
   rootStyle.setProperty('--hdr', topBar.offsetHeight + 'px');
-  const sub = app.querySelector('.hero, .dochead, .edhead');
+  const sub = app.querySelector('.hero, .welcome, .dochead, .edhead');
   rootStyle.setProperty('--sub', (sub ? sub.offsetHeight : 0) + 'px');
 };
 const stickRO = typeof ResizeObserver === 'function' ? new ResizeObserver(setVars) : {disconnect(){}, observe(){}};
 addEventListener('resize', setVars);
 const watchSticky = () => {
   stickRO.disconnect(); stickRO.observe(topBar);
-  const sub = app.querySelector('.hero, .dochead, .edhead'); if (sub) stickRO.observe(sub);
+  const sub = app.querySelector('.hero, .welcome, .dochead, .edhead'); if (sub) stickRO.observe(sub);
   setVars();
 };
 new MutationObserver(watchSticky).observe(app, {childList: true});
@@ -707,7 +716,16 @@ app.addEventListener('click', e => {
   if (chip) { cat = chip.dataset.cat; renderHome(); return; }
   const to = e.target.closest('[data-to]');
   const jump = e.target.closest('[data-jump]');
-  if (jump) { e.preventDefault(); document.getElementById(jump.dataset.jump)?.scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block: 'start'}); return; }
+  if (jump) {
+    e.preventDefault();
+    const sec = document.getElementById(jump.dataset.jump); if (!sec) return;
+    // Shrink the frozen band first, so the target is measured below its final height.
+    document.body.classList.add('compact');
+    const band = app.querySelector('.welcome'), mark = sec.querySelector('.kicker') || sec;
+    const y = mark.getBoundingClientRect().top + scrollY - topBar.offsetHeight - (band ? band.offsetHeight : 0) - 20;
+    scrollTo({top: Math.max(0, y), behavior: 'auto'}); // instant: a smooth scroll passes the top, where the band un-shrinks mid-way
+    return;
+  }
   if (to) { document.getElementById(to.dataset.to)?.scrollIntoView({behavior: reduced ? 'auto' : 'smooth'}); app.querySelectorAll('.toc ol button').forEach(b => b.classList.toggle('active', b === to)); return; }
   const actEl = e.target.closest('[data-act]'), act = actEl?.dataset.act;
   const cur = docs.find(x => x.id === decodeURIComponent(location.hash.slice(5)));
