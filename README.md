@@ -47,7 +47,7 @@ When a guide covers a new subject, also add it to the repo's **About** descripti
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The whole site: library, guide view, editor. One self-contained page. |
+| `index.html` | The whole site: welcome page (`#`), library (`#library`), guide view, editor. One self-contained page. |
 | `content/*.md` | One guide per file. |
 | `content/docs.json` | Generated from `content/*.md`; the site reads it when it runs outside claude.ai. |
 | `tools/build_docs.py` | Builds `content/docs.json` and the guide list above. |

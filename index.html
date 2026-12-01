@@ -185,6 +185,74 @@ body.compact .edhead h1{font-size:22px}
 .hero-art i{display:block;height:275px;aspect-ratio:343/320;background:var(--band-ink);opacity:.14;-webkit-mask:url(labtime-1.png) center/contain no-repeat;mask:url(labtime-1.png) center/contain no-repeat}
 body.compact .hero-art{display:none}
 @media(max-width:900px){.hero-art{display:none}}
+/* Welcome / overview (landing page at #) */
+.navlink{height:44px;padding:0 14px;border-radius:10px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:500}
+.navlink:hover{background:var(--mist)}
+.navlink[aria-current=page]{color:var(--accent)}
+.welcome{background:var(--band);color:var(--band-ink);overflow:hidden}
+.welcome .wrap{position:relative;padding-block:clamp(44px,7vw,96px) clamp(32px,4vw,52px)}
+.eyebrow,.kicker{font:500 13px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;margin:0 0 14px}
+.welcome .eyebrow{color:var(--band-soft)}
+.welcome h1{font-size:clamp(38px,6vw,68px);max-width:24ch}
+.w-text{max-width:calc(100% - 420px)}
+.nb{white-space:nowrap}
+.welcome .lede{margin:18px 0 0;max-width:110ch;font-size:clamp(17px,1.6vw,19px);color:var(--band-soft)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.welcome .btn{border-color:transparent}
+.welcome .btn.ghost{background:rgba(255,255,255,.24);color:var(--band-ink)}
+.welcome .btn.ghost:hover{background:rgba(255,255,255,.36)}
+.welcome .btn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34ch}
+.stats{display:flex;gap:clamp(24px,5vw,56px);flex-wrap:wrap;margin:40px 0 0;padding:18px 0 0;border-top:1px solid color-mix(in srgb,var(--band-ink) 22%,transparent)}
+.stats b{display:block;font:500 30px/1.1 "Space Grotesk",sans-serif}
+.stats span{font-size:14px;color:var(--band-soft)}
+.w-art{position:absolute;right:max(4vw,16px);top:0;bottom:0;display:flex;align-items:center;pointer-events:none}
+.w-art i{display:block;height:min(340px,70%);aspect-ratio:343/320;background:var(--band-ink);opacity:.15;-webkit-mask:url(labtime-1.png) center/contain no-repeat;mask:url(labtime-1.png) center/contain no-repeat}
+.wsec{padding-top:clamp(44px,6vw,76px)}
+.wsec>h2{font-size:clamp(26px,3vw,34px)}
+.kicker{color:var(--accent);font-size:12px;margin-bottom:10px}
+.wsec .sub{color:var(--mute);margin:10px 0 0;max-width:110ch}
+.wsec .sub code,.card code,.tips code,.callout code{font:.88em "JetBrains Mono",monospace;background:var(--mist);padding:1px 5px;border-radius:5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:26px}
+.card{border:1px solid var(--rule);border-radius:12px;padding:22px}
+.ic{width:40px;height:40px;border-radius:10px;background:var(--mist);color:var(--accent);display:grid;place-items:center;margin-bottom:16px}
+.card h3{font-size:20px}
+.card p{margin:8px 0 0;color:var(--mute)}
+.anatomy{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:0 20px;counter-reset:s}
+.anatomy li{border-top:2px solid var(--ink);padding:14px 0 20px;counter-increment:s}
+.anatomy li::before{content:counter(s,decimal-leading-zero);display:block;font:500 13px "JetBrains Mono",monospace;color:var(--accent);margin-bottom:6px}
+.anatomy b{display:block;font:500 19px "Space Grotesk",sans-serif;margin-bottom:4px}
+.anatomy span{color:var(--mute);font-size:15px;line-height:1.5;display:block}
+.topo{display:flex;align-items:stretch;margin-top:26px}
+.node{flex:1 1 0;border:1px solid var(--rule);border-radius:12px;padding:18px 18px 16px;background:var(--bg)}
+.node.host{border:2px solid var(--accent);background:var(--mist)}
+.node .lbl{font:500 12px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.node h3{font-size:19px;margin:6px 0 10px}
+.node ul{list-style:none;margin:0;padding:0;font-size:15px;color:var(--mute)}
+.node li{padding:3px 0 3px 14px;position:relative}
+.node li::before{content:"";position:absolute;left:0;top:12px;width:6px;height:2px;background:var(--accent)}
+.wire{flex:0 0 36px;display:grid;place-items:center;color:var(--accent)}
+.topics{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.topic{height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--rule);display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px}
+.topic:hover{border-color:var(--accent);color:var(--accent)}
+.topic small{font:500 12px "JetBrains Mono",monospace;color:var(--mute)}
+.topic .sec{color:var(--mute);font-weight:400}
+.latest{margin-top:10px}
+.more{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-weight:500;text-decoration:none}
+.more:hover{text-decoration:underline}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px 28px;margin-top:22px;padding:0;list-style:none}
+.tips li{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--rule);color:var(--mute);font-size:15px}
+.tips li b{color:var(--ink);font-weight:600;display:block}
+.tips kbd{flex:none;min-width:34px;height:30px;padding:0 8px;display:grid;place-items:center;font:500 13px "JetBrains Mono",monospace;color:var(--ink);border:1px solid var(--rule);border-bottom-width:2px;border-radius:7px;background:var(--side)}
+.callout{margin-top:clamp(44px,6vw,76px);background:var(--mist);border-radius:14px;padding:clamp(22px,3vw,34px);display:flex;gap:20px 32px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.callout h2{font-size:26px}
+.callout>div:first-child{flex:1 1 420px}
+.callout p{margin:8px 0 0;color:var(--mute);max-width:110ch}
+.callout .cta{margin-top:0}
+.wfoot{margin-top:56px;padding:22px 0 40px;border-top:1px solid var(--rule);color:var(--mute);font-size:14px;display:flex;gap:8px 20px;flex-wrap:wrap;justify-content:space-between}
+.wfoot a{color:var(--mute)}.wfoot a:hover{color:var(--accent)}
+@media(max-width:1000px){.topo{flex-direction:column}.wire{flex-basis:30px}.wire svg{transform:rotate(90deg)}}
+@media(max-width:900px){.w-art{display:none}.w-text{max-width:none}}
+@media(max-width:600px){.navlink .lbl-long{display:none}.stats b{font-size:26px}}
 @media(max-width:1000px){.panes{grid-template-columns:minmax(0,1fr)}#body{min-height:380px}}
 @media(max-width:1200px){.docpage{grid-template-columns:260px minmax(0,1fr)}.rail{display:none}}
 @media(max-width:900px){.docpage{grid-template-columns:minmax(0,1fr)}.sidenav{display:none}}
@@ -196,6 +264,7 @@ body.compact .hero-art{display:none}
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="#" id="home"><svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#00a862"/><path d="M22.5 11.5h19" stroke="#fff" stroke-width="3.6" stroke-linecap="round" fill="none"/><path d="M27 12v13.2L14.6 46.4c-1.6 2.8.4 6.1 3.6 6.1h27.6c3.2 0 5.2-3.3 3.6-6.1L37 25.2V12" stroke="#fff" stroke-width="3.6" stroke-linejoin="round" fill="none"/><circle cx="32" cy="42" r="7.6" fill="#fff"/><path d="M32 37.6V42l3.3 2.2" stroke="#00a862" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="42" r="1.3" fill="#00a862"/></svg><span><b>LabTime</b></span></a>
+  <a class="navlink" href="#library" id="libLink"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a1 1 0 0 1 1-1h5v16H5a1 1 0 0 1-1-1zM14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5z"/></svg>Guides</a>
   <label class="search"><span hidden>Search docs</span><input id="q" type="search" placeholder="Search guides, commands, errors" autocomplete="off"><kbd>/</kbd></label>
   <button class="btn theme-btn" type="button" id="themeBtn" data-mode="auto" aria-label="Theme: Auto" title="Theme: Auto"><svg class="moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><svg class="sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="auto" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></svg></button>
   <a class="btn primary" href="#new" id="newBtn" hidden>New doc</a>
@@ -250,13 +319,17 @@ const sections = () => [...new Set(docs.map(d => d.section))].sort((a, b) => a.l
 const byUpdated = (a, b) => (b.updated || '').localeCompare(a.updated || '');
 
 function go(h) { if (location.hash.slice(1) === h) route(); else location.hash = h; }
-function route() {
+function route() { dispatch(); markNav(); }
+function dispatch() {
   const h = decodeURIComponent(location.hash.slice(1));
   if (h === 'new') return renderEditor(null);
   if (h.startsWith('edit-')) return renderEditor(h.slice(5));
   if (h.startsWith('doc-')) return renderDoc(h.slice(4));
-  renderHome();
+  if (h === 'library') return renderHome();
+  renderWelcome();
 }
+const libLink = $('#libLink');
+const markNav = () => { if (view === 'home') libLink.setAttribute('aria-current', 'page'); else libLink.removeAttribute('aria-current'); };
 function refresh() {
   newBtn.hidden = !(staticMode || (db && canWrite !== false));
   if (view === 'editor' && edFor !== 'pending') return; // never clobber an open editor
@@ -347,6 +420,113 @@ function renderHome() {
   <div class="hero-art" aria-hidden="true"><i></i></div></div></section><div class="wrap list">${body}</div>`;
 }
 
+// Welcome / overview: the landing page at #. The library lives at #library.
+const WICON = {
+  check: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6.5L4.8 18.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 9.5V3"/><path d="M8.5 15l2.2 2.2L15.5 13"/></svg>',
+  search: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>',
+  term: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9l3 3-3 3M12.5 15H17"/></svg>',
+  arrow: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M14 7l5 5-5 5"/></svg>',
+  right: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 7l5 5-5 5"/></svg>',
+  gh: '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.5-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .6 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.8V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>'
+};
+function renderWelcome() {
+  view = 'welcome';
+  document.title = 'Welcome · LabTime Docs';
+  const cs = cats(), latest = [...docs].sort(byUpdated), last = latest[0];
+  const ready = loaded && !loadErr;
+  const stat = (n, label) => `<div><b>${ready ? n : '—'}</b><span>${label}</span></div>`;
+  const pl = (n, one, many) => n === 1 ? one : many;
+  const addHref = staticMode ? newBtn.getAttribute('href') : (db && canWrite !== false) ? '#new' : '';
+  const addExt = staticMode ? ' target="_blank" rel="noopener noreferrer"' : '';
+  const ghRepo = `https://github.com/${REPO}`;
+
+  let browse = stateBlock();
+  if (!browse) browse = !docs.length
+    ? `<div class="empty"><h2>No guides yet</h2><p>The first guide will show up here as soon as it is published.</p></div>`
+    : `<div class="topics">${sections().map(s => cs.filter(c => docs.some(d => d.section === s && d.category === c)).map(c =>
+        `<a class="topic" href="#library" data-gocat="${esc(c)}"><span class="sec">${esc(s)} /</span>${esc(c)}<small>${docs.filter(d => d.category === c).length}</small></a>`).join('')).join('')}</div>
+      <div class="latest"><div class="rows">${latest.slice(0, 3).map(rowHTML).join('')}</div></div>
+      <a class="more" href="#library">${docs.length > 3 ? `See all ${docs.length} guides` : 'Open the library'} ${WICON.right}</a>`;
+
+  app.innerHTML = `<section class="welcome"><div class="wrap">
+      <div class="w-text"><p class="eyebrow">Welcome to LabTime</p>
+      <h1>Runbooks from a working <span class="nb">EVE-NG Pro</span> lab</h1>
+      <p class="lede">What broke, why, and the exact commands that fixed it. Every guide is tested on real hardware, with the error messages written out so you can search for them.</p>
+      <div class="cta"><a class="btn primary" href="#library">Browse the guides ${WICON.right}</a>
+        ${ready && last ? `<a class="btn ghost" href="#doc-${esc(last.id)}"><span>Latest: ${esc(last.title)}</span></a>` : ''}</div>
+      <div class="stats">${stat(docs.length, pl(docs.length, 'guide', 'guides'))}${stat(cs.length, pl(cs.length, 'topic', 'topics'))}${stat(sections().length, pl(sections().length, 'platform', 'platforms'))}${stat(last ? esc(fmt(last.updated)) : '—', 'last updated')}</div></div>
+      <div class="w-art" aria-hidden="true"><i></i></div>
+    </div></section>
+
+    <div class="wrap">
+      <section class="wsec" aria-labelledby="w-what">
+        <p class="kicker">Overview</p>
+        <h2 id="w-what">What you'll find here</h2>
+        <p class="sub">LabTime is a working notebook, not a tutorial site. Each guide starts from a real failure in the lab and ends with something that runs.</p>
+        <div class="cards">
+          <div class="card"><div class="ic">${WICON.check}</div><h3>Tested on real hardware</h3><p>Every step ran on bare-metal EVE-NG Pro before it was written down, with the versions it was tested on.</p></div>
+          <div class="card"><div class="ic">${WICON.search}</div><h3>Errors you can search</h3><p>Error messages are quoted exactly, like <code>Failed to start node (12)</code>, so pasting what you see into search finds the fix.</p></div>
+          <div class="card"><div class="ic">${WICON.term}</div><h3>Commands you can lift</h3><p>Every code block has a Copy button. Placeholders such as <code>ls-YOUR-TOKEN</code> mark the values you replace.</p></div>
+        </div>
+      </section>
+
+      <section class="wsec" aria-labelledby="w-shape">
+        <p class="kicker">How a guide reads</p>
+        <h2 id="w-shape">Same shape, every time</h2>
+        <p class="sub">Guides follow one layout, so you can jump straight to the part you need. The contents rail on the right of each guide tracks where you are.</p>
+        <ol class="anatomy">
+          <li><b>Overview</b><span>What fails, and every reason it fails.</span></li>
+          <li><b>Prerequisites</b><span>Access, accounts and licenses you need first.</span></li>
+          <li><b>Steps</b><span>Numbered commands, manual and scripted.</span></li>
+          <li><b>Verify</b><span>What a passing result looks like.</span></li>
+          <li><b>Troubleshooting</b><span>Symptom, where it shows, cause, fix.</span></li>
+          <li><b>Limitations</b><span>What still won't work, and upkeep.</span></li>
+        </ol>
+      </section>
+
+      <section class="wsec" aria-labelledby="w-lab">
+        <p class="kicker">The lab</p>
+        <h2 id="w-lab">Where the guides are tested</h2>
+        <p class="sub">One EVE-NG Pro host on bare metal, reached from a Windows workstation through a Cisco router. Lab nodes that need the internet sit on an EVE cloud network bridged to the LAN.</p>
+        <div class="topo" role="list">
+          <div class="node" role="listitem"><div class="lbl">Workstation</div><h3>Windows + WSL</h3><ul><li>EVE-NG web UI</li><li>Azure CLI</li><li>SSH to the EVE host</li></ul></div>
+          <div class="wire" aria-hidden="true">${WICON.arrow}</div>
+          <div class="node" role="listitem"><div class="lbl">Network</div><h3>Cisco router</h3><ul><li>LAN and internet uplink</li><li>Bridged EVE cloud (Cloud0)</li></ul></div>
+          <div class="wire" aria-hidden="true">${WICON.arrow}</div>
+          <div class="node host" role="listitem"><div class="lbl">Host</div><h3>EVE-NG Pro</h3><ul><li>Bare metal</li><li>Docker and QEMU nodes</li></ul></div>
+          <div class="wire" aria-hidden="true">${WICON.arrow}</div>
+          <div class="node" role="listitem"><div class="lbl">Lab nodes</div><h3>Docker + Linux</h3><ul><li>LocalStack: AWS, Azure, Snowflake</li><li>Ubuntu</li><li>Kali Linux</li></ul></div>
+        </div>
+      </section>
+
+      <section class="wsec" aria-labelledby="w-browse">
+        <p class="kicker">Library</p>
+        <h2 id="w-browse">Start with a topic</h2>
+        <p class="sub">Guides are grouped by platform, then by topic. Pick a topic, or read the newest guides below.</p>
+        ${browse}
+      </section>
+
+      <section class="wsec" aria-labelledby="w-tips">
+        <p class="kicker">Getting around</p>
+        <h2 id="w-tips">Using the site</h2>
+        <ul class="tips">
+          <li><kbd>/</kbd><div><b>Search anything</b>Titles, commands, tags and error text.</div></li>
+          <li><kbd>Copy</kbd><div><b>Copy a command</b>Each code block copies on its own.</div></li>
+          <li><kbd>MD</kbd><div><b>Take a guide with you</b>Copy page → Copy as Markdown.</div></li>
+          <li><kbd>◐</kbd><div><b>Light or dark</b>The theme button cycles Light, Dark and Auto.</div></li>
+        </ul>
+      </section>
+
+      <section class="callout" aria-labelledby="w-add">
+        <div><h2 id="w-add">Add a guide</h2>
+          <p>One Markdown file in <code>content/</code> per guide. Push to <code>main</code> and the site and README rebuild themselves. Never commit a real token or password: use placeholders.</p></div>
+        <div class="cta">${addHref ? `<a class="btn primary" href="${esc(addHref)}"${addExt}>Add a guide</a>` : ''}<a class="btn" href="${ghRepo}" target="_blank" rel="noopener noreferrer">${WICON.gh}View on GitHub</a></div>
+      </section>
+
+      <footer class="wfoot"><span>LabTime · runbooks and fixes from an EVE-NG Pro home lab</span><span><a href="#library">All guides</a> · <a href="${ghRepo}" target="_blank" rel="noopener noreferrer">${esc(REPO)}</a></span></footer>
+    </div>`;
+}
+
 const ICON = {
   home: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>',
   folder: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
@@ -369,7 +549,7 @@ function sideNav(cur) {
 function renderDoc(id) {
   view = 'doc';
   const d = docs.find(x => x.id === id);
-  if (!d) { app.innerHTML = `<div class="wrap">${stateBlock() || `<div class="empty"><h2>Doc not found</h2><p>It may have been renamed or deleted. <a href="#">Back to all docs</a></p></div>`}</div>`; return; }
+  if (!d) { app.innerHTML = `<div class="wrap">${stateBlock() || `<div class="empty"><h2>Doc not found</h2><p>It may have been renamed or deleted. <a href="#library">Back to all docs</a></p></div>`}</div>`; return; }
   document.title = d.title + ' · LabTime Docs';
   const w = canWrite !== false && db;
   const menuItems = `<button type="button" data-act="copymd">${ICON.copy}Copy as Markdown</button>` +
@@ -377,7 +557,7 @@ function renderDoc(id) {
       : w ? `<a href="#edit-${esc(d.id)}">${ICON.edit}Edit</a><button type="button" class="danger" data-act="del">${ICON.trash}Delete</button>` : '');
   app.innerHTML = `<div class="docpage">${sideNav(d)}
     <main class="docmain"><header class="dochead doc">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="#" class="crumb-home">${ICON.home}Home</a><span>/</span><a href="#" data-gocat="All">${esc(d.section)}</a><span>/</span><a href="#" data-gocat="${esc(d.category)}">${esc(d.category)}</a><span>/</span><span aria-current="page">${esc(d.title)}</span></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#" class="crumb-home">${ICON.home}Home</a><span>/</span><a href="#library" data-gocat="All">${esc(d.section)}</a><span>/</span><a href="#library" data-gocat="${esc(d.category)}">${esc(d.category)}</a><span>/</span><span aria-current="page">${esc(d.title)}</span></nav>
       <div class="titlerow"><a href="#" class="mini-home" aria-label="Home" title="Home">${ICON.home}</a><h1>${esc(d.title)}</h1>
         <div class="menu"><button class="btn sm" type="button" data-act="menu" aria-haspopup="true" aria-expanded="false">${ICON.copy}Copy page${ICON.chev}</button><div class="list" role="menu" hidden>${menuItems}</div></div></div>
       <div class="meta"><span>Updated ${esc(fmt(d.updated))}</span>${d.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div></header>
@@ -414,9 +594,9 @@ async function copyText(text, btn) {
 
 function renderEditor(id) {
   view = 'editor';
-  if (canWrite === false) { app.innerHTML = `<div class="wrap"><div class="empty"><h2>View only</h2><p>Only the owner and Editors can publish docs here. <a href="#">Back to all docs</a></p></div></div>`; return; }
+  if (canWrite === false) { app.innerHTML = `<div class="wrap"><div class="empty"><h2>View only</h2><p>Only the owner and Editors can publish docs here. <a href="#library">Back to all docs</a></p></div></div>`; return; }
   const d = id ? docs.find(x => x.id === id) : null;
-  if (id && !d) { edFor = 'pending'; app.innerHTML = `<div class="wrap">${stateBlock() || '<div class="empty"><h2>Doc not found</h2><p><a href="#">Back to all docs</a></p></div>'}</div>`; return; }
+  if (id && !d) { edFor = 'pending'; app.innerHTML = `<div class="wrap">${stateBlock() || '<div class="empty"><h2>Doc not found</h2><p><a href="#library">Back to all docs</a></p></div>'}</div>`; return; }
   edFor = id || 'new';
   document.title = (id ? 'Edit · ' : 'New doc · ') + 'LabTime Docs';
   const key = 'labtime-draft-' + edFor, draft = store.get(key);
@@ -424,7 +604,7 @@ function renderEditor(id) {
   app.innerHTML = `<form class="wrap edwrap" id="ed" novalidate>
     <div class="edhead"><h1>${id ? 'Edit doc' : 'New doc'}</h1>
       <label class="btn sm">Import .md<input type="file" id="imp" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden></label>
-      <a class="btn sm" href="${id ? '#doc-' + esc(id) : '#'}" data-act="cancel">Cancel</a>
+      <a class="btn sm" href="${id ? '#doc-' + esc(id) : '#library'}" data-act="cancel">Cancel</a>
       <button class="btn sm primary" type="submit" id="saveBtn">Publish</button></div>
     ${draft ? `<div class="note">Unsaved draft restored. <button type="button" class="btn sm" data-act="discard">Discard draft</button></div>` : ''}
     <div class="fields">
@@ -503,14 +683,14 @@ function confirmDelete(d) {
     if (e.target === ov || x === 'no') return close();
     if (x !== 'yes') return;
     e.target.disabled = true;
-    try { await db.doc('docs/' + d.id).delete(); docs = docs.filter(o => o.id !== d.id); close(); go(''); }
+    try { await db.doc('docs/' + d.id).delete(); docs = docs.filter(o => o.id !== d.id); close(); go('library'); }
     catch (err) { ov.querySelector('p').textContent = 'Delete failed. You may not have permission, or the library is unreachable.'; e.target.disabled = false; }
   });
 }
 
 app.addEventListener('click', e => {
   const gocat = e.target.closest('[data-gocat]');
-  if (gocat) { e.preventDefault(); cat = gocat.dataset.gocat; qIn.value = ''; document.title = 'LabTime Docs'; go(''); return; }
+  if (gocat) { e.preventDefault(); cat = gocat.dataset.gocat; qIn.value = ''; document.title = 'LabTime Docs'; go('library'); return; }
   const menuBtn = e.target.closest('[data-act="menu"]');
   if (menuBtn) { const list = menuBtn.nextElementSibling, open = list.hidden; list.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open)); return; }
   if (e.target.closest('[data-act="totop"]')) { scrollTo({top: 0, behavior: reduced ? 'auto' : 'smooth'}); return; }
@@ -541,7 +721,7 @@ const closeMenus = () => app.querySelectorAll('.menu .list').forEach(l => { if (
 document.addEventListener('click', e => { if (!e.target.closest('.menu') || e.target.closest('.menu .list')) closeMenus(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenus(); });
 app.addEventListener('change', e => { if (e.target.matches('[data-act="navcat"]')) { navCat = e.target.value; const cur = docs.find(x => x.id === decodeURIComponent(location.hash.slice(5))); const nav = app.querySelector('.sidenav'); if (cur && nav) nav.outerHTML = sideNav(cur); } });
-qIn.addEventListener('input', () => { if (view !== 'home') { cat = 'All'; go(''); } else renderHome(); });
+qIn.addEventListener('input', () => { if (view !== 'home') { cat = 'All'; go('library'); } else renderHome(); });
 document.addEventListener('keydown', e => {
   if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); qIn.focus(); }
 });
