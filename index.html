@@ -178,7 +178,7 @@ body.compact .edhead h1{font-size:22px}
 .theme-btn{width:44px;padding:0;justify-content:center}
 .theme-btn svg{display:block}
 .theme-btn svg{display:none}
-.theme-btn[data-mode=light] .sun,.theme-btn[data-mode=dark] .moon,.theme-btn[data-mode=auto] .auto{display:block}
+.theme-btn[data-mode=light] .sun,.theme-btn[data-mode=dark] .moon{display:block}
 .hero{overflow:hidden}
 .hero .wrap{position:relative}
 .hero-art{position:absolute;right:max(4vw,16px);top:0;bottom:0;display:flex;align-items:center;pointer-events:none}
@@ -281,7 +281,7 @@ body.compact .stats .when b{font-size:14px}
   <a class="brand" href="#" id="home"><svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#00a862"/><path d="M22.5 11.5h19" stroke="#fff" stroke-width="3.6" stroke-linecap="round" fill="none"/><path d="M27 12v13.2L14.6 46.4c-1.6 2.8.4 6.1 3.6 6.1h27.6c3.2 0 5.2-3.3 3.6-6.1L37 25.2V12" stroke="#fff" stroke-width="3.6" stroke-linejoin="round" fill="none"/><circle cx="32" cy="42" r="7.6" fill="#fff"/><path d="M32 37.6V42l3.3 2.2" stroke="#00a862" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="42" r="1.3" fill="#00a862"/></svg><span><b>LabTime</b></span></a>
   <a class="navlink" href="#library" id="libLink"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a1 1 0 0 1 1-1h5v16H5a1 1 0 0 1-1-1zM14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5z"/></svg>Guides</a>
   <label class="search"><span hidden>Search docs</span><input id="q" type="search" placeholder="Search guides, commands, errors" autocomplete="off"><kbd>/</kbd></label>
-  <button class="btn theme-btn" type="button" id="themeBtn" data-mode="auto" aria-label="Theme: Auto" title="Theme: Auto"><svg class="moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><svg class="sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="auto" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></svg></button>
+  <button class="btn theme-btn" type="button" id="themeBtn" data-mode="light" aria-label="Theme: Light. Click for Dark" title="Theme: Light. Click for Dark"><svg class="moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><svg class="sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
   <a class="btn primary" href="#new" id="newBtn" hidden>New doc</a>
 </div></header>
 <main id="app"></main>
@@ -529,7 +529,7 @@ function renderWelcome() {
           <li><kbd>/</kbd><div><b>Search anything</b>Titles, commands, tags and error text.</div></li>
           <li><kbd>Copy</kbd><div><b>Copy a command</b>Each code block copies on its own.</div></li>
           <li><kbd>MD</kbd><div><b>Take a guide with you</b>Copy page → Copy as Markdown.</div></li>
-          <li><kbd>◐</kbd><div><b>Light or dark</b>The theme button cycles Light, Dark and Auto.</div></li>
+          <li><kbd>◐</kbd><div><b>Light or dark</b>The theme button switches between Light and Dark.</div></li>
         </ul>
       </section>
 
@@ -756,23 +756,21 @@ $('#home').addEventListener('click', e => { e.preventDefault(); qIn.value = ''; 
 addEventListener('hashchange', () => { if (!location.hash.startsWith('#doc-') && !location.hash.startsWith('#edit-') && location.hash !== '#new') document.title = 'LabTime Docs'; route(); scrollTo(0, 0); });
 
 const themeBtn = $('#themeBtn'), rootEl = document.documentElement;
-// Theme: Light -> Dark -> Auto. Auto follows the host app's theme when it sets one
-// (claude.ai), otherwise the operating system, and updates when the OS setting changes.
+// Theme: Light <-> Dark. A saved choice wins; on a first visit start from the host
+// app's theme when it sets one (claude.ai), otherwise the operating system's.
 const hostTheme = rootEl.dataset.theme === 'dark' || rootEl.dataset.theme === 'light' ? rootEl.dataset.theme : null;
 const osDark = matchMedia('(prefers-color-scheme: dark)');
-const MODES = ['light', 'dark', 'auto'], NAMES = {light: 'Light', dark: 'Dark', auto: 'Auto'};
-let themeMode = (m => MODES.includes(m) ? m : 'auto')(store.get('labtime-theme'));
+const NAMES = {light: 'Light', dark: 'Dark'};
+let themeMode = (m => NAMES[m] ? m : (hostTheme || (osDark.matches ? 'dark' : 'light')))(store.get('labtime-theme'));
 const applyTheme = () => {
-  const t = themeMode === 'auto' ? (hostTheme || (osDark.matches ? 'dark' : 'light')) : themeMode;
-  rootEl.dataset.theme = t;
-  rootEl.style.setProperty('color-scheme', t, 'important');
-  const next = MODES[(MODES.indexOf(themeMode) + 1) % MODES.length];
-  const label = `Theme: ${NAMES[themeMode]}${themeMode === 'auto' ? ` (${t})` : ''}. Click for ${NAMES[next]}`;
+  rootEl.dataset.theme = themeMode;
+  rootEl.style.setProperty('color-scheme', themeMode, 'important');
+  const next = themeMode === 'light' ? 'dark' : 'light';
+  const label = `Theme: ${NAMES[themeMode]}. Click for ${NAMES[next]}`;
   themeBtn.dataset.mode = themeMode; themeBtn.setAttribute('aria-label', label); themeBtn.title = label;
 };
 applyTheme();
-try { osDark.addEventListener('change', () => { if (themeMode === 'auto') applyTheme(); }); } catch (e) {}
-themeBtn.addEventListener('click', () => { themeMode = MODES[(MODES.indexOf(themeMode) + 1) % MODES.length]; store.set('labtime-theme', themeMode); applyTheme(); });
+themeBtn.addEventListener('click', () => { themeMode = themeMode === 'light' ? 'dark' : 'light'; store.set('labtime-theme', themeMode); applyTheme(); });
 
 route();
 
