@@ -9,7 +9,9 @@ Front matter between --- lines sets the metadata:
     section: EVE-NG            # group heading in the library (default EVE-NG)
     category: LocalStack       # tab in the library (default General)
     embed: flagforge.html      # optional: a page in the repo root shown below the text
-    group: FlagForge           # optional: show as a sub-page under this heading in the sidebar
+    group: FlagForge           # optional: show as a sub-page under this heading in the sidebar;
+                               # a group counts as one guide (address #doc-<group>, e.g. #doc-flagforge)
+    group_title: FlagForge: rsync & tar command builder   # optional, on any one page: the guide's title in lists
     order: 1                   # optional: position within the group
     tags: [localstack, docker]
     summary: One line shown in the library.
@@ -69,6 +71,8 @@ def parse(path: Path) -> dict:
         doc["embed"] = embed
     if meta.get("group"):
         doc["group"] = meta["group"]
+        if meta.get("group_title"):
+            doc["groupTitle"] = meta["group_title"]
         try:
             doc["order"] = int(meta.get("order", 0))
         except ValueError:
@@ -83,6 +87,37 @@ SITE_URL = "https://ws360.github.io/LabTime/"
 START, END = "<!-- guides:start -->", "<!-- guides:end -->"
 
 
+def slugify(s: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:72] or "doc"
+
+
+def short_title(d: dict) -> str:
+    """A sub-page's title without its group prefix: "FlagForge — Overview" -> "Overview"."""
+    t = d["title"]
+    if t.startswith(d["group"]):
+        rest = re.sub(r"^\s*[:\u2014\u2013-]\s*", "", t[len(d["group"]):])
+        return rest or t
+    return t
+
+
+def guides(docs: list) -> list:
+    """One entry per guide: a single page, or a group of sub-pages counted once."""
+    out, groups = [], {}
+    for d in docs:
+        if d.get("group"):
+            groups.setdefault(d["group"], []).append(d)
+        else:
+            out.append({**d, "pages": [d], "address": d["id"]})
+    for name, kids in groups.items():
+        kids.sort(key=lambda k: (k.get("order", 0), k["title"]))
+        f = kids[0]
+        title = next((k["groupTitle"] for k in kids if k.get("groupTitle")), name)
+        tags = list(dict.fromkeys(t for k in kids for t in k["tags"]))[:12]
+        out.append({**f, "title": title, "tags": tags, "pages": kids, "address": slugify(name),
+                    "updated": max(k["updated"] for k in kids)})
+    return out
+
+
 def guides_markdown(docs: list) -> str:
     """The README's guide list: grouped by section, then category, newest first."""
     if not docs:
@@ -93,15 +128,18 @@ def guides_markdown(docs: list) -> str:
         in_section = [d for d in docs if d["section"] == section]
         for category in sorted({d["category"] for d in in_section}, key=str.lower):
             out.append(f"**{category}**\n")
-            for d in sorted((d for d in in_section if d["category"] == category),
-                            key=lambda d: d["updated"], reverse=True):
-                line = f"- [{d['title']}](content/{d['id']}.md)"
-                if d["summary"]:
-                    line += f" — {d['summary']}"
-                line += f" · [Read on the site]({SITE_URL}#doc-{d['id']})"
-                if d["tags"]:
-                    line += "  \n  " + " ".join(f"`{t}`" for t in d["tags"])
+            for g in sorted(guides([d for d in in_section if d["category"] == category]),
+                            key=lambda g: g["updated"], reverse=True):
+                line = f"- [{g['title']}](content/{g['pages'][0]['id']}.md)"
+                if g["summary"]:
+                    line += f" — {g['summary']}"
+                line += f" · [Read on the site]({SITE_URL}#doc-{g['address']})"
+                if g["tags"]:
+                    line += "  \n  " + " ".join(f"`{t}`" for t in g["tags"])
                 out.append(line)
+                if len(g["pages"]) > 1:
+                    for p in g["pages"]:
+                        out.append(f"  - [{short_title(p)}](content/{p['id']}.md) · [Read on the site]({SITE_URL}#doc-{p['id']})")
             out.append("")
     return "\n".join(out).rstrip()
 

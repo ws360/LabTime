@@ -342,7 +342,7 @@ function norm(snap) {
     body: str(d.body), updated: str(d.updated), created: str(d.created),
     tags: Array.isArray(d.tags) ? d.tags.filter(t => typeof t === 'string').slice(0, 12) : [],
     embed: EMBED_RE.test(str(d.embed)) ? d.embed : '',
-    group: str(d.group), order: Number.isFinite(Number(d.order)) ? Number(d.order) : 0 };
+    group: str(d.group), groupTitle: str(d.groupTitle), order: Number.isFinite(Number(d.order)) ? Number(d.order) : 0 };
   o._hay = [o.title, o.group, o.section, o.category, o.summary, o.tags.join(' '), o.body].join('\n').toLowerCase();
   return o;
 }
@@ -350,6 +350,19 @@ function norm(snap) {
 const TAB_ORDER = ['Linux', 'LocalStack'];
 const cats = () => { const rest = [...new Set(docs.map(d => d.category))].filter(c => !TAB_ORDER.includes(c)).sort((a, b) => a.localeCompare(b)); return [...TAB_ORDER, ...rest]; };
 const sections = () => [...new Set(docs.map(d => d.section))].sort((a, b) => a.localeCompare(b));
+// A guide is one page, or one group of sub-pages (front matter: group). Counts and library rows use guides, not pages.
+function guides() {
+  const out = [], groups = new Map();
+  docs.forEach(d => { if (!d.group) { out.push(d); return; } const k = d.category + '\u0000' + d.group; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(d); });
+  groups.forEach(kids => {
+    kids.sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
+    const f = kids[0];
+    out.push({ ...f, title: kids.map(k => k.groupTitle).find(Boolean) || f.group, pages: kids.length,
+      updated: kids.map(k => k.updated).sort().pop() || f.updated,
+      tags: [...new Set(kids.flatMap(k => k.tags))].slice(0, 12), _hay: kids.map(k => k._hay).join('\n') });
+  });
+  return out;
+}
 const byUpdated = (a, b) => (b.updated || '').localeCompare(a.updated || '');
 
 function go(h) { if (location.hash.slice(1) === h) route(); else location.hash = h; }
@@ -423,12 +436,13 @@ function stateBlock() {
 
 function rowHTML(d) {
   return `<a class="row" href="#doc-${esc(d.id)}"><div><h3>${esc(d.title)}</h3>${d.summary ? `<p>${esc(d.summary)}</p>` : ''}</div>
-    <div class="when">${esc(d.category)} · ${esc(fmt(d.updated))}</div>
+    <div class="when">${esc(d.category)}${d.pages ? ` · ${d.pages} pages` : ''} · ${esc(fmt(d.updated))}</div>
     ${d.tags.length ? `<div class="tags">${d.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}</a>`;
 }
 
 function renderHome() {
   view = 'home';
+  const docs = guides();
   const q = qIn.value.trim().toLowerCase();
   const cs = cats();
   if (cat !== 'All' && !cs.includes(cat)) cat = 'All';
@@ -443,7 +457,7 @@ function renderHome() {
     else if (q || cat !== 'All') body = `<div class="group"><div class="rows ${layout}">${list.map(rowHTML).join('')}</div></div>`;
     else body = sections().map(s => `<section class="group"><h2>${esc(s)}</h2><div class="rows ${layout}">${list.filter(d => d.section === s).map(rowHTML).join('')}</div></section>`).join('');
     const what = (q ? ` matching “${esc(qIn.value.trim())}”` : '') + (cat !== 'All' ? ` in ${esc(cat)}` : '');
-    body = `<div class="resbar"><p>Showing <b>${list.length}</b> of <b>${docs.length}</b> ${docs.length === 1 ? 'doc' : 'docs'}${what}</p>
+    body = `<div class="resbar"><p>Showing <b>${list.length}</b> of <b>${docs.length}</b> ${docs.length === 1 ? 'guide' : 'guides'}${what}</p>
       <div class="seg" role="group" aria-label="Layout">
         <button type="button" data-layout="grid" aria-pressed="${layout === 'grid'}" aria-label="Grid view" title="Grid view"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg></button>
         <button type="button" data-layout="list" aria-pressed="${layout === 'list'}" aria-label="List view" title="List view"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 4h10M3 8h10M3 12h10"/></svg></button>
@@ -466,6 +480,7 @@ const WICON = {
 };
 function renderWelcome() {
   view = 'welcome';
+  const docs = guides();
   document.title = 'Welcome · LabTime Docs';
   const cs = cats(), latest = [...docs].sort(byUpdated), last = latest[0];
   const ready = loaded && !loadErr;
@@ -587,6 +602,8 @@ function sideNav(cur) {
 function renderDoc(id) {
   view = 'doc';
   const d = docs.find(x => x.id === id);
+  const g = !d && guides().find(x => x.pages && slugify(x.group) === id);
+  if (g) { location.replace('#doc-' + g.id); return; }
   if (!d) { app.innerHTML = `<div class="wrap">${stateBlock() || `<div class="empty"><h2>Doc not found</h2><p>It may have been renamed or deleted. <a href="#library">Back to all docs</a></p></div>`}</div>`; return; }
   document.title = d.title + ' · LabTime Docs';
   const w = canWrite !== false && db;

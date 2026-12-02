@@ -55,6 +55,7 @@
   "updated": "2026-12-02T07:55:00Z",
   "body": "## What it is\n\nFlagForge builds `rsync` and `tar` commands one flag at a time. It covers 54 rsync flags and 52 tar flags, grouped by category and searchable, with up to ten flags per command.\n\n## What you get\n\n- The full command, ready to copy, with short or long flags.\n- A plain-English summary of what the command will do.\n- A breakdown of every flag and path in the command.\n- Warnings for risky or conflicting choices, such as `--delete` without a dry run.\n- The matching restore command (rsync) or unpack command (tar).\n\n## Where your choices are kept\n\nYour flags and paths are saved in this browser, so the app opens where you left off.\n",
   "group": "FlagForge",
+  "groupTitle": "FlagForge: rsync & tar command builder",
   "order": 1
  },
  {

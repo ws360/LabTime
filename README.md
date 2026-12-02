@@ -26,12 +26,11 @@ Runbooks and fixes from an EVE-NG Pro home lab: what broke, why, and the exact c
 
 **Linux**
 
-- [FlagForge — Interactive app](content/flagforge-app.md) — The FlagForge app: pick flags and paths, and copy the finished rsync or tar command. · [Read on the site](https://ws360.github.io/LabTime/#doc-flagforge-app)  
+- [FlagForge: rsync & tar command builder](content/flagforge-overview.md) — What FlagForge is: an rsync and tar command builder that explains every flag as you pick it. · [Read on the site](https://ws360.github.io/LabTime/#doc-flagforge)  
   `rsync` `tar` `backup` `restore` `cli`
-- [FlagForge — How to use it](content/flagforge-how-to-use.md) — Build an rsync or tar command in FlagForge, step by step. · [Read on the site](https://ws360.github.io/LabTime/#doc-flagforge-how-to-use)  
-  `rsync` `tar` `backup` `restore` `cli`
-- [FlagForge — Overview](content/flagforge-overview.md) — What FlagForge is: an rsync and tar command builder that explains every flag as you pick it. · [Read on the site](https://ws360.github.io/LabTime/#doc-flagforge-overview)  
-  `rsync` `tar` `backup` `restore` `cli`
+  - [Overview](content/flagforge-overview.md) · [Read on the site](https://ws360.github.io/LabTime/#doc-flagforge-overview)
+  - [How to use it](content/flagforge-how-to-use.md) · [Read on the site](https://ws360.github.io/LabTime/#doc-flagforge-how-to-use)
+  - [Interactive app](content/flagforge-app.md) · [Read on the site](https://ws360.github.io/LabTime/#doc-flagforge-app)
 <!-- guides:end -->
 
 ## Add a guide
