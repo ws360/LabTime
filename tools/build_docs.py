@@ -8,7 +8,9 @@ Front matter between --- lines sets the metadata:
     title: Running LocalStack on EVE-NG Pro
     section: EVE-NG            # group heading in the library (default EVE-NG)
     category: LocalStack       # tab in the library (default General)
-    embed: flagforge.html      # optional: a page in the repo root shown full-width below the text
+    embed: flagforge.html      # optional: a page in the repo root shown below the text
+    group: FlagForge           # optional: show as a sub-page under this heading in the sidebar
+    order: 1                   # optional: position within the group
     tags: [localstack, docker]
     summary: One line shown in the library.
     created: 2026-11-30T07:20:00Z
@@ -65,6 +67,12 @@ def parse(path: Path) -> dict:
         if not EMBED_RE.match(embed) or not (ROOT / embed).is_file():
             raise SystemExit(f"{path.name}: embed must name an .html file in the repo root")
         doc["embed"] = embed
+    if meta.get("group"):
+        doc["group"] = meta["group"]
+        try:
+            doc["order"] = int(meta.get("order", 0))
+        except ValueError:
+            raise SystemExit(f"{path.name}: order must be a whole number")
     if len(json.dumps(doc).encode()) > LIMIT:
         raise SystemExit(f"{path.name}: larger than {LIMIT // 1000} KB, split it into two docs")
     return doc

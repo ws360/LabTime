@@ -1,7 +1,7 @@
 [
  {
-  "id": "flagforge",
-  "title": "FlagForge: rsync & tar command builder",
+  "id": "flagforge-app",
+  "title": "FlagForge — Interactive app",
   "section": "Linux",
   "category": "Linux",
   "tags": [
@@ -11,11 +11,51 @@
    "restore",
    "cli"
   ],
-  "summary": "Build rsync and tar commands flag by flag, see what each one does, and get the matching restore command.",
+  "summary": "The FlagForge app: pick flags and paths, and copy the finished rsync or tar command.",
   "created": "2026-12-02T07:30:00Z",
-  "updated": "2026-12-02T07:30:00Z",
-  "body": "## Overview\n\nFlagForge builds `rsync` and `tar` commands one flag at a time. As you pick flags, it updates the full command, a plain-English summary of what it will do, and warnings for risky or conflicting choices.\n\n## How to use it\n\n1. Choose **rsync** or **tar** at the top.\n2. Pick up to ten flags from the list on the right. Search or filter by category to find one.\n3. Fill in **Source-Directory**, **Destination-Directory** and **Target File or Folder**. Add **REMOTE** (`user@host`) to copy to or from another machine over SSH.\n4. Turn on **Monitor progress** for a live progress line (rsync) or a progress bar with `pv` (tar).\n5. Copy the command. Under it, FlagForge gives the matching restore or unpack command.\n\nYour choices are saved in this browser, so the tool opens where you left off.\n",
-  "embed": "flagforge.html"
+  "updated": "2026-12-02T07:55:00Z",
+  "body": "Build a command below. **On this page** jumps to each part of the app; open it in a new tab for the side-by-side layout.\n",
+  "embed": "flagforge.html",
+  "group": "FlagForge",
+  "order": 3
+ },
+ {
+  "id": "flagforge-how-to-use",
+  "title": "FlagForge — How to use it",
+  "section": "Linux",
+  "category": "Linux",
+  "tags": [
+   "rsync",
+   "tar",
+   "backup",
+   "restore",
+   "cli"
+  ],
+  "summary": "Build an rsync or tar command in FlagForge, step by step.",
+  "created": "2026-12-02T07:30:00Z",
+  "updated": "2026-12-02T07:55:00Z",
+  "body": "## 1. Choose rsync or tar\n\nUse the switch at the top of the app. Each command keeps its own flags and paths.\n\n## 2. Pick flags\n\nPick up to ten flags from the **Flags** list. Search, or filter by category. Your picks appear under **Selected flags**; click × to remove one. tar takes one operation (`-c`, `-x`, `-t` and so on), so picking another swaps it out.\n\n## 3. Fill in the paths\n\nFill in **Source-Directory**, **Destination-Directory** and **Target File or Folder**. Add **REMOTE** (`user@host`) to copy to or from another machine over SSH.\n\n## 4. Monitor progress (optional)\n\nTurn on **Monitor progress** for a live progress line (rsync, overall or per file) or a progress bar with `pv` (tar). It doesn't use any of your ten flags.\n\n## 5. Copy the command\n\nClick **Copy**. Switch between **Short flags** and **Long flags** to change the style. Under it, FlagForge gives the matching restore or unpack command, and a command to check what's inside first.\n",
+  "group": "FlagForge",
+  "order": 2
+ },
+ {
+  "id": "flagforge-overview",
+  "title": "FlagForge — Overview",
+  "section": "Linux",
+  "category": "Linux",
+  "tags": [
+   "rsync",
+   "tar",
+   "backup",
+   "restore",
+   "cli"
+  ],
+  "summary": "What FlagForge is: an rsync and tar command builder that explains every flag as you pick it.",
+  "created": "2026-12-02T07:30:00Z",
+  "updated": "2026-12-02T07:55:00Z",
+  "body": "## What it is\n\nFlagForge builds `rsync` and `tar` commands one flag at a time. It covers 54 rsync flags and 52 tar flags, grouped by category and searchable, with up to ten flags per command.\n\n## What you get\n\n- The full command, ready to copy, with short or long flags.\n- A plain-English summary of what the command will do.\n- A breakdown of every flag and path in the command.\n- Warnings for risky or conflicting choices, such as `--delete` without a dry run.\n- The matching restore command (rsync) or unpack command (tar).\n\n## Where your choices are kept\n\nYour flags and paths are saved in this browser, so the app opens where you left off.\n",
+  "group": "FlagForge",
+  "order": 1
  },
  {
   "id": "localstack-on-eve-ng-pro",
