@@ -501,7 +501,7 @@ function renderWelcome() {
       <p class="lede">What broke, why, and the exact commands that fixed it. Every guide is tested on real hardware, with the error messages written out so you can search for them.</p>
       <div class="cta"><a class="btn primary" href="#library">Browse the guides ${WICON.right}</a>
         ${ready && last ? `<a class="btn ghost" href="#doc-${esc(last.id)}"><span>Latest: ${esc(last.title)}</span></a>` : ''}</div>
-      <div class="stats">${stat(docs.length, pl(docs.length, 'guide', 'guides'), 'href="#library" title="Browse all guides"')}${stat(cs.length, pl(cs.length, 'category', 'categories'), 'href="#w-browse" data-jump="w-browse" title="Jump to categories"')}${stat(sections().length, pl(sections().length, 'platform', 'platforms'), 'href="#library" data-gocat="All" title="Guides grouped by platform"')}
+      <div class="stats">${stat(docs.length, pl(docs.length, 'guide', 'guides'), 'href="#library" title="Browse all guides"')}${stat(sections().length, pl(sections().length, 'platform', 'platforms'), 'href="#library" data-gocat="All" title="Guides grouped by platform"')}${stat(cs.length, pl(cs.length, 'category', 'categories'), 'href="#w-browse" data-jump="w-browse" title="Jump to categories"')}
         <div class="when"><b>${ready && last ? esc(fmt(last.updated)) : '—'}</b><span>last updated</span></div></div></div>
       <div class="w-art" aria-hidden="true"><i></i></div>
     </div></section>
