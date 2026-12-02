@@ -54,6 +54,11 @@ body.compact .hero p{display:none}
 body.compact .chips{padding-top:10px}
 .dochead,.edhead{position:sticky;top:var(--hdr,64px);z-index:4;background:var(--bg);border-bottom:1px solid var(--rule)}
 .dochead{padding:4px 0 18px;margin-bottom:28px}
+.doc-art{position:absolute;right:0;top:0;bottom:0;display:flex;align-items:flex-end;padding-bottom:20px;pointer-events:none}
+.doc-art img{display:block;height:min(170px,70%);width:auto;opacity:.12}
+.dochead .crumbs,.dochead .titlerow,.dochead .meta{position:relative;z-index:1}
+body.compact .doc-art{display:none}
+@media(max-width:600px){.doc-art{display:none}}
 .dochead .actions{border:0;padding:0}
 body.compact .dochead{padding-top:10px;padding-bottom:10px}
 body.compact .dochead h1{font-size:22px}
@@ -576,7 +581,7 @@ function renderDoc(id) {
     (staticMode ? `<a href="https://github.com/${REPO}/edit/${BRANCH}/content/${esc(d.id)}.md" target="_blank" rel="noopener noreferrer">${ICON.edit}Edit on GitHub</a>`
       : w ? `<a href="#edit-${esc(d.id)}">${ICON.edit}Edit</a><button type="button" class="danger" data-act="del">${ICON.trash}Delete</button>` : '');
   app.innerHTML = `<div class="docpage">${sideNav(d)}
-    <main class="docmain"><header class="dochead doc">
+    <main class="docmain"><header class="dochead doc">${(lg => lg ? `<div class="doc-art" aria-hidden="true"><img src="${lg}" alt=""></div>` : '')(CAT_LOGO[String(d.category || '').toLowerCase()])}
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#" class="crumb-home">${ICON.home}Home</a><span>/</span><a href="#library" data-gocat="All">${esc(d.section)}</a><span>/</span><a href="#library" data-gocat="${esc(d.category)}">${esc(d.category)}</a><span>/</span><span aria-current="page">${esc(d.title)}</span></nav>
       <div class="titlerow"><a href="#" class="mini-home" aria-label="Home" title="Home">${ICON.home}</a><h1>${esc(d.title)}</h1>
         <div class="menu"><button class="btn sm" type="button" data-act="menu" aria-haspopup="true" aria-expanded="false">${ICON.copy}Copy page${ICON.chev}</button><div class="list" role="menu" hidden>${menuItems}</div></div></div>
