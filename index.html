@@ -579,6 +579,8 @@ const ICON = {
   doc: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>',
   list: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>'
 };
+// A sub-page's title without its group prefix: "FlagForge — Overview" -> "Overview".
+const shortTitle = x => { const t = x.group && x.title.startsWith(x.group) ? x.title.slice(x.group.length).replace(/^\s*[:\u2014\u2013-]\s*/, '') : ''; return t || x.title; };
 let navCat = null;
 function sideNav(cur) {
   // The dropdown picks a platform (Section); its guides are listed below, under category headings when it has more than one.
@@ -588,14 +590,13 @@ function sideNav(cur) {
   const multi = new Set(list.map(x => x.category)).size > 1;
   let lastCat = null;
   const item = (x, label) => `<li><a href="#doc-${esc(x.id)}"${x.id === cur.id ? ' aria-current="page"' : ''}>${ICON.doc}<span>${esc(label)}</span></a></li>`;
-  const short = x => { const t = x.title.startsWith(x.group) ? x.title.slice(x.group.length).replace(/^\s*[:\u2014\u2013-]\s*/, '') : ''; return t || x.title; };
   const seen = new Set();
   const items = list.map(x => {
     const head = multi && x.category !== lastCat ? `<li class="cathead">${esc(lastCat = x.category)}</li>` : '';
     if (!x.group) return head + item(x, x.title);
     if (seen.has(x.group)) return '';
     seen.add(x.group);
-    return head + `<li class="grp"><details open><summary><span>${ICON.folder}${esc(x.group)}</span></summary><ul>${list.filter(k => k.group === x.group).map(k => item(k, short(k))).join('')}</ul></details></li>`;
+    return head + `<li class="grp"><details open><summary><span>${ICON.folder}${esc(x.group)}</span></summary><ul>${list.filter(k => k.group === x.group).map(k => item(k, shortTitle(k))).join('')}</ul></details></li>`;
   }).join('');
   return `<nav class="sidenav" aria-label="Guides">
     <div class="navsel"><select data-act="navcat" aria-label="Platform">${ss.map(x => `<option value="${esc(x)}"${x === c ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></div>
@@ -615,7 +616,7 @@ function renderDoc(id) {
       : w ? `<a href="#edit-${esc(d.id)}">${ICON.edit}Edit</a><button type="button" class="danger" data-act="del">${ICON.trash}Delete</button>` : '');
   app.innerHTML = `<div class="docpage">${sideNav(d)}
     <main class="docmain"><header class="dochead doc">${(lg => lg ? `<div class="doc-art" aria-hidden="true"><img src="${lg}" alt=""></div>` : '')(CAT_LOGO[String(d.category || '').toLowerCase()])}
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="#" class="crumb-home">${ICON.home}Home</a><span>/</span><a href="#library" data-gocat="All">${esc(d.section)}</a><span>/</span><a href="#library" data-gocat="${esc(d.category)}">${esc(d.category)}</a><span>/</span><span aria-current="page">${esc(d.title)}</span></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#" class="crumb-home">${ICON.home}Home</a><span>/</span><a href="#library" data-gocat="All">${esc(d.section)}</a>${d.category !== d.section ? `<span>/</span><a href="#library" data-gocat="${esc(d.category)}">${esc(d.category)}</a>` : ''}${d.group ? `<span>/</span><a href="#doc-${esc(slugify(d.group))}">${esc(d.group)}</a>` : ''}<span>/</span><span aria-current="page">${esc(d.group ? shortTitle(d) : d.title)}</span></nav>
       <div class="titlerow"><a href="#" class="mini-home" aria-label="Home" title="Home">${ICON.home}</a><h1>${esc(d.title)}</h1>
         <div class="menu"><button class="btn sm" type="button" data-act="menu" aria-haspopup="true" aria-expanded="false">${ICON.copy}Copy page${ICON.chev}</button><div class="list" role="menu" hidden>${menuItems}</div></div></div>
       <div class="meta"><span>Updated ${esc(fmt(d.updated))}</span>${d.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div></header>
