@@ -111,6 +111,7 @@ body.compact .dochead .actions{margin-top:8px}
 .sidenav ul.guides{margin:0;padding:0;border:0}
 .sidenav ul.guides a{display:flex;align-items:flex-start;gap:10px;padding:8px 10px}
 .sidenav ul.guides a svg{flex:none;margin-top:2px;color:var(--mute)}
+.sidenav ul.guides li.none{padding:8px 10px;color:var(--mute);font-size:14px}
 .sidenav ul.guides a[aria-current=page] svg{color:var(--accent)}
 .docmain{padding:26px clamp(20px,4vw,64px) 88px}
 .docmain>*{max-width:920px}
@@ -235,7 +236,7 @@ body.compact .stats .when b{font-size:14px}
 .wsec>h2{font-size:clamp(26px,3vw,34px)}
 .kicker{color:var(--accent);font-size:15px;font-weight:400;letter-spacing:.07em;margin-bottom:12px}
 .wsec .sub{color:var(--mute);margin:10px 0 0;max-width:110ch}
-.wsec .sub code,.card code,.tips code,.callout code{font:.88em "JetBrains Mono",monospace;background:var(--mist);padding:1px 5px;border-radius:5px}
+.wsec .sub code,.card code,.tips code{font:.88em "JetBrains Mono",monospace;background:var(--mist);padding:1px 5px;border-radius:5px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:26px}
 .card{border:1px solid var(--rule);border-radius:12px;padding:22px}
 .ic{width:40px;height:40px;border-radius:10px;background:var(--mist);color:var(--accent);display:grid;place-items:center;margin-bottom:16px}
@@ -267,11 +268,6 @@ body.compact .stats .when b{font-size:14px}
 .tips li{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--rule);color:var(--mute);font-size:15px}
 .tips li b{color:var(--ink);font-weight:600;display:block}
 .tips kbd{flex:none;min-width:34px;height:30px;padding:0 8px;display:grid;place-items:center;font:500 13px "JetBrains Mono",monospace;color:var(--ink);border:1px solid var(--rule);border-bottom-width:2px;border-radius:7px;background:var(--side)}
-.callout{margin-top:clamp(44px,6vw,76px);background:var(--mist);border-radius:14px;padding:clamp(22px,3vw,34px);display:flex;gap:20px 32px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.callout h2{font-size:26px}
-.callout>div:first-child{flex:1 1 420px}
-.callout p{margin:8px 0 0;color:var(--mute);max-width:110ch}
-.callout .cta{margin-top:0}
 .wfoot{margin-top:56px;padding:22px 0 40px;border-top:1px solid var(--rule);color:var(--mute);font-size:14px;display:flex;gap:8px 20px;flex-wrap:wrap;justify-content:space-between}
 .wfoot a{color:var(--mute)}.wfoot a:hover{color:var(--accent)}
 @media(max-width:1000px){.topo{flex-direction:column}.wire{flex-basis:30px}.wire svg{transform:rotate(90deg)}}
@@ -339,7 +335,9 @@ function norm(snap) {
   o._hay = [o.title, o.section, o.category, o.summary, o.tags.join(' '), o.body].join('\n').toLowerCase();
   return o;
 }
-const cats = () => [...new Set(docs.map(d => d.category))].sort((a, b) => a.localeCompare(b));
+// Pinned tabs: always shown, in this order, even before they have any docs. Other categories follow alphabetically.
+const TAB_ORDER = ['Linux', 'LocalStack'];
+const cats = () => { const rest = [...new Set(docs.map(d => d.category))].filter(c => !TAB_ORDER.includes(c)).sort((a, b) => a.localeCompare(b)); return [...TAB_ORDER, ...rest]; };
 const sections = () => [...new Set(docs.map(d => d.section))].sort((a, b) => a.localeCompare(b));
 const byUpdated = (a, b) => (b.updated || '').localeCompare(a.updated || '');
 
@@ -429,6 +427,7 @@ function renderHome() {
   let body = stateBlock();
   if (!body) {
     if (!docs.length) body = `<div class="empty"><h2>No docs yet</h2><p>${staticMode ? 'Add a Markdown file to content/ in the GitHub repo and it will show up here.' : canWrite === false ? 'Guides will show up here once they are published.' : 'Publish your first guide with New doc, or import a Markdown file from the editor.'}</p>${canWrite === false ? '' : '<p><a class="btn primary" href="#new">New doc</a></p>'}</div>`;
+    else if (!list.length && !q && cat !== 'All') body = `<div class="empty"><h2>No ${esc(cat)} guides yet</h2><p>Guides filed under ${esc(cat)} will show up here.</p></div>`;
     else if (!list.length) body = `<div class="empty"><h2>No matches</h2><p>Nothing matches “${esc(qIn.value.trim())}”${cat !== 'All' ? ' in ' + esc(cat) : ''}. Try a command, an error message or a product name.</p></div>`;
     else if (q || cat !== 'All') body = `<div class="group"><div class="rows ${layout}">${list.map(rowHTML).join('')}</div></div>`;
     else body = sections().map(s => `<section class="group"><h2>${esc(s)}</h2><div class="rows ${layout}">${list.filter(d => d.section === s).map(rowHTML).join('')}</div></section>`).join('');
@@ -461,8 +460,6 @@ function renderWelcome() {
   const ready = loaded && !loadErr;
   const stat = (n, label, attrs) => `<a ${attrs}><b>${ready ? n : '—'}</b><span>${label}</span></a>`;
   const pl = (n, one, many) => n === 1 ? one : many;
-  const addHref = staticMode ? newBtn.getAttribute('href') : (db && canWrite !== false) ? '#new' : '';
-  const addExt = staticMode ? ' target="_blank" rel="noopener noreferrer"' : '';
   const ghRepo = `https://github.com/${REPO}`;
 
   let browse = stateBlock();
@@ -543,12 +540,6 @@ function renderWelcome() {
         </ul>
       </section>
 
-      <section class="callout" aria-labelledby="w-add">
-        <div><h2 id="w-add">Add a guide</h2>
-          <p>One Markdown file in <code>content/</code> per guide. Push to <code>main</code> and the site and README rebuild themselves. Never commit a real token or password: use placeholders.</p></div>
-        <div class="cta">${addHref ? `<a class="btn primary" href="${esc(addHref)}"${addExt}>Add a guide</a>` : ''}<a class="btn" href="${ghRepo}" target="_blank" rel="noopener noreferrer">${WICON.gh}View on GitHub</a></div>
-      </section>
-
       <footer class="wfoot"><span>LabTime · runbooks and fixes from an EVE-NG Pro home lab</span><span><a href="#library">All guides</a> · <a href="${ghRepo}" target="_blank" rel="noopener noreferrer">${esc(REPO)}</a></span></footer>
     </div>`;
 }
@@ -569,7 +560,7 @@ function sideNav(cur) {
   const list = docs.filter(x => x.category === c).sort((a, b) => a.title.localeCompare(b.title));
   return `<nav class="sidenav" aria-label="Guides">
     ${(lg => `<div class="navsel${lg ? ' logo' : ''}">${lg ? `<img src="${lg}" alt="">` : ''}<select data-act="navcat" aria-label="Category">${cs.map(x => `<option value="${esc(x)}"${x === c ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></div>`)(CAT_LOGO[String(c || '').toLowerCase()])}
-    <ul class="guides">${list.map(x => `<li><a href="#doc-${esc(x.id)}"${x.id === cur.id ? ' aria-current="page"' : ''}>${ICON.doc}<span>${esc(x.title)}</span></a></li>`).join('')}</ul>
+    <ul class="guides">${list.length ? '' : '<li class="none">No guides yet</li>'}${list.map(x => `<li><a href="#doc-${esc(x.id)}"${x.id === cur.id ? ' aria-current="page"' : ''}>${ICON.doc}<span>${esc(x.title)}</span></a></li>`).join('')}</ul>
   </nav>`;
 }
 function renderDoc(id) {
