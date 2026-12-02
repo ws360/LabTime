@@ -8,6 +8,7 @@ Front matter between --- lines sets the metadata:
     title: Running LocalStack on EVE-NG Pro
     section: EVE-NG            # group heading in the library (default EVE-NG)
     category: LocalStack       # tab in the library (default General)
+    embed: flagforge.html      # optional: a page in the repo root shown full-width below the text
     tags: [localstack, docker]
     summary: One line shown in the library.
     created: 2026-11-30T07:20:00Z
@@ -25,6 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 OUT = CONTENT / "docs.json"
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,79}$")
+EMBED_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,60}\.html$")
 LIMIT = 250_000  # same per-doc limit as the live editor
 
 
@@ -58,6 +60,11 @@ def parse(path: Path) -> dict:
         "updated": meta.get("updated") or meta.get("created", ""),
         "body": body.lstrip("\n"),
     }
+    embed = meta.get("embed", "")
+    if embed:
+        if not EMBED_RE.match(embed) or not (ROOT / embed).is_file():
+            raise SystemExit(f"{path.name}: embed must name an .html file in the repo root")
+        doc["embed"] = embed
     if len(json.dumps(doc).encode()) > LIMIT:
         raise SystemExit(f"{path.name}: larger than {LIMIT // 1000} KB, split it into two docs")
     return doc

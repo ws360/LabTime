@@ -1,5 +1,23 @@
 [
  {
+  "id": "flagforge",
+  "title": "FlagForge: rsync & tar command builder",
+  "section": "Linux",
+  "category": "Linux",
+  "tags": [
+   "rsync",
+   "tar",
+   "backup",
+   "restore",
+   "cli"
+  ],
+  "summary": "Build rsync and tar commands flag by flag, see what each one does, and get the matching restore command.",
+  "created": "2026-12-02T07:30:00Z",
+  "updated": "2026-12-02T07:30:00Z",
+  "body": "## Overview\n\nFlagForge builds `rsync` and `tar` commands one flag at a time. As you pick flags, it updates the full command, a plain-English summary of what it will do, and warnings for risky or conflicting choices.\n\n## How to use it\n\n1. Choose **rsync** or **tar** at the top.\n2. Pick up to ten flags from the list on the right. Search or filter by category to find one.\n3. Fill in **Source-Directory**, **Destination-Directory** and **Target File or Folder**. Add **REMOTE** (`user@host`) to copy to or from another machine over SSH.\n4. Turn on **Monitor progress** for a live progress line (rsync) or a progress bar with `pv` (tar).\n5. Copy the command. Under it, FlagForge gives the matching restore or unpack command.\n\nYour choices are saved in this browser, so the tool opens where you left off.\n",
+  "embed": "flagforge.html"
+ },
+ {
   "id": "localstack-on-eve-ng-pro",
   "title": "Running LocalStack on EVE-NG Pro (Docker nodes)",
   "section": "EVE-NG",

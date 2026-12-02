@@ -115,6 +115,12 @@ body.compact .dochead .actions{margin-top:8px}
 .sidenav ul.guides a[aria-current=page] svg{color:var(--accent)}
 .docmain{padding:26px clamp(20px,4vw,64px) 88px}
 .docmain>*{max-width:920px}
+/* Guides with an embedded tool (front matter: embed: <file>.html) use the full width */
+.docmain>.embed{max-width:none}
+.embed{margin-top:22px;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--bg)}
+.embed iframe{display:block;width:100%;height:calc(100vh - var(--hdr,64px) - 64px);min-height:640px;border:0}
+.embed-bar{display:flex;justify-content:flex-end;padding:8px 14px;border-top:1px solid var(--rule);font-size:14px}
+@media(min-width:1201px){.docpage.wide{grid-template-columns:280px minmax(0,1fr)}.docpage.wide .rail{display:none}}
 .crumbs{font-size:14px;color:var(--mute);margin-bottom:22px;display:flex;flex-wrap:wrap;gap:6px}
 .crumbs a{color:var(--accent);text-decoration:none}.crumbs a:hover{text-decoration:underline}
 .crumbs a.crumb-home{display:inline-flex;align-items:center;gap:6px}.crumbs a.crumb-home svg{width:16px;height:16px}
@@ -299,6 +305,7 @@ const $ = s => document.querySelector(s);
 const app = $('#app'), qIn = $('#q'), newBtn = $('#newBtn');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ID_RE = /^[a-z0-9][a-z0-9-]{0,79}$/;
+const EMBED_RE = /^[a-z0-9][a-z0-9-]{0,60}\.html$/;
 const LIMIT = 250000;
 const DEFAULT_SECTION = 'EVE-NG';
 const CAT_LOGO = {localstack: 'localstack-1.png'};
@@ -331,7 +338,8 @@ function norm(snap) {
   const str = v => typeof v === 'string' ? v : '';
   const o = { id: snap.id, title: str(d.title) || snap.id, section: str(d.section) || DEFAULT_SECTION, category: str(d.category) || 'General', summary: str(d.summary),
     body: str(d.body), updated: str(d.updated), created: str(d.created),
-    tags: Array.isArray(d.tags) ? d.tags.filter(t => typeof t === 'string').slice(0, 12) : [] };
+    tags: Array.isArray(d.tags) ? d.tags.filter(t => typeof t === 'string').slice(0, 12) : [],
+    embed: EMBED_RE.test(str(d.embed)) ? d.embed : '' };
   o._hay = [o.title, o.section, o.category, o.summary, o.tags.join(' '), o.body].join('\n').toLowerCase();
   return o;
 }
@@ -572,15 +580,16 @@ function renderDoc(id) {
   const menuItems = `<button type="button" data-act="copymd">${ICON.copy}Copy as Markdown</button>` +
     (staticMode ? `<a href="https://github.com/${REPO}/edit/${BRANCH}/content/${esc(d.id)}.md" target="_blank" rel="noopener noreferrer">${ICON.edit}Edit on GitHub</a>`
       : w ? `<a href="#edit-${esc(d.id)}">${ICON.edit}Edit</a><button type="button" class="danger" data-act="del">${ICON.trash}Delete</button>` : '');
-  app.innerHTML = `<div class="docpage">${sideNav(d)}
+  app.innerHTML = `<div class="docpage${d.embed ? ' wide' : ''}">${sideNav(d)}
     <main class="docmain"><header class="dochead doc">${(lg => lg ? `<div class="doc-art" aria-hidden="true"><img src="${lg}" alt=""></div>` : '')(CAT_LOGO[String(d.category || '').toLowerCase()])}
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#" class="crumb-home">${ICON.home}Home</a><span>/</span><a href="#library" data-gocat="All">${esc(d.section)}</a><span>/</span><a href="#library" data-gocat="${esc(d.category)}">${esc(d.category)}</a><span>/</span><span aria-current="page">${esc(d.title)}</span></nav>
       <div class="titlerow"><a href="#" class="mini-home" aria-label="Home" title="Home">${ICON.home}</a><h1>${esc(d.title)}</h1>
         <div class="menu"><button class="btn sm" type="button" data-act="menu" aria-haspopup="true" aria-expanded="false">${ICON.copy}Copy page${ICON.chev}</button><div class="list" role="menu" hidden>${menuItems}</div></div></div>
       <div class="meta"><span>Updated ${esc(fmt(d.updated))}</span>${d.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div></header>
-      <article><div class="prose">${md(d.body)}</div></article></main>
+      <article><div class="prose">${md(d.body)}</div></article>${d.embed ? `<div class="embed"><iframe src="${esc(d.embed)}" title="${esc(d.title)}"></iframe><div class="embed-bar"><a href="${esc(d.embed)}" target="_blank" rel="noopener">Open in a new tab</a></div></div>` : ''}</main>
     <aside class="rail"><div class="toc" aria-label="On this page"><h2>${ICON.list}On this page</h2><button type="button" class="totop" data-act="totop">Back to top</button><ol></ol></div></aside></div>`;
   decorate(app.querySelector('.prose'));
+  app.querySelectorAll('.embed iframe').forEach(f => f.addEventListener('load', syncEmbedTheme));
   const hs = [...app.querySelectorAll('.prose h2, .prose h3')];
   const toc = app.querySelector('.toc');
   hs.forEach((h, i) => { h.id = 'sec-' + i; });
@@ -588,6 +597,12 @@ function renderDoc(id) {
   toc.querySelectorAll('ol button').forEach((b, i) => { b.textContent = hs[i].textContent; });
   toc.parentElement.hidden = hs.length < 2;
   spy();
+}
+
+// Embedded tools follow the site's light/dark choice (same-origin pages only).
+function syncEmbedTheme() {
+  const t = document.documentElement.dataset.theme;
+  app.querySelectorAll('.embed iframe').forEach(f => { try { const r = f.contentDocument && f.contentDocument.documentElement; if (r && t) r.dataset.theme = t; } catch (e) {} });
 }
 
 function decorate(root) {
@@ -769,6 +784,7 @@ const applyTheme = () => {
   const next = themeMode === 'light' ? 'dark' : 'light';
   const label = `Theme: ${NAMES[themeMode]}. Click for ${NAMES[next]}`;
   themeBtn.dataset.mode = themeMode; themeBtn.setAttribute('aria-label', label); themeBtn.title = label;
+  syncEmbedTheme();
 };
 applyTheme();
 themeBtn.addEventListener('click', () => { themeMode = themeMode === 'light' ? 'dark' : 'light'; store.set('labtime-theme', themeMode); applyTheme(); });

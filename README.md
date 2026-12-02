@@ -21,6 +21,13 @@ Runbooks and fixes from an EVE-NG Pro home lab: what broke, why, and the exact c
 
 - [Running LocalStack on EVE-NG Pro (Docker nodes)](content/localstack-on-eve-ng-pro.md) — Fix "Failed to start node (12)" and license exit code 55 so LocalStack images run as EVE-NG Pro Docker nodes. · [Read on the site](https://ws360.github.io/LabTime/#doc-localstack-on-eve-ng-pro)  
   `localstack` `docker` `eve-ng-pro` `aws` `azure` `snowflake`
+
+### Linux
+
+**Linux**
+
+- [FlagForge: rsync & tar command builder](content/flagforge.md) — Build rsync and tar commands flag by flag, see what each one does, and get the matching restore command. · [Read on the site](https://ws360.github.io/LabTime/#doc-flagforge)  
+  `rsync` `tar` `backup` `restore` `cli`
 <!-- guides:end -->
 
 ## Add a guide
