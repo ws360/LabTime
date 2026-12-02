@@ -94,8 +94,6 @@ body.compact .dochead .actions{margin-top:8px}
 .sidenav{position:sticky;top:var(--hdr,64px);height:calc(100vh - var(--hdr,64px));overflow:auto;padding:20px 14px 48px;border-right:1px solid var(--rule);background:var(--side)}
 .sidenav select{width:100%;height:46px;border:1px solid var(--rule);border-radius:10px;padding:0 12px;background:var(--field);color:var(--ink);font:500 16px Inter,sans-serif;cursor:pointer}
 .navsel{position:relative;margin-bottom:16px}
-.navsel img{position:absolute;left:12px;top:50%;width:22px;height:22px;margin-top:-11px;object-fit:contain;pointer-events:none}
-.navsel.logo select{padding-left:44px}
 .sidenav a.home,.sidenav summary{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;cursor:pointer}
 .sidenav a.home svg,.sidenav summary svg{flex:none;color:var(--mute)}
 .sidenav details{margin-top:2px}
@@ -111,6 +109,7 @@ body.compact .dochead .actions{margin-top:8px}
 .sidenav ul.guides{margin:0;padding:0;border:0}
 .sidenav ul.guides a{display:flex;align-items:flex-start;gap:10px;padding:8px 10px}
 .sidenav ul.guides a svg{flex:none;margin-top:2px;color:var(--mute)}
+.sidenav ul.guides li.cathead{padding:12px 10px 4px;font:500 12px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .sidenav ul.guides li.none{padding:8px 10px;color:var(--mute);font-size:14px}
 .sidenav ul.guides a[aria-current=page] svg{color:var(--accent)}
 /* Grouped guides (front matter: group + order) show as sub-pages under one heading */
@@ -582,20 +581,24 @@ const ICON = {
 };
 let navCat = null;
 function sideNav(cur) {
-  const cs = cats(), c = navCat && cs.includes(navCat) ? navCat : cur.category;
+  // The dropdown picks a platform (Section); its guides are listed below, under category headings when it has more than one.
+  const ss = sections(), c = navCat && ss.includes(navCat) ? navCat : cur.section;
   const key = x => (x.group || x.title).toLowerCase();
-  const list = docs.filter(x => x.category === c).sort((a, b) => key(a).localeCompare(key(b)) || a.order - b.order || a.title.localeCompare(b.title));
+  const list = docs.filter(x => x.section === c).sort((a, b) => a.category.localeCompare(b.category) || key(a).localeCompare(key(b)) || a.order - b.order || a.title.localeCompare(b.title));
+  const multi = new Set(list.map(x => x.category)).size > 1;
+  let lastCat = null;
   const item = (x, label) => `<li><a href="#doc-${esc(x.id)}"${x.id === cur.id ? ' aria-current="page"' : ''}>${ICON.doc}<span>${esc(label)}</span></a></li>`;
   const short = x => { const t = x.title.startsWith(x.group) ? x.title.slice(x.group.length).replace(/^\s*[:\u2014\u2013-]\s*/, '') : ''; return t || x.title; };
   const seen = new Set();
   const items = list.map(x => {
-    if (!x.group) return item(x, x.title);
+    const head = multi && x.category !== lastCat ? `<li class="cathead">${esc(lastCat = x.category)}</li>` : '';
+    if (!x.group) return head + item(x, x.title);
     if (seen.has(x.group)) return '';
     seen.add(x.group);
-    return `<li class="grp"><details open><summary><span>${ICON.folder}${esc(x.group)}</span></summary><ul>${list.filter(k => k.group === x.group).map(k => item(k, short(k))).join('')}</ul></details></li>`;
+    return head + `<li class="grp"><details open><summary><span>${ICON.folder}${esc(x.group)}</span></summary><ul>${list.filter(k => k.group === x.group).map(k => item(k, short(k))).join('')}</ul></details></li>`;
   }).join('');
   return `<nav class="sidenav" aria-label="Guides">
-    ${(lg => `<div class="navsel${lg ? ' logo' : ''}">${lg ? `<img src="${lg}" alt="">` : ''}<select data-act="navcat" aria-label="Category">${cs.map(x => `<option value="${esc(x)}"${x === c ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></div>`)(CAT_LOGO[String(c || '').toLowerCase()])}
+    <div class="navsel"><select data-act="navcat" aria-label="Platform">${ss.map(x => `<option value="${esc(x)}"${x === c ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></div>
     <ul class="guides">${list.length ? items : '<li class="none">No guides yet</li>'}</ul>
   </nav>`;
 }
