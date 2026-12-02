@@ -43,7 +43,7 @@ jobs:
       - name: Assemble site
         run: |
           mkdir -p _site
-          cp -r index.html labtime-1.png assets content _site/
+          cp -r index.html *.png assets content _site/
 
       - uses: actions/configure-pages@v5
 
