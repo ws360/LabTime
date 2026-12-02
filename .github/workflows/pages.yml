@@ -43,7 +43,7 @@ jobs:
       - name: Assemble site
         run: |
           mkdir -p _site
-          cp -r index.html *.png assets content _site/
+          cp -r *.html *.png assets content _site/   # *.html: index.html plus embedded tools (e.g. flagforge.html)
 
       - uses: actions/configure-pages@v5
 
