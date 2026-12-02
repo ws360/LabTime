@@ -763,13 +763,16 @@ const top_=document.querySelector(".top");let io,ioH=-1;
 function watchCmd(h){if(h===ioH)return;ioH=h;if(io)io.disconnect();io=new IntersectionObserver(([en])=>$("mini").classList.toggle("show",!en.isIntersecting),{rootMargin:`-${h}px 0px 0px 0px`});io.observe($("cmdbox"))}
 function setHH(){const h=Math.round(top_.getBoundingClientRect().height);document.documentElement.style.setProperty("--hh",h+"px");watchCmd(h)}
 setHH();if(window.ResizeObserver)new ResizeObserver(setHH).observe(top_,{box:"border-box"});top_.addEventListener("transitionend",setHH);
-const stick=()=>{const y=window.scrollY,on=top_.classList.contains("stuck");if(!on&&y>120)top_.classList.add("stuck");else if(on&&y<20)top_.classList.remove("stuck")};
+/* The left command panel scrolls on its own on wide screens; scrolling it compresses the banner too. */
+const build_=document.querySelector(".build");
+const stick=()=>{const y=Math.max(window.scrollY,build_?build_.scrollTop:0),on=top_.classList.contains("stuck");if(!on&&y>120)top_.classList.add("stuck");else if(on&&y<20)top_.classList.remove("stuck")};
 /* Frozen Flags header: search and categories stay under the banner while the list scrolls. */
 const ph=$("phead"),hhNow=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hh"))||0;
 const phStuck=()=>ph.getBoundingClientRect().top<=hhNow()+1&&ph.parentElement.getBoundingClientRect().top<hhNow();
 /* After a filter change, bring the top of the list back into view so a shorter list doesn't leave a blank page. */
 function keepTop(){if(phStuck())scrollTo({top:ph.parentElement.getBoundingClientRect().top+scrollY-hhNow()})}
 addEventListener("scroll",()=>{stick();ph.classList.toggle("stuck",phStuck())},{passive:true});stick();
+if(build_)build_.addEventListener("scroll",stick,{passive:true});
 syncDst();
 all();
 }

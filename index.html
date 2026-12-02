@@ -647,7 +647,9 @@ function embedToc(f) {
     if (win.innerHeight + win.scrollY >= doc.documentElement.scrollHeight - 4) idx = embedItems.length - 1;
     ol.querySelectorAll('button').forEach(b => { const on = b.dataset.fto === String(idx); b.classList.toggle('active', on); if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
   };
-  let fr = 0; win.addEventListener('scroll', () => { if (!fr) fr = requestAnimationFrame(() => { fr = 0; mark(); }); }, {passive: true});
+  let fr = 0; const onScroll = () => { if (!fr) fr = requestAnimationFrame(() => { fr = 0; mark(); }); };
+  // The tool's own scrolling panels (e.g. FlagForge's command panel on wide screens) count too.
+  [win, ...doc.querySelectorAll('main > *')].forEach(t => t.addEventListener('scroll', onScroll, {passive: true}));
   mark();
 }
 
