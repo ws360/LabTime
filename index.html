@@ -476,7 +476,7 @@ function renderWelcome() {
       <p class="lede">What broke, why, and the exact commands that fixed it. Every guide is tested on real hardware, with the error messages written out so you can search for them.</p>
       <div class="cta"><a class="btn primary" href="#library">Browse the guides ${WICON.right}</a>
         ${ready && last ? `<a class="btn ghost" href="#doc-${esc(last.id)}"><span>Latest: ${esc(last.title)}</span></a>` : ''}</div>
-      <div class="stats">${stat(docs.length, pl(docs.length, 'guide', 'guides'), 'href="#library" title="Browse all guides"')}${stat(cs.length, pl(cs.length, 'topic', 'topics'), 'href="#w-browse" data-jump="w-browse" title="Jump to topics"')}${stat(sections().length, pl(sections().length, 'platform', 'platforms'), 'href="#library" data-gocat="All" title="Guides grouped by platform"')}
+      <div class="stats">${stat(docs.length, pl(docs.length, 'guide', 'guides'), 'href="#library" title="Browse all guides"')}${stat(cs.length, pl(cs.length, 'category', 'categories'), 'href="#w-browse" data-jump="w-browse" title="Jump to categories"')}${stat(sections().length, pl(sections().length, 'platform', 'platforms'), 'href="#library" data-gocat="All" title="Guides grouped by platform"')}
         <div class="when"><b>${ready && last ? esc(fmt(last.updated)) : '—'}</b><span>last updated</span></div></div></div>
       <div class="w-art" aria-hidden="true"><i></i></div>
     </div></section>
@@ -524,8 +524,8 @@ function renderWelcome() {
 
       <section class="wsec" aria-labelledby="w-browse">
         <p class="kicker">Library</p>
-        <h2 id="w-browse">Start with a topic</h2>
-        <p class="sub">Guides are grouped by platform, then by topic. Pick a topic, or read the newest guides below.</p>
+        <h2 id="w-browse">Start with a category</h2>
+        <p class="sub">Guides are grouped by platform, then by category. Pick a category, or read the newest guides below.</p>
         ${browse}
       </section>
 
@@ -627,7 +627,7 @@ function renderEditor(id) {
     <div class="fields">
       <label class="f full">Title<input id="title" required maxlength="140"></label>
       <label class="f">Section <small>platform, shown as the group heading</small><input id="section" list="seclist" placeholder="EVE-NG" maxlength="60"><datalist id="seclist"></datalist></label>
-      <label class="f">Category <small>topic, shown as the tab</small><input id="category" list="catlist" placeholder="e.g. LocalStack" maxlength="60"><datalist id="catlist"></datalist></label>
+      <label class="f">Category <small>shown as the tab</small><input id="category" list="catlist" placeholder="e.g. LocalStack" maxlength="60"><datalist id="catlist"></datalist></label>
       <label class="f full">Tags <small>comma-separated</small><input id="tags" placeholder="localstack, docker" maxlength="200"></label>
       <label class="f full">Summary <small>one line shown in the library</small><input id="summary" maxlength="240"></label>
       <div class="f full">${id ? `<small>Address: #doc-${esc(id)}</small>` : '<small id="slugHint"></small>'}</div>
