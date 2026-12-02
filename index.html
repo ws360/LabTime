@@ -86,7 +86,10 @@ body.compact .dochead .actions{margin-top:8px}
 .empty h2{color:var(--ink);font-size:26px;margin-bottom:8px}
 .docpage{display:grid;grid-template-columns:280px minmax(0,1fr) 272px;align-items:start}
 .sidenav{position:sticky;top:var(--hdr,64px);height:calc(100vh - var(--hdr,64px));overflow:auto;padding:20px 14px 48px;border-right:1px solid var(--rule);background:var(--side)}
-.sidenav select{width:100%;height:46px;border:1px solid var(--rule);border-radius:10px;padding:0 12px;background:var(--field);color:var(--ink);font:500 16px Inter,sans-serif;margin-bottom:16px;cursor:pointer}
+.sidenav select{width:100%;height:46px;border:1px solid var(--rule);border-radius:10px;padding:0 12px;background:var(--field);color:var(--ink);font:500 16px Inter,sans-serif;cursor:pointer}
+.navsel{position:relative;margin-bottom:16px}
+.navsel img{position:absolute;left:12px;top:50%;width:22px;height:22px;margin-top:-11px;object-fit:contain;pointer-events:none}
+.navsel.logo select{padding-left:44px}
 .sidenav a.home,.sidenav summary{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;cursor:pointer}
 .sidenav a.home svg,.sidenav summary svg{flex:none;color:var(--mute)}
 .sidenav details{margin-top:2px}
@@ -296,6 +299,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const ID_RE = /^[a-z0-9][a-z0-9-]{0,79}$/;
 const LIMIT = 250000;
 const DEFAULT_SECTION = 'EVE-NG';
+const CAT_LOGO = {localstack: 'localstack-1.png'};
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let layout = (store => { try { const v = localStorage.getItem('labtime-layout'); return v === 'grid' ? 'grid' : 'list'; } catch (e) { return 'list'; } })();
 const REPO = 'ws360/LabTime', BRANCH = 'main';
@@ -558,7 +562,7 @@ function sideNav(cur) {
   const cs = cats(), c = navCat && cs.includes(navCat) ? navCat : cur.category;
   const list = docs.filter(x => x.category === c).sort((a, b) => a.title.localeCompare(b.title));
   return `<nav class="sidenav" aria-label="Guides">
-    <select data-act="navcat" aria-label="Category">${cs.map(x => `<option value="${esc(x)}"${x === c ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select>
+    ${(lg => `<div class="navsel${lg ? ' logo' : ''}">${lg ? `<img src="${lg}" alt="">` : ''}<select data-act="navcat" aria-label="Category">${cs.map(x => `<option value="${esc(x)}"${x === c ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></div>`)(CAT_LOGO[String(c || '').toLowerCase()])}
     <ul class="guides">${list.map(x => `<li><a href="#doc-${esc(x.id)}"${x.id === cur.id ? ' aria-current="page"' : ''}>${ICON.doc}<span>${esc(x.title)}</span></a></li>`).join('')}</ul>
   </nav>`;
 }
