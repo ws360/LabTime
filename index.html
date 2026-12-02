@@ -28,13 +28,13 @@ a{color:var(--accent)}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.wrap{max-width:1600px;margin:0 auto;padding-inline:max(4vw,16px)}
+.wrap{max-width:2200px;margin:0 auto;padding-inline:clamp(16px,3vw,56px)}
 .top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
 .top .wrap{display:flex;gap:12px;align-items:center;min-height:64px;flex-wrap:wrap;padding-block:10px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:600 25px "Space Grotesk",sans-serif;margin-right:auto}
 .brand svg{flex:none;display:block}
 .brand span{font-weight:400}.brand b{font-weight:600}
-.search{flex:1 1 260px;max-width:420px;position:relative}
+.search{flex:1 1 260px;max-width:clamp(320px,30vw,600px);position:relative}
 .search input{width:100%;height:44px;border:1px solid var(--rule);border-radius:10px;padding:0 44px 0 14px;background:var(--field);font-size:16px}
 .search kbd{position:absolute;right:12px;top:11px;font:12px "JetBrains Mono",monospace;color:var(--mute);border:1px solid var(--rule);border-radius:5px;padding:1px 6px}
 .btn{height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--rule);background:var(--bg);font-weight:500;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
@@ -90,7 +90,7 @@ body.compact .dochead .actions{margin-top:8px}
 .tag{font-size:13px;padding:2px 8px;border-radius:6px;background:var(--mist);color:var(--ink)}
 .empty{padding:48px 0;color:var(--mute);max-width:56ch}
 .empty h2{color:var(--ink);font-size:26px;margin-bottom:8px}
-.docpage{display:grid;grid-template-columns:280px minmax(0,1fr) 272px;align-items:start}
+.docpage{display:grid;grid-template-columns:clamp(230px,16vw,320px) minmax(0,1fr) clamp(220px,15vw,300px);align-items:start}
 .sidenav{position:sticky;top:var(--hdr,64px);height:calc(100vh - var(--hdr,64px));overflow:auto;padding:20px 14px 48px;border-right:1px solid var(--rule);background:var(--side)}
 .sidenav select{width:100%;height:46px;border:1px solid var(--rule);border-radius:10px;padding:0 12px;background:var(--field);color:var(--ink);font:500 16px Inter,sans-serif;cursor:pointer}
 .navsel{position:relative;margin-bottom:16px}
@@ -114,7 +114,7 @@ body.compact .dochead .actions{margin-top:8px}
 .sidenav ul.guides li.none{padding:8px 10px;color:var(--mute);font-size:14px}
 .sidenav ul.guides a[aria-current=page] svg{color:var(--accent)}
 .docmain{padding:26px clamp(20px,4vw,64px) 88px}
-.docmain>*{max-width:920px}
+.docmain>*{max-width:1400px;margin-inline:auto}
 /* Guides with an embedded tool (front matter: embed: <file>.html): the tool gets its own section and "On this page" entry */
 .docmain>.embed{max-width:none}
 .embed-head h2{margin-bottom:0}
@@ -133,7 +133,7 @@ body.compact .mini-home{display:inline-flex}
 body.compact .titlerow{flex-direction:row;align-items:center;gap:12px}
 body.compact .titlerow .menu{margin-top:0}
 body.compact .titlerow h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.doc h1{font-size:clamp(32px,4vw,52px)}
+.doc h1{font-size:clamp(32px,4vw,52px);text-wrap:pretty}
 .menu{position:relative;flex:none;margin-top:8px}
 .menu .list{position:absolute;right:0;top:calc(100% + 6px);min-width:220px;background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:6px;box-shadow:0 14px 34px rgba(0,0,0,.2);z-index:7}
 .menu .list a,.menu .list button{display:flex;width:100%;align-items:center;gap:10px;min-height:40px;padding:8px 12px;border:0;border-radius:8px;background:none;text-decoration:none;color:var(--ink);font-size:15px;text-align:left}
@@ -280,7 +280,7 @@ body.compact .stats .when b{font-size:14px}
 @media(max-width:900px){.w-art{display:none}.w-text{max-width:none}}
 @media(max-width:600px){.navlink .lbl-long{display:none}.stats b{font-size:26px}.stats .when{margin-left:0;text-align:left}.stats .when b{font-size:16px}}
 @media(max-width:1000px){.panes{grid-template-columns:minmax(0,1fr)}#body{min-height:380px}}
-@media(max-width:1200px){.docpage{grid-template-columns:260px minmax(0,1fr)}.rail{display:none}}
+@media(max-width:1100px){.docpage{grid-template-columns:clamp(220px,24vw,280px) minmax(0,1fr)}.rail{display:none}}
 @media(max-width:900px){.docpage{grid-template-columns:minmax(0,1fr)}.sidenav{display:none}}
 @media(max-width:600px){.titlerow{flex-direction:column;gap:4px}.menu{margin-top:0}}
 @media(max-width:600px){.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.chip{flex:none}.fields{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.row .when{text-align:left}.search kbd{display:none}.prose{font-size:16px}}
