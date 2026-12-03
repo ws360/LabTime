@@ -1,6 +1,8 @@
 # FlagForge
 
 > **FlagForge now lives in LabTime.** The app is [`flagforge.html`](../flagforge.html), shown on the site at [Linux / FlagForge](https://ws360.github.io/LabTime/#doc-flagforge). This README and FlagForge's commit history were brought over from the original `ws360/flagforge` repo; its GitHub Pages steps below describe that standalone repo.
+>
+> **History:** [FlagForge's original 12 commits](https://github.com/ws360/LabTime/commits/3269720b84f97d129838d1dff971c7dc21aa5c38), merged into LabTime in 72dd2de. Locally: `git log --full-history -- flagforge.html`.
 
 `lɪnʊks@FlagForge:~#`
 
