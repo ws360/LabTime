@@ -60,6 +60,8 @@ body.compact .chips{padding-top:10px}
 .dochead .crumbs,.dochead .titlerow,.dochead .meta{position:relative;z-index:1}
 body.compact .doc-art{display:none}
 @media(max-width:600px){.doc-art{display:none}}
+.doc-art.fade{align-items:center;padding:0}
+.doc-art.fade i{display:block;height:min(240px,104%);aspect-ratio:var(--ar);background:var(--ink);opacity:.13;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
 .dochead .actions{border:0;padding:0}
 body.compact .dochead{padding-top:10px;padding-bottom:10px}
 body.compact .dochead h1{font-size:22px}
@@ -316,6 +318,8 @@ const LIMIT = 250000;
 const DEFAULT_SECTION = 'eve-ng';
 // Guide header logo: a guide's own `logo` (front matter, a .png in the repo root), else its category's.
 const CAT_LOGO = {};
+// Faded line art on the far right of a page's header, drawn in the text colour (like the welcome banner).
+const DOC_ART = {'dforge-overview': {src: 'anvil-1.png', ar: '487/480'}};
 const LOGO_RE = /^[a-z0-9][a-z0-9-]{0,60}\.png$/;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let layout = (store => { try { const v = localStorage.getItem('labtime-layout'); return v === 'grid' ? 'grid' : 'list'; } catch (e) { return 'list'; } })();
@@ -627,7 +631,7 @@ function renderDoc(id) {
     (staticMode ? `<a href="https://github.com/${REPO}/edit/${BRANCH}/content/${esc(d.id)}.md" target="_blank" rel="noopener noreferrer">${ICON.edit}Edit on GitHub</a>`
       : w ? `<a href="#edit-${esc(d.id)}">${ICON.edit}Edit</a><button type="button" class="danger" data-act="del">${ICON.trash}Delete</button>` : '');
   app.innerHTML = `<div class="docpage">${sideNav(d)}
-    <main class="docmain"><header class="dochead doc">${(lg => lg ? `<div class="doc-art" aria-hidden="true"><img src="${lg}" alt=""></div>` : '')(d.logo || CAT_LOGO[String(d.category || '').toLowerCase()])}
+    <main class="docmain"><header class="dochead doc">${(art => art ? `<div class="doc-art fade" aria-hidden="true"><i style="--m:url('${esc(art.src)}');--ar:${esc(art.ar)}"></i></div>` : '')(DOC_ART[d.id])}${(lg => lg ? `<div class="doc-art" aria-hidden="true"><img src="${lg}" alt=""></div>` : '')(d.logo || CAT_LOGO[String(d.category || '').toLowerCase()])}
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#" class="crumb-home">${ICON.home}Home</a><span>/</span>${(o => o && !d.overview ? `<a href="#doc-${esc(o.id)}">${esc(d.section)}</a>` : `<a href="#library" data-gocat="All">${esc(d.section)}</a>`)(overviewOf(d.section))}${d.category !== d.section && !d.overview ? `<span>/</span><a href="#library" data-gocat="${esc(d.category)}">${esc(d.category)}</a>` : ''}${d.group && d.group !== d.category ? `<span>/</span><a href="#doc-${esc(slugify(d.group))}">${esc(d.group)}</a>` : ''}<span>/</span><span aria-current="page">${esc(d.overview ? 'Overview' : d.group ? shortTitle(d) : d.title)}</span></nav>
       <div class="titlerow"><a href="#" class="mini-home" aria-label="Home" title="Home">${ICON.home}</a><h1>${esc(d.title)}</h1>
         <div class="menu"><button class="btn sm" type="button" data-act="menu" aria-haspopup="true" aria-expanded="false">${ICON.copy}Copy page${ICON.chev}</button><div class="list" role="menu" hidden>${menuItems}</div></div></div>
