@@ -17,6 +17,8 @@ Runbooks and fixes from an EVE-NG Pro home lab: what broke, why, and the exact c
 <!-- guides:start -->
 ### d'Forge
 
+[Overview](content/dforge-overview.md) · [Read on the site](https://ws360.github.io/LabTime/#doc-dforge-overview)
+
 **d'Forge**
 
 - [FlagForge: rsync & tar command builder](content/flagforge-overview.md) — What FlagForge is: an rsync and tar command builder that explains every flag as you pick it. · [Read on the site](https://ws360.github.io/LabTime/#doc-flagforge)  

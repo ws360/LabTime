@@ -13,6 +13,7 @@ Front matter between --- lines sets the metadata:
                                # a group counts as one guide (address #doc-<group>, e.g. #doc-flagforge)
     group_title: FlagForge: rsync & tar command builder   # optional, on any one page: the guide's title in lists
     order: 1                   # optional: position within the group
+    overview: true             # optional: the platform's overview (landing) page; not counted as a guide
     tags: [localstack, docker]
     summary: One line shown in the library.
     created: 2026-11-30T07:20:00Z
@@ -69,6 +70,8 @@ def parse(path: Path) -> dict:
         if not EMBED_RE.match(embed) or not (ROOT / embed).is_file():
             raise SystemExit(f"{path.name}: embed must name an .html file in the repo root")
         doc["embed"] = embed
+    if str(meta.get("overview", "")).lower() == "true":
+        doc["overview"] = True
     if meta.get("group"):
         doc["group"] = meta["group"]
         if meta.get("group_title"):
@@ -104,6 +107,8 @@ def guides(docs: list) -> list:
     """One entry per guide: a single page, or a group of sub-pages counted once."""
     out, groups = [], {}
     for d in docs:
+        if d.get("overview"):
+            continue
         if d.get("group"):
             groups.setdefault(d["group"], []).append(d)
         else:
@@ -126,7 +131,9 @@ def guides_markdown(docs: list) -> str:
     for section in sorted({d["section"] for d in docs}, key=str.lower):
         out.append(f"### {section}\n")
         in_section = [d for d in docs if d["section"] == section]
-        for category in sorted({d["category"] for d in in_section}, key=str.lower):
+        for o in (d for d in in_section if d.get("overview")):
+            out.append(f"[Overview](content/{o['id']}.md) · [Read on the site]({SITE_URL}#doc-{o['id']})\n")
+        for category in sorted({d["category"] for d in in_section if not d.get("overview")}, key=str.lower):
             out.append(f"**{category}**\n")
             for g in sorted(guides([d for d in in_section if d["category"] == category]),
                             key=lambda g: g["updated"], reverse=True):

@@ -119,6 +119,7 @@ body.compact .dochead .actions{margin-top:8px}
 .docmain>*{max-width:1400px;margin-inline:auto}
 /* Guides with an embedded tool (front matter: embed: <file>.html); "On this page" lists the tool's own sections */
 .docmain>.embed{max-width:none}
+.ovlist{margin-top:8px}
 .embed{margin-top:16px;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--bg)}
 .embed iframe{display:block;width:100%;height:calc(100vh - var(--hdr,64px) - 140px);min-height:560px;border:0}
 .embed-bar{display:flex;justify-content:flex-end;padding:8px 14px;border-top:1px solid var(--rule);font-size:14px}
@@ -341,6 +342,7 @@ function norm(snap) {
     body: str(d.body), updated: str(d.updated), created: str(d.created),
     tags: Array.isArray(d.tags) ? d.tags.filter(t => typeof t === 'string').slice(0, 12) : [],
     embed: EMBED_RE.test(str(d.embed)) ? d.embed : '',
+    overview: d.overview === true || d.overview === 'true',
     group: str(d.group), groupTitle: str(d.groupTitle), order: Number.isFinite(Number(d.order)) ? Number(d.order) : 0 };
   o._hay = [o.title, o.group, o.section, o.category, o.summary, o.tags.join(' '), o.body].join('\n').toLowerCase();
   return o;
@@ -350,9 +352,11 @@ const TAB_ORDER = [];
 const cats = () => { const rest = [...new Set(docs.map(d => d.category))].filter(c => !TAB_ORDER.includes(c)).sort((a, b) => a.localeCompare(b)); return [...TAB_ORDER, ...rest]; };
 const sections = () => [...new Set(docs.map(d => d.section))].sort((a, b) => a.localeCompare(b));
 // A guide is one page, or one group of sub-pages (front matter: group). Counts and library rows use guides, not pages.
+// A platform's overview page (front matter: overview: true) is its landing page, not a guide.
+const overviewOf = sec => docs.find(x => x.overview && x.section === sec);
 function guides() {
   const out = [], groups = new Map();
-  docs.forEach(d => { if (!d.group) { out.push(d); return; } const k = d.category + '\u0000' + d.group; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(d); });
+  docs.forEach(d => { if (d.overview) return; if (!d.group) { out.push(d); return; } const k = d.category + '\u0000' + d.group; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(d); });
   groups.forEach(kids => {
     kids.sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
     const f = kids[0];
@@ -454,7 +458,7 @@ function renderHome() {
     else if (!list.length && !q && cat !== 'All') body = `<div class="empty"><h2>No ${esc(cat)} guides yet</h2><p>Guides filed under ${esc(cat)} will show up here.</p></div>`;
     else if (!list.length) body = `<div class="empty"><h2>No matches</h2><p>Nothing matches “${esc(qIn.value.trim())}”${cat !== 'All' ? ' in ' + esc(cat) : ''}. Try a command, an error message or a product name.</p></div>`;
     else if (q || cat !== 'All') body = `<div class="group"><div class="rows ${layout}">${list.map(rowHTML).join('')}</div></div>`;
-    else body = sections().map(s => `<section class="group"><h2>${esc(s)}</h2><div class="rows ${layout}">${list.filter(d => d.section === s).map(rowHTML).join('')}</div></section>`).join('');
+    else body = sections().filter(s => list.some(d => d.section === s)).map(s => `<section class="group"><h2>${(o => o ? `<a href="#doc-${esc(o.id)}">${esc(s)}</a>` : esc(s))(overviewOf(s))}</h2><div class="rows ${layout}">${list.filter(d => d.section === s).map(rowHTML).join('')}</div></section>`).join('');
     const what = (q ? ` matching “${esc(qIn.value.trim())}”` : '') + (cat !== 'All' ? ` in ${esc(cat)}` : '');
     body = `<div class="resbar"><p>Showing <b>${list.length}</b> of <b>${docs.length}</b> ${docs.length === 1 ? 'guide' : 'guides'}${what}</p>
       <div class="seg" role="group" aria-label="Layout">
@@ -586,7 +590,8 @@ function sideNav(cur) {
   // The dropdown picks a platform (Section); its guides are listed below, under category headings when it has more than one.
   const ss = sections(), c = navCat && ss.includes(navCat) ? navCat : cur.section;
   const key = x => (x.group || x.title).toLowerCase();
-  const list = docs.filter(x => x.section === c).sort((a, b) => a.category.localeCompare(b.category) || key(a).localeCompare(key(b)) || a.order - b.order || a.title.localeCompare(b.title));
+  const ov = overviewOf(c);
+  const list = docs.filter(x => x.section === c && !x.overview).sort((a, b) => a.category.localeCompare(b.category) || key(a).localeCompare(key(b)) || a.order - b.order || a.title.localeCompare(b.title));
   const multi = new Set(list.map(x => x.category)).size > 1;
   let lastCat = null;
   const item = (x, label) => `<li><a href="#doc-${esc(x.id)}"${x.id === cur.id ? ' aria-current="page"' : ''}>${ICON.doc}<span>${esc(label)}</span></a></li>`;
@@ -600,7 +605,7 @@ function sideNav(cur) {
   }).join('');
   return `<nav class="sidenav" aria-label="Guides">
     <div class="navsel"><select data-act="navcat" aria-label="Platform">${ss.map(x => `<option value="${esc(x)}"${x === c ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></div>
-    <ul class="guides">${list.length ? items : '<li class="none">No guides yet</li>'}</ul>
+    <ul class="guides">${ov ? item(ov, c + ' overview') : ''}${list.length ? items : '<li class="none">No guides yet</li>'}</ul>
   </nav>`;
 }
 function renderDoc(id) {
@@ -616,11 +621,11 @@ function renderDoc(id) {
       : w ? `<a href="#edit-${esc(d.id)}">${ICON.edit}Edit</a><button type="button" class="danger" data-act="del">${ICON.trash}Delete</button>` : '');
   app.innerHTML = `<div class="docpage">${sideNav(d)}
     <main class="docmain"><header class="dochead doc">${(lg => lg ? `<div class="doc-art" aria-hidden="true"><img src="${lg}" alt=""></div>` : '')(CAT_LOGO[String(d.category || '').toLowerCase()])}
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="#" class="crumb-home">${ICON.home}Home</a><span>/</span><a href="#library" data-gocat="All">${esc(d.section)}</a>${d.category !== d.section ? `<span>/</span><a href="#library" data-gocat="${esc(d.category)}">${esc(d.category)}</a>` : ''}${d.group && d.group !== d.category ? `<span>/</span><a href="#doc-${esc(slugify(d.group))}">${esc(d.group)}</a>` : ''}<span>/</span><span aria-current="page">${esc(d.group ? shortTitle(d) : d.title)}</span></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#" class="crumb-home">${ICON.home}Home</a><span>/</span>${(o => o && !d.overview ? `<a href="#doc-${esc(o.id)}">${esc(d.section)}</a>` : `<a href="#library" data-gocat="All">${esc(d.section)}</a>`)(overviewOf(d.section))}${d.category !== d.section && !d.overview ? `<span>/</span><a href="#library" data-gocat="${esc(d.category)}">${esc(d.category)}</a>` : ''}${d.group && d.group !== d.category ? `<span>/</span><a href="#doc-${esc(slugify(d.group))}">${esc(d.group)}</a>` : ''}<span>/</span><span aria-current="page">${esc(d.overview ? 'Overview' : d.group ? shortTitle(d) : d.title)}</span></nav>
       <div class="titlerow"><a href="#" class="mini-home" aria-label="Home" title="Home">${ICON.home}</a><h1>${esc(d.title)}</h1>
         <div class="menu"><button class="btn sm" type="button" data-act="menu" aria-haspopup="true" aria-expanded="false">${ICON.copy}Copy page${ICON.chev}</button><div class="list" role="menu" hidden>${menuItems}</div></div></div>
       <div class="meta"><span>Updated ${esc(fmt(d.updated))}</span>${d.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div></header>
-      <article><div class="prose">${md(d.body)}</div></article>${d.embed ? `<div class="embed"><iframe src="${esc(d.embed)}" title="${esc(d.title)}"></iframe><div class="embed-bar"><a href="${esc(d.embed)}" target="_blank" rel="noopener">Open in a new tab</a></div></div>` : ''}</main>
+      <article><div class="prose">${md(d.body)}</div>${d.overview ? `<div class="prose"><h2>Apps and tools</h2></div><div class="rows list ovlist">${guides().filter(g => g.section === d.section).sort(byUpdated).map(rowHTML).join('') || '<p class="none">Nothing here yet.</p>'}</div>` : ''}</article>${d.embed ? `<div class="embed"><iframe src="${esc(d.embed)}" title="${esc(d.title)}"></iframe><div class="embed-bar"><a href="${esc(d.embed)}" target="_blank" rel="noopener">Open in a new tab</a></div></div>` : ''}</main>
     <aside class="rail"><div class="toc" aria-label="On this page"><h2>${ICON.list}On this page</h2><button type="button" class="totop" data-act="totop">Back to top</button><ol></ol></div></aside></div>`;
   decorate(app.querySelector('.prose'));
   const hs = [...app.querySelectorAll('.prose h2, .prose h3')];
