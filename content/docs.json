@@ -3,7 +3,7 @@
   "id": "flagforge-app",
   "title": "FlagForge — Interactive app",
   "section": "d'Forge",
-  "category": "FlagForge",
+  "category": "d'Forge",
   "tags": [
    "rsync",
    "tar",
@@ -23,7 +23,7 @@
   "id": "flagforge-how-to-use",
   "title": "FlagForge — How to use it",
   "section": "d'Forge",
-  "category": "FlagForge",
+  "category": "d'Forge",
   "tags": [
    "rsync",
    "tar",
@@ -42,7 +42,7 @@
   "id": "flagforge-overview",
   "title": "FlagForge — Overview",
   "section": "d'Forge",
-  "category": "FlagForge",
+  "category": "d'Forge",
   "tags": [
    "rsync",
    "tar",

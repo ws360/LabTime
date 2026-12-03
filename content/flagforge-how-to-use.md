@@ -3,7 +3,7 @@ title: FlagForge — How to use it
 group: FlagForge
 order: 2
 section: d'Forge
-category: FlagForge
+category: d'Forge
 tags: [rsync, tar, backup, restore, cli]
 summary: Build an rsync or tar command in FlagForge, step by step.
 created: 2026-12-02T07:30:00Z

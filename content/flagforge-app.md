@@ -3,7 +3,7 @@ title: FlagForge — Interactive app
 group: FlagForge
 order: 3
 section: d'Forge
-category: FlagForge
+category: d'Forge
 tags: [rsync, tar, backup, restore, cli]
 summary: The FlagForge app: pick flags and paths, and copy the finished rsync or tar command.
 embed: flagforge.html

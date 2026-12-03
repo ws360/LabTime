@@ -4,7 +4,7 @@ group: FlagForge
 group_title: FlagForge: rsync & tar command builder
 order: 1
 section: d'Forge
-category: FlagForge
+category: d'Forge
 tags: [rsync, tar, backup, restore, cli]
 summary: What FlagForge is: an rsync and tar command builder that explains every flag as you pick it.
 created: 2026-12-02T07:30:00Z
