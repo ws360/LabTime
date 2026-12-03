@@ -321,7 +321,8 @@ const DEFAULT_SECTION = 'eve-ng';
 // Guide header logo: a guide's own `logo` (front matter, a .png in the repo root), else its category's.
 const CAT_LOGO = {};
 // Faded line art on the far right of a page's header, drawn in the text colour (like the welcome banner).
-const DOC_ART = {'dforge-overview': {src: 'anvil-1.png', ar: '487/480'}};
+const ANVIL = {src: 'anvil-1.png', ar: '487/480'};
+const DOC_ART = {'dforge-overview': ANVIL, 'flagforge-overview': ANVIL, 'flagforge-how-to-use': ANVIL, 'flagforge-app': ANVIL};
 const LOGO_RE = /^[a-z0-9][a-z0-9-]{0,60}\.png$/;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let layout = (store => { try { const v = localStorage.getItem('labtime-layout'); return v === 'grid' ? 'grid' : 'list'; } catch (e) { return 'list'; } })();
