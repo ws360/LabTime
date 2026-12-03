@@ -1,6 +1,7 @@
 ---
 title: d'Forge — Overview
 overview: true
+list_title: Apps and tools
 section: d'Forge
 category: d'Forge
 tags: [apps, tools]

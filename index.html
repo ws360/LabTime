@@ -342,14 +342,14 @@ function norm(snap) {
     body: str(d.body), updated: str(d.updated), created: str(d.created),
     tags: Array.isArray(d.tags) ? d.tags.filter(t => typeof t === 'string').slice(0, 12) : [],
     embed: EMBED_RE.test(str(d.embed)) ? d.embed : '',
-    overview: d.overview === true || d.overview === 'true',
+    overview: d.overview === true || d.overview === 'true', listTitle: str(d.listTitle),
     group: str(d.group), groupTitle: str(d.groupTitle), order: Number.isFinite(Number(d.order)) ? Number(d.order) : 0 };
   o._hay = [o.title, o.group, o.section, o.category, o.summary, o.tags.join(' '), o.body].join('\n').toLowerCase();
   return o;
 }
 // Pinned tabs: always shown, in this order, even before they have any docs. Other categories follow alphabetically.
 const TAB_ORDER = [];
-const cats = () => { const rest = [...new Set(docs.map(d => d.category))].filter(c => !TAB_ORDER.includes(c)).sort((a, b) => a.localeCompare(b)); return [...TAB_ORDER, ...rest]; };
+const cats = () => { const rest = [...new Set(docs.filter(d => !d.overview).map(d => d.category))].filter(c => !TAB_ORDER.includes(c)).sort((a, b) => a.localeCompare(b)); return [...TAB_ORDER, ...rest]; };
 const sections = () => [...new Set(docs.map(d => d.section))].sort((a, b) => a.localeCompare(b));
 // A guide is one page, or one group of sub-pages (front matter: group). Counts and library rows use guides, not pages.
 // A platform's overview page (front matter: overview: true) is its landing page, not a guide.
@@ -625,7 +625,7 @@ function renderDoc(id) {
       <div class="titlerow"><a href="#" class="mini-home" aria-label="Home" title="Home">${ICON.home}</a><h1>${esc(d.title)}</h1>
         <div class="menu"><button class="btn sm" type="button" data-act="menu" aria-haspopup="true" aria-expanded="false">${ICON.copy}Copy page${ICON.chev}</button><div class="list" role="menu" hidden>${menuItems}</div></div></div>
       <div class="meta"><span>Updated ${esc(fmt(d.updated))}</span>${d.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div></header>
-      <article><div class="prose">${md(d.body)}</div>${d.overview ? `<div class="prose"><h2>Apps and tools</h2></div><div class="rows list ovlist">${guides().filter(g => g.section === d.section).sort(byUpdated).map(rowHTML).join('') || '<p class="none">Nothing here yet.</p>'}</div>` : ''}</article>${d.embed ? `<div class="embed"><iframe src="${esc(d.embed)}" title="${esc(d.title)}"></iframe><div class="embed-bar"><a href="${esc(d.embed)}" target="_blank" rel="noopener">Open in a new tab</a></div></div>` : ''}</main>
+      <article><div class="prose">${md(d.body)}</div>${d.overview ? `<div class="prose"><h2>${esc(d.listTitle || 'Guides')}</h2></div><div class="rows list ovlist">${guides().filter(g => g.section === d.section).sort(byUpdated).map(rowHTML).join('') || '<p class="none">Nothing here yet.</p>'}</div>` : ''}</article>${d.embed ? `<div class="embed"><iframe src="${esc(d.embed)}" title="${esc(d.title)}"></iframe><div class="embed-bar"><a href="${esc(d.embed)}" target="_blank" rel="noopener">Open in a new tab</a></div></div>` : ''}</main>
     <aside class="rail"><div class="toc" aria-label="On this page"><h2>${ICON.list}On this page</h2><button type="button" class="totop" data-act="totop">Back to top</button><ol></ol></div></aside></div>`;
   decorate(app.querySelector('.prose'));
   const hs = [...app.querySelectorAll('.prose h2, .prose h3')];

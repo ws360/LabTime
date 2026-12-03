@@ -14,6 +14,7 @@ Front matter between --- lines sets the metadata:
     group_title: FlagForge: rsync & tar command builder   # optional, on any one page: the guide's title in lists
     order: 1                   # optional: position within the group
     overview: true             # optional: the platform's overview (landing) page; not counted as a guide
+    list_title: Apps and tools # optional, overview pages: heading of the generated guide list (default Guides)
     tags: [localstack, docker]
     summary: One line shown in the library.
     created: 2026-11-30T07:20:00Z
@@ -72,6 +73,8 @@ def parse(path: Path) -> dict:
         doc["embed"] = embed
     if str(meta.get("overview", "")).lower() == "true":
         doc["overview"] = True
+        if meta.get("list_title"):
+            doc["listTitle"] = meta["list_title"]
     if meta.get("group"):
         doc["group"] = meta["group"]
         if meta.get("group_title"):
