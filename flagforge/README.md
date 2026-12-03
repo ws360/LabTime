@@ -1,5 +1,7 @@
 # FlagForge
 
+> **FlagForge now lives in LabTime.** The app is [`flagforge.html`](../flagforge.html), shown on the site at [Linux / FlagForge](https://ws360.github.io/LabTime/#doc-flagforge). This README and FlagForge's commit history were brought over from the original `ws360/flagforge` repo; its GitHub Pages steps below describe that standalone repo.
+
 `lɪnʊks@FlagForge:~#`
 
 **rsync & tar commands, explained.** FlagForge is a single-page web app for building `rsync` and `tar` commands without memorizing flags.
