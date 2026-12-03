@@ -313,7 +313,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const ID_RE = /^[a-z0-9][a-z0-9-]{0,79}$/;
 const EMBED_RE = /^[a-z0-9][a-z0-9-]{0,60}\.html$/;
 const LIMIT = 250000;
-const DEFAULT_SECTION = 'EVE-NG';
+const DEFAULT_SECTION = 'eve-ng';
 // Guide header logo: a guide's own `logo` (front matter, a .png in the repo root), else its category's.
 const CAT_LOGO = {};
 const LOGO_RE = /^[a-z0-9][a-z0-9-]{0,60}\.png$/;
@@ -711,7 +711,7 @@ function renderEditor(id) {
     ${draft ? `<div class="note">Unsaved draft restored. <button type="button" class="btn sm" data-act="discard">Discard draft</button></div>` : ''}
     <div class="fields">
       <label class="f full">Title<input id="title" required maxlength="140"></label>
-      <label class="f">Section <small>platform, shown as the group heading</small><input id="section" list="seclist" placeholder="EVE-NG" maxlength="60"><datalist id="seclist"></datalist></label>
+      <label class="f">Section <small>platform, shown as the group heading</small><input id="section" list="seclist" placeholder="eve-ng" maxlength="60"><datalist id="seclist"></datalist></label>
       <label class="f">Category <small>shown as the tab</small><input id="category" list="catlist" placeholder="e.g. LocalStack" maxlength="60"><datalist id="catlist"></datalist></label>
       <label class="f full">Tags <small>comma-separated</small><input id="tags" placeholder="localstack, docker" maxlength="200"></label>
       <label class="f full">Summary <small>one line shown in the library</small><input id="summary" maxlength="240"></label>
@@ -883,7 +883,7 @@ route();
         docs = arr.filter(o => o && typeof o.id === 'string').map(o => norm({id: o.id, exists: true, data: () => o})).filter(Boolean);
         canWrite = false; staticMode = true;
         const today = new Date().toISOString().slice(0, 10) + 'T00:00:00Z';
-        const tpl = `---\ntitle: New guide title\nsection: EVE-NG\ncategory: LocalStack\ntags: [eve-ng]\nsummary: One line shown in the library.\ncreated: ${today}\nupdated: ${today}\n---\n\n## Overview\n\nWhat this guide fixes, in one or two sentences.\n`;
+        const tpl = `---\ntitle: New guide title\nsection: eve-ng\ncategory: eve-ng\ntags: [eve-ng]\nsummary: One line shown in the library.\ncreated: ${today}\nupdated: ${today}\n---\n\n## Overview\n\nWhat this guide fixes, in one or two sentences.\n`;
         newBtn.href = `https://github.com/${REPO}/new/${BRANCH}/content?filename=new-guide.md&value=${encodeURIComponent(tpl)}`;
         newBtn.target = '_blank'; newBtn.rel = 'noopener noreferrer'; newBtn.title = 'Opens GitHub: name the file, fill in the template, commit';
         clearTimeout(timer); loaded = true; loadErr = ''; refresh(); return;

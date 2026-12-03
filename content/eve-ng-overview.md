@@ -1,15 +1,15 @@
 ---
-title: EVE-NG — Overview
+title: eve-ng — Overview
 overview: true
-section: EVE-NG
-category: EVE-NG
+section: eve-ng
+category: eve-ng
 tags: [eve-ng, eve-ng-pro, lab]
 summary: Guides for the EVE-NG Pro lab, and the lab they're tested on.
 created: 2026-12-03T06:15:00Z
 updated: 2026-12-03T06:15:00Z
 ---
 
-## What EVE-NG covers
+## What eve-ng covers
 
 Guides for the EVE-NG Pro lab: getting nodes to start, connecting them, and fixing what breaks. Each one starts from a real failure and ends with commands that work, tested on the lab below.
 

@@ -6,7 +6,7 @@ Front matter between --- lines sets the metadata:
 
     ---
     title: Running LocalStack on EVE-NG Pro
-    section: EVE-NG            # group heading in the library (default EVE-NG)
+    section: eve-ng            # group heading in the library (default eve-ng)
     category: LocalStack       # tab in the library (default General)
     embed: flagforge.html      # optional: a page in the repo root shown below the text
     group: FlagForge           # optional: show as a sub-page under this heading in the sidebar;
@@ -59,7 +59,7 @@ def parse(path: Path) -> dict:
     doc = {
         "id": doc_id,
         "title": meta.get("title") or doc_id,
-        "section": meta.get("section") or "EVE-NG",
+        "section": meta.get("section") or "eve-ng",
         "category": meta.get("category") or "General",
         "tags": meta.get("tags") if isinstance(meta.get("tags"), list) else [],
         "summary": meta.get("summary", ""),
