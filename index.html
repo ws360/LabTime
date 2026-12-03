@@ -346,7 +346,7 @@ function norm(snap) {
   return o;
 }
 // Pinned tabs: always shown, in this order, even before they have any docs. Other categories follow alphabetically.
-const TAB_ORDER = ['Linux', 'LocalStack'];
+const TAB_ORDER = [];
 const cats = () => { const rest = [...new Set(docs.map(d => d.category))].filter(c => !TAB_ORDER.includes(c)).sort((a, b) => a.localeCompare(b)); return [...TAB_ORDER, ...rest]; };
 const sections = () => [...new Set(docs.map(d => d.section))].sort((a, b) => a.localeCompare(b));
 // A guide is one page, or one group of sub-pages (front matter: group). Counts and library rows use guides, not pages.
@@ -616,7 +616,7 @@ function renderDoc(id) {
       : w ? `<a href="#edit-${esc(d.id)}">${ICON.edit}Edit</a><button type="button" class="danger" data-act="del">${ICON.trash}Delete</button>` : '');
   app.innerHTML = `<div class="docpage">${sideNav(d)}
     <main class="docmain"><header class="dochead doc">${(lg => lg ? `<div class="doc-art" aria-hidden="true"><img src="${lg}" alt=""></div>` : '')(CAT_LOGO[String(d.category || '').toLowerCase()])}
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="#" class="crumb-home">${ICON.home}Home</a><span>/</span><a href="#library" data-gocat="All">${esc(d.section)}</a>${d.category !== d.section ? `<span>/</span><a href="#library" data-gocat="${esc(d.category)}">${esc(d.category)}</a>` : ''}${d.group ? `<span>/</span><a href="#doc-${esc(slugify(d.group))}">${esc(d.group)}</a>` : ''}<span>/</span><span aria-current="page">${esc(d.group ? shortTitle(d) : d.title)}</span></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#" class="crumb-home">${ICON.home}Home</a><span>/</span><a href="#library" data-gocat="All">${esc(d.section)}</a>${d.category !== d.section ? `<span>/</span><a href="#library" data-gocat="${esc(d.category)}">${esc(d.category)}</a>` : ''}${d.group && d.group !== d.category ? `<span>/</span><a href="#doc-${esc(slugify(d.group))}">${esc(d.group)}</a>` : ''}<span>/</span><span aria-current="page">${esc(d.group ? shortTitle(d) : d.title)}</span></nav>
       <div class="titlerow"><a href="#" class="mini-home" aria-label="Home" title="Home">${ICON.home}</a><h1>${esc(d.title)}</h1>
         <div class="menu"><button class="btn sm" type="button" data-act="menu" aria-haspopup="true" aria-expanded="false">${ICON.copy}Copy page${ICON.chev}</button><div class="list" role="menu" hidden>${menuItems}</div></div></div>
       <div class="meta"><span>Updated ${esc(fmt(d.updated))}</span>${d.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div></header>

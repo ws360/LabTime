@@ -2,8 +2,8 @@
  {
   "id": "flagforge-app",
   "title": "FlagForge — Interactive app",
-  "section": "Linux",
-  "category": "Linux",
+  "section": "d'Forge",
+  "category": "FlagForge",
   "tags": [
    "rsync",
    "tar",
@@ -22,8 +22,8 @@
  {
   "id": "flagforge-how-to-use",
   "title": "FlagForge — How to use it",
-  "section": "Linux",
-  "category": "Linux",
+  "section": "d'Forge",
+  "category": "FlagForge",
   "tags": [
    "rsync",
    "tar",
@@ -41,8 +41,8 @@
  {
   "id": "flagforge-overview",
   "title": "FlagForge — Overview",
-  "section": "Linux",
-  "category": "Linux",
+  "section": "d'Forge",
+  "category": "FlagForge",
   "tags": [
    "rsync",
    "tar",
