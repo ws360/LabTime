@@ -143,6 +143,8 @@ body.compact .titlerow .menu{margin-top:0}
 body.compact .titlerow h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .doc h1{font-size:clamp(32px,4vw,52px);text-wrap:pretty}
 .menu{position:relative;flex:none;margin-top:8px}
+.docacts{display:flex;gap:8px;flex:none;margin-top:8px}
+.docacts .danger{color:var(--danger)}
 .menu .list{position:absolute;right:0;top:calc(100% + 6px);min-width:220px;background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:6px;box-shadow:0 14px 34px rgba(0,0,0,.2);z-index:7}
 .menu .list a,.menu .list button{display:flex;width:100%;align-items:center;gap:10px;min-height:40px;padding:8px 12px;border:0;border-radius:8px;background:none;text-decoration:none;color:var(--ink);font-size:15px;text-align:left}
 .menu .list a:hover,.menu .list button:hover{background:var(--mist)}
@@ -290,7 +292,7 @@ body.compact .stats .when b{font-size:14px}
 @media(max-width:1000px){.panes{grid-template-columns:minmax(0,1fr)}#body{min-height:380px}}
 @media(max-width:1100px){.docpage{grid-template-columns:clamp(220px,24vw,280px) minmax(0,1fr)}.rail{display:none}}
 @media(max-width:900px){.docpage{grid-template-columns:minmax(0,1fr)}.sidenav{display:none}}
-@media(max-width:600px){.titlerow{flex-direction:column;gap:4px}.menu{margin-top:0}}
+@media(max-width:600px){.titlerow{flex-direction:column;gap:4px}.menu,.docacts{margin-top:0}}
 @media(max-width:600px){.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.chip{flex:none}.fields{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.row .when{text-align:left}.search kbd{display:none}.prose{font-size:16px}}
 @media(prefers-reduced-motion:no-preference){.row,.chip,.toc button{transition:background .15s,color .15s}.hero h1,.welcome h1,.dochead h1,.edhead h1{transition:font-size .15s}}
 </style>
@@ -575,7 +577,6 @@ function renderWelcome() {
         <ul class="tips">
           <li><kbd>/</kbd><div><b>Search anything</b>Titles, commands, tags and error text.</div></li>
           <li><kbd>Copy</kbd><div><b>Copy a command</b>Each code block copies on its own.</div></li>
-          <li><kbd>MD</kbd><div><b>Take a guide with you</b>Copy page → Copy as Markdown.</div></li>
           <li><kbd>◐</kbd><div><b>Light or dark</b>The theme button switches between Light and Dark.</div></li>
         </ul>
       </section>
@@ -627,14 +628,13 @@ function renderDoc(id) {
   if (!d) { app.innerHTML = `<div class="wrap">${stateBlock() || `<div class="empty"><h2>Doc not found</h2><p>It may have been renamed or deleted. <a href="#library">Back to all docs</a></p></div>`}</div>`; return; }
   document.title = d.title + ' · LabTime Docs';
   const w = canWrite !== false && db;
-  const menuItems = `<button type="button" data-act="copymd">${ICON.copy}Copy as Markdown</button>` +
-    (staticMode ? `<a href="https://github.com/${REPO}/edit/${BRANCH}/content/${esc(d.id)}.md" target="_blank" rel="noopener noreferrer">${ICON.edit}Edit on GitHub</a>`
-      : w ? `<a href="#edit-${esc(d.id)}">${ICON.edit}Edit</a><button type="button" class="danger" data-act="del">${ICON.trash}Delete</button>` : '');
+  // Owners and Editors get Edit and Delete here (Claude copy only); everyone else sees no buttons.
+  const actions = w && !staticMode ? `<div class="docacts"><a class="btn sm" href="#edit-${esc(d.id)}">${ICON.edit}Edit</a><button type="button" class="btn sm danger" data-act="del">${ICON.trash}Delete</button></div>` : '';
   app.innerHTML = `<div class="docpage">${sideNav(d)}
     <main class="docmain"><header class="dochead doc">${(art => art ? `<div class="doc-art fade" aria-hidden="true"><i style="--m:url('${esc(art.src)}');--ar:${esc(art.ar)}"></i></div>` : '')(DOC_ART[d.id])}${(lg => lg ? `<div class="doc-art" aria-hidden="true"><img src="${lg}" alt=""></div>` : '')(d.logo || CAT_LOGO[String(d.category || '').toLowerCase()])}
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#" class="crumb-home">${ICON.home}Home</a><span>/</span>${(o => o && !d.overview ? `<a href="#doc-${esc(o.id)}">${esc(d.section)}</a>` : `<a href="#library" data-gocat="All">${esc(d.section)}</a>`)(overviewOf(d.section))}${d.category !== d.section && !d.overview ? `<span>/</span><a href="#library" data-gocat="${esc(d.category)}">${esc(d.category)}</a>` : ''}${d.group && d.group !== d.category ? `<span>/</span><a href="#doc-${esc(slugify(d.group))}">${esc(d.group)}</a>` : ''}<span>/</span><span aria-current="page">${esc(d.overview ? 'Overview' : d.group ? shortTitle(d) : d.title)}</span></nav>
       <div class="titlerow"><a href="#" class="mini-home" aria-label="Home" title="Home">${ICON.home}</a><h1>${esc(d.title)}</h1>
-        <div class="menu"><button class="btn sm" type="button" data-act="menu" aria-haspopup="true" aria-expanded="false">${ICON.copy}Copy page${ICON.chev}</button><div class="list" role="menu" hidden>${menuItems}</div></div></div>
+        ${actions}</div>
       <div class="meta"><span>Updated ${esc(fmt(d.updated))}</span>${d.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div></header>
       <article><div class="prose">${md(d.body)}</div>${d.overview ? `<div class="prose"><h2>${esc(d.listTitle || 'Guides')}</h2></div><div class="rows list ovlist">${guides().filter(g => g.section === d.section).sort(byUpdated).map(rowHTML).join('') || '<p class="none">Nothing here yet.</p>'}</div>` : ''}</article>${d.embed ? `<div class="embed"><iframe src="${esc(d.embed)}" title="${esc(d.title)}"></iframe><div class="embed-bar"><a href="${esc(d.embed)}" target="_blank" rel="noopener">Open in a new tab</a></div></div>` : ''}</main>
     <aside class="rail"><div class="toc" aria-label="On this page"><h2>${ICON.list}On this page</h2><button type="button" class="totop" data-act="totop">Back to top</button><ol></ol></div></aside></div>`;
