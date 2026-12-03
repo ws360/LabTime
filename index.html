@@ -310,7 +310,9 @@ const ID_RE = /^[a-z0-9][a-z0-9-]{0,79}$/;
 const EMBED_RE = /^[a-z0-9][a-z0-9-]{0,60}\.html$/;
 const LIMIT = 250000;
 const DEFAULT_SECTION = 'EVE-NG';
-const CAT_LOGO = {localstack: 'localstack-1.png'};
+// Guide header logo: a guide's own `logo` (front matter, a .png in the repo root), else its category's.
+const CAT_LOGO = {};
+const LOGO_RE = /^[a-z0-9][a-z0-9-]{0,60}\.png$/;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let layout = (store => { try { const v = localStorage.getItem('labtime-layout'); return v === 'grid' ? 'grid' : 'list'; } catch (e) { return 'list'; } })();
 const REPO = 'ws360/LabTime', BRANCH = 'main';
@@ -342,6 +344,7 @@ function norm(snap) {
     body: str(d.body), updated: str(d.updated), created: str(d.created),
     tags: Array.isArray(d.tags) ? d.tags.filter(t => typeof t === 'string').slice(0, 12) : [],
     embed: EMBED_RE.test(str(d.embed)) ? d.embed : '',
+    logo: LOGO_RE.test(str(d.logo)) ? d.logo : '',
     overview: d.overview === true || d.overview === 'true', listTitle: str(d.listTitle),
     group: str(d.group), groupTitle: str(d.groupTitle), order: Number.isFinite(Number(d.order)) ? Number(d.order) : 0 };
   o._hay = [o.title, o.group, o.section, o.category, o.summary, o.tags.join(' '), o.body].join('\n').toLowerCase();
@@ -620,7 +623,7 @@ function renderDoc(id) {
     (staticMode ? `<a href="https://github.com/${REPO}/edit/${BRANCH}/content/${esc(d.id)}.md" target="_blank" rel="noopener noreferrer">${ICON.edit}Edit on GitHub</a>`
       : w ? `<a href="#edit-${esc(d.id)}">${ICON.edit}Edit</a><button type="button" class="danger" data-act="del">${ICON.trash}Delete</button>` : '');
   app.innerHTML = `<div class="docpage">${sideNav(d)}
-    <main class="docmain"><header class="dochead doc">${(lg => lg ? `<div class="doc-art" aria-hidden="true"><img src="${lg}" alt=""></div>` : '')(CAT_LOGO[String(d.category || '').toLowerCase()])}
+    <main class="docmain"><header class="dochead doc">${(lg => lg ? `<div class="doc-art" aria-hidden="true"><img src="${lg}" alt=""></div>` : '')(d.logo || CAT_LOGO[String(d.category || '').toLowerCase()])}
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#" class="crumb-home">${ICON.home}Home</a><span>/</span>${(o => o && !d.overview ? `<a href="#doc-${esc(o.id)}">${esc(d.section)}</a>` : `<a href="#library" data-gocat="All">${esc(d.section)}</a>`)(overviewOf(d.section))}${d.category !== d.section && !d.overview ? `<span>/</span><a href="#library" data-gocat="${esc(d.category)}">${esc(d.category)}</a>` : ''}${d.group && d.group !== d.category ? `<span>/</span><a href="#doc-${esc(slugify(d.group))}">${esc(d.group)}</a>` : ''}<span>/</span><span aria-current="page">${esc(d.overview ? 'Overview' : d.group ? shortTitle(d) : d.title)}</span></nav>
       <div class="titlerow"><a href="#" class="mini-home" aria-label="Home" title="Home">${ICON.home}</a><h1>${esc(d.title)}</h1>
         <div class="menu"><button class="btn sm" type="button" data-act="menu" aria-haspopup="true" aria-expanded="false">${ICON.copy}Copy page${ICON.chev}</button><div class="list" role="menu" hidden>${menuItems}</div></div></div>

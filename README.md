@@ -31,7 +31,7 @@ Runbooks and fixes from an EVE-NG Pro home lab: what broke, why, and the exact c
 
 [Overview](content/eve-ng-overview.md) · [Read on the site](https://ws360.github.io/LabTime/#doc-eve-ng-overview)
 
-**LocalStack**
+**EVE-NG**
 
 - [Running LocalStack on EVE-NG Pro (Docker nodes)](content/localstack-on-eve-ng-pro.md) — Fix "Failed to start node (12)" and license exit code 55 so LocalStack images run as EVE-NG Pro Docker nodes. · [Read on the site](https://ws360.github.io/LabTime/#doc-localstack-on-eve-ng-pro)  
   `localstack` `docker` `eve-ng-pro` `aws` `azure` `snowflake`
