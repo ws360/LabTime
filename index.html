@@ -21,7 +21,7 @@
  --code:light-dark(#0b0b10,#0e1f17);--marker:light-dark(#5fd4a3,#8fe9c3);--toc:light-dark(#8c949b,#a7bdb2);--side:light-dark(#f7f9f8,#0a1912);--code-ink:#e3efe8;--danger:light-dark(#b42318,#ff8a7a);--field:light-dark(#ffffff,#0a1a12)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:calc(var(--hdr,64px) + var(--sub,0px) + 16px)}
+html{scroll-padding-top:calc(var(--hdr,64px) + var(--sub,0px) + 16px);overflow-anchor:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;line-height:1.1;text-wrap:balance;margin:0}
 a{color:var(--accent)}
@@ -437,11 +437,16 @@ const watchSticky = () => {
   setVars();
 };
 new MutationObserver(watchSticky).observe(app, {childList: true});
+// Compact band: while it's small, the page keeps its full height, so shrinking the band can't
+// pull the scroll position back to the top (which used to expand it again at once).
+function setCompact(on) {
+  if (on) { app.style.minHeight = app.offsetHeight + 'px'; document.body.classList.add('compact'); }
+  else { document.body.classList.remove('compact'); app.style.minHeight = ''; }
+}
 const onScroll = () => {
   const y = scrollY, on = document.body.classList.contains('compact');
-  const room = document.documentElement.scrollHeight - innerHeight;
-  if (!on && y > 80 && room > 260) document.body.classList.add('compact');
-  else if (on && y < 20) document.body.classList.remove('compact');
+  if (!on && y > 80) setCompact(true);
+  else if (on && y < 20) setCompact(false);
 };
 // Scroll-spy: highlight the section being read in "On this page".
 let spyFrame = 0;
@@ -646,7 +651,7 @@ function sideNav(cur) {
 // Shrink the frozen band first, so the target is measured below its final height.
 // Instant scroll: a smooth one passes the top, where the band un-shrinks mid-way.
 function bandJump(el) {
-  document.body.classList.add('compact');
+  setCompact(true);
   const band = app.querySelector('.welcome, .dochead');
   const y = el.getBoundingClientRect().top + scrollY - topBar.offsetHeight - (band ? band.offsetHeight : 0) - 20;
   scrollTo({top: Math.max(0, y), behavior: 'auto'});
@@ -896,7 +901,13 @@ document.addEventListener('keydown', e => {
   if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); qIn.focus(); }
 });
 $('#home').addEventListener('click', e => { e.preventDefault(); qIn.value = ''; cat = 'All'; document.title = 'LabTime Docs'; go(''); });
-addEventListener('hashchange', () => { if (!location.hash.startsWith('#doc-') && !location.hash.startsWith('#edit-') && location.hash !== '#new') document.title = 'LabTime Docs'; route(); scrollTo(0, 0); });
+addEventListener('hashchange', () => { if (!location.hash.startsWith('#doc-') && !location.hash.startsWith('#edit-') && location.hash !== '#new') document.title = 'LabTime Docs'; setCompact(false); route(); scrollTo(0, 0); });
+// A link to the page you're already on (e.g. an overview's sidebar entry) goes back to its top, with the full band.
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#doc-"]');
+  if (!a || a.target || a.getAttribute('href') !== location.hash) return;
+  e.preventDefault(); setCompact(false); scrollTo(0, 0);
+});
 
 const themeBtn = $('#themeBtn'), rootEl = document.documentElement;
 // Theme: Light <-> Dark. A saved choice wins; on a first visit start from the host
