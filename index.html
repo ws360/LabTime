@@ -301,7 +301,9 @@ body.compact .stats .when b{font-size:14px}
 .ovband h1{font-size:clamp(34px,3.7vw,58px);max-width:20ch}
 .ovband .w-text{max-width:calc(100% - 300px)}
 .ovband .w-art{right:clamp(20px,4vw,64px)}
-.ovband .w-art i{height:min(250px,66%)}
+.ovband .w-art.on-line{right:16px}
+.ovband .w-text.room{max-width:calc(100% - 392px + clamp(20px,4vw,64px))}   /* keep the text clear of the bigger art */
+.ovband .w-art i{height:var(--h,min(250px,66%))}
 .ovband .docacts{display:flex;gap:8px}
 .ovband .btn span{max-width:24ch}
 body.compact .ov-in{padding-block:12px 12px}
@@ -342,7 +344,7 @@ const CAT_LOGO = {};
 const ANVIL = {src: 'anvil-1.png', ar: '487/480'};
 const FF_ART = {src: 'vault-matrix.png', ar: '608/640', h: '190px', capX: '50.6%', cap: ['lɪnʊks', 'FlagForge:~#']};
 const ANVIL_HD = {src: 'anvil-1-enhanced.png', ar: '710/640'};
-const OV_ART = {'dforge-overview': ANVIL_HD, 'eve-ng-overview': {src: 'eve-ng-art.svg', ar: '420/320'}};
+const OV_ART = {'dforge-overview': {src: 'forge-smith-workshop.png', ar: '656/760', h: 'min(400px, 88%)', onLine: true}, 'eve-ng-overview': {src: 'eve-ng-art.svg', ar: '420/320'}};
 const DOC_ART = {'flagforge-overview': FF_ART, 'flagforge-how-to-use': FF_ART, 'flagforge-app': FF_ART};
 const LOGO_RE = /^[a-z0-9][a-z0-9-]{0,60}\.png$/;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -668,7 +670,7 @@ function ovHead(d, actions) {
   const art = OV_ART[d.id];
   const crumbs = `<nav class="crumbs" aria-label="Breadcrumb"><a href="#" class="crumb-home">${ICON.home}Home</a><span>/</span><a href="#library" data-gocat="All">${esc(sec)}</a><span>/</span><span aria-current="page">Overview</span></nav>`;
   return `<header class="dochead ovband welcome"><div class="ov-in">
-      <div class="w-text">${crumbs}
+      <div class="w-text${art && art.onLine ? ' room' : ''}">${crumbs}
         <p class="eyebrow">Welcome to ${esc(sec)}</p>
         <h1>${headline}</h1>
         <p class="lede">${esc(d.lede || d.summary)}</p>
@@ -676,10 +678,19 @@ function ovHead(d, actions) {
           ${ready && last ? `<a class="btn ghost" href="#doc-${esc(last.id)}"><span>Latest: ${esc(last.title)}</span></a>` : ''}${actions}</div>
         <div class="stats">${stat(list.length, pl(list.length, noun[0], noun[1]), `href="#ov-list" data-jump="ov-list" title="Jump to the ${noun[1]}"`)}${stat(own.length, pl(own.length, 'page', 'pages'), `href="#ov-list" data-jump="ov-list" title="Every page in ${esc(sec)}"`)}${stat(ncat.length, pl(ncat.length, 'category', 'categories'), `href="#library" data-gocat="${esc(ncat.length === 1 ? ncat[0] : 'All')}" title="Open in the library"`)}
           <div class="when"><b>${ready && last ? esc(fmt(last.updated)) : '—'}</b><span>last updated</span></div></div></div>
-      ${art ? `<div class="w-art" aria-hidden="true"><i style="--m:url('${esc(art.src)}');--ar:${esc(art.ar)}"></i></div>` : ''}
+      ${art ? `<div class="w-art${art.onLine ? ' on-line' : ''}" aria-hidden="true"><i style="--m:url('${esc(art.src)}');--ar:${esc(art.ar)}${art.h ? ';--h:' + esc(art.h) : ''}"></i></div>` : ''}
     </div></header>`;
 }
 
+// Sit an overview banner's art on the divider line above the stats (art marked onLine).
+function alignOvArt() {
+  const band = app.querySelector('.ovband'), wa = band && band.querySelector('.w-art.on-line'), st = band && band.querySelector('.stats');
+  if (!wa || !st) return;
+  wa.style.bottom = Math.max(0, band.getBoundingClientRect().bottom - st.getBoundingClientRect().top) + 'px';
+  wa.style.alignItems = 'flex-end';
+}
+addEventListener('resize', alignOvArt);
+try { document.fonts && document.fonts.ready.then(alignOvArt); } catch (e) {}
 function renderDoc(id) {
   view = 'doc';
   const d = docs.find(x => x.id === id);
@@ -708,6 +719,7 @@ function renderDoc(id) {
   embedItems = [];
   app.querySelectorAll('.embed iframe').forEach(f => f.addEventListener('load', () => { syncEmbedTheme(); embedToc(f); }));
   spy();
+  alignOvArt();
 }
 
 // "On this page" for an embedded tool: one entry per <h2> inside the tool, scrolling the tool itself.
