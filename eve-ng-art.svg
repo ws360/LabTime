@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 10 420 320" fill="none" stroke="#000" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <!-- EVE-NG host: a rack server -->
+  <rect x="150" y="24" width="120" height="150" rx="14"/>
+  <path d="M150 74h120M150 124h120"/>
+  <circle cx="174" cy="49" r="5" fill="#000" stroke="none"/><circle cx="174" cy="99" r="5" fill="#000" stroke="none"/><circle cx="174" cy="149" r="5" fill="#000" stroke="none"/>
+  <path d="M206 49h40M206 99h40M206 149h40"/>
+  <!-- uplink to the router -->
+  <path d="M210 174v46"/>
+  <!-- router -->
+  <ellipse cx="210" cy="246" rx="58" ry="24"/>
+  <path d="M152 246v26c0 13 26 24 58 24s58-11 58-24v-26"/>
+  <path d="M188 240l-12 6 12 6M232 240l12 6-12 6"/>
+  <!-- workstation (left) -->
+  <path d="M152 262H96"/>
+  <rect x="18" y="214" width="78" height="54" rx="7"/>
+  <path d="M8 290h98l-10-22H18z"/>
+  <!-- lab nodes (right) -->
+  <path d="M268 262h44"/>
+  <path d="M312 220h52M312 262h52M312 304h52M338 220v84"/>
+  <rect x="364" y="202" width="40" height="36" rx="8"/>
+  <rect x="364" y="244" width="40" height="36" rx="8"/>
+  <rect x="364" y="286" width="40" height="36" rx="8"/>
+  <!-- cloud bridge (top right) -->
+  <path d="M270 60h40"/>
+  <path d="M326 82h56a22 22 0 0 0 0-44 30 30 0 0 0-56-8 20 20 0 0 0 0 52z"/>
+</svg>

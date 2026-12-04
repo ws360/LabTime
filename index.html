@@ -252,7 +252,7 @@ body.compact .stats .when b{font-size:14px}
 .stats .when{margin-left:auto;text-align:right;align-self:flex-end}
 .stats .when b{font-size:17px;font-weight:500}
 .w-art{position:absolute;right:max(4vw,16px);top:0;bottom:0;display:flex;align-items:center;pointer-events:none}
-.w-art i{display:block;height:min(340px,70%);aspect-ratio:343/320;background:var(--band-ink);opacity:.15;-webkit-mask:url(labtime-1.png) center/contain no-repeat;mask:url(labtime-1.png) center/contain no-repeat}
+.w-art i{display:block;height:min(340px,70%);aspect-ratio:var(--ar,343/320);background:var(--band-ink);opacity:.15;-webkit-mask:var(--m,url(labtime-1.png)) center/contain no-repeat;mask:var(--m,url(labtime-1.png)) center/contain no-repeat}
 .wsec{padding-top:clamp(44px,6vw,76px)}
 .wsec>h2{font-size:clamp(26px,3vw,34px)}
 .kicker{color:var(--accent);font-size:15px;font-weight:400;letter-spacing:.07em;margin-bottom:12px}
@@ -292,7 +292,20 @@ body.compact .stats .when b{font-size:14px}
 .wfoot{margin-top:56px;padding:22px 0 40px;border-top:1px solid var(--rule);color:var(--mute);font-size:14px;display:flex;gap:8px 20px;flex-wrap:wrap;justify-content:space-between}
 .wfoot a{color:var(--mute)}.wfoot a:hover{color:var(--accent)}
 @media(max-width:1000px){.topo{flex-direction:column}.wire{flex-basis:30px}.wire svg{transform:rotate(90deg)}}
-@media(max-width:900px){.w-art{display:none}.w-text{max-width:none}}
+/* Platform overview pages (d'Forge, eve-ng): the welcome band, inside the guide column */
+.dochead.ovband{padding:0;margin:-26px calc(-1 * clamp(20px,4vw,64px)) 32px;max-width:none;border-bottom:0}
+.ov-in{position:relative;padding:22px clamp(20px,4vw,64px) clamp(28px,3vw,40px)}
+.ovband .crumbs{color:var(--band-soft);margin-bottom:clamp(22px,3vw,40px)}
+.ovband .crumbs a{color:var(--band-ink)}
+.ovband .crumbs span[aria-current]{color:var(--band-ink)}
+.ovband h1{font-size:clamp(34px,3.7vw,58px);max-width:20ch}
+.ovband .w-text{max-width:calc(100% - 300px)}
+.ovband .w-art{right:clamp(20px,4vw,64px)}
+.ovband .w-art i{height:min(250px,66%)}
+.ovband .docacts{display:flex;gap:8px}
+.ovband .btn span{max-width:24ch}
+body.compact .ov-in{padding-block:12px 12px}
+@media(max-width:900px){.w-art{display:none}.w-text,.ovband .w-text{max-width:none}}
 @media(max-width:600px){.navlink .lbl-long{display:none}.stats b{font-size:26px}.stats .when{margin-left:0;text-align:left}.stats .when b{font-size:16px}}
 @media(max-width:1000px){.panes{grid-template-columns:minmax(0,1fr)}#body{min-height:380px}}
 @media(max-width:1100px){.docpage{grid-template-columns:clamp(220px,24vw,280px) minmax(0,1fr)}.rail{display:none}}
@@ -328,7 +341,8 @@ const CAT_LOGO = {};
 // Faded line art on the far right of a page's header, drawn in the text colour (like the welcome banner).
 const ANVIL = {src: 'anvil-1.png', ar: '487/480'};
 const FF_ART = {src: 'vault-matrix.png', ar: '608/640', h: '190px', capX: '50.6%', cap: ['lɪnʊks', 'FlagForge:~#']};
-const DOC_ART = {'dforge-overview': ANVIL, 'flagforge-overview': FF_ART, 'flagforge-how-to-use': FF_ART, 'flagforge-app': FF_ART};
+const OV_ART = {'dforge-overview': ANVIL, 'eve-ng-overview': {src: 'eve-ng-art.svg', ar: '420/320'}};
+const DOC_ART = {'flagforge-overview': FF_ART, 'flagforge-how-to-use': FF_ART, 'flagforge-app': FF_ART};
 const LOGO_RE = /^[a-z0-9][a-z0-9-]{0,60}\.png$/;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let layout = (store => { try { const v = localStorage.getItem('labtime-layout'); return v === 'grid' ? 'grid' : 'list'; } catch (e) { return 'list'; } })();
@@ -362,7 +376,7 @@ function norm(snap) {
     tags: Array.isArray(d.tags) ? d.tags.filter(t => typeof t === 'string').slice(0, 12) : [],
     embed: EMBED_RE.test(str(d.embed)) ? d.embed : '',
     logo: LOGO_RE.test(str(d.logo)) ? d.logo : '',
-    overview: d.overview === true || d.overview === 'true', listTitle: str(d.listTitle),
+    overview: d.overview === true || d.overview === 'true', listTitle: str(d.listTitle), headline: str(d.headline), lede: str(d.lede),
     group: str(d.group), groupTitle: str(d.groupTitle), order: Number.isFinite(Number(d.order)) ? Number(d.order) : 0 };
   o._hay = [o.title, o.group, o.section, o.category, o.summary, o.tags.join(' '), o.body].join('\n').toLowerCase();
   return o;
@@ -627,6 +641,39 @@ function sideNav(cur) {
     <ul class="guides">${ov ? item(ov, c + ' overview') : ''}${list.length ? items : '<li class="none">No guides yet</li>'}</ul>
   </nav>`;
 }
+// Overview pages get the welcome page's green band: eyebrow, headline, lede, buttons, counts, art.
+// Shrink the frozen band first, so the target is measured below its final height.
+// Instant scroll: a smooth one passes the top, where the band un-shrinks mid-way.
+function bandJump(el) {
+  document.body.classList.add('compact');
+  const band = app.querySelector('.welcome, .dochead');
+  const y = el.getBoundingClientRect().top + scrollY - topBar.offsetHeight - (band ? band.offsetHeight : 0) - 20;
+  scrollTo({top: Math.max(0, y), behavior: 'auto'});
+}
+function ovHead(d, actions) {
+  const sec = d.section, own = docs.filter(x => x.section === sec && !x.overview);
+  const list = guides().filter(g => g.section === sec).sort(byUpdated), last = list[0];
+  const ncat = [...new Set(own.map(x => x.category))];
+  const ready = loaded && !loadErr;
+  const pl = (n, one, many) => n === 1 ? one : many;
+  const noun = /app|tool/i.test(d.listTitle) ? ['app', 'apps'] : ['guide', 'guides'];
+  const stat = (n, label, attrs) => `<a ${attrs}><b>${ready ? n : '—'}</b><span>${label}</span></a>`;
+  const headline = esc(d.headline || d.title.replace(/\s*[—-]\s*Overview$/i, '')).replace(/EVE-NG Pro|[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+/g, m => `<span class="nb">${m}</span>`);
+  const art = OV_ART[d.id];
+  const crumbs = `<nav class="crumbs" aria-label="Breadcrumb"><a href="#" class="crumb-home">${ICON.home}Home</a><span>/</span><a href="#library" data-gocat="All">${esc(sec)}</a><span>/</span><span aria-current="page">Overview</span></nav>`;
+  return `<header class="dochead ovband welcome"><div class="ov-in">
+      <div class="w-text">${crumbs}
+        <p class="eyebrow">Welcome to ${esc(sec)}</p>
+        <h1>${headline}</h1>
+        <p class="lede">${esc(d.lede || d.summary)}</p>
+        <div class="cta"><a class="btn primary" href="#ov-list" data-jump="ov-list">Browse the ${noun[1]} ${WICON.right}</a>
+          ${ready && last ? `<a class="btn ghost" href="#doc-${esc(last.id)}"><span>Latest: ${esc(last.title)}</span></a>` : ''}${actions}</div>
+        <div class="stats">${stat(list.length, pl(list.length, noun[0], noun[1]), `href="#ov-list" data-jump="ov-list" title="Jump to the ${noun[1]}"`)}${stat(own.length, pl(own.length, 'page', 'pages'), `href="#ov-list" data-jump="ov-list" title="Every page in ${esc(sec)}"`)}${stat(ncat.length, pl(ncat.length, 'category', 'categories'), `href="#library" data-gocat="${esc(ncat.length === 1 ? ncat[0] : 'All')}" title="Open in the library"`)}
+          <div class="when"><b>${ready && last ? esc(fmt(last.updated)) : '—'}</b><span>last updated</span></div></div></div>
+      ${art ? `<div class="w-art" aria-hidden="true"><i style="--m:url('${esc(art.src)}');--ar:${esc(art.ar)}"></i></div>` : ''}
+    </div></header>`;
+}
+
 function renderDoc(id) {
   view = 'doc';
   const d = docs.find(x => x.id === id);
@@ -638,12 +685,12 @@ function renderDoc(id) {
   // Owners and Editors get Edit and Delete here (Claude copy only); everyone else sees no buttons.
   const actions = w && !staticMode ? `<div class="docacts"><a class="btn sm" href="#edit-${esc(d.id)}">${ICON.edit}Edit</a><button type="button" class="btn sm danger" data-act="del">${ICON.trash}Delete</button></div>` : '';
   app.innerHTML = `<div class="docpage">${sideNav(d)}
-    <main class="docmain"><header class="dochead doc">${(art => art ? `<div class="doc-art fade" aria-hidden="true"><i style="--m:url('${esc(art.src)}');--ar:${esc(art.ar)}${art.h ? ';--h:' + esc(art.h) : ''}"></i></div>${art.cap ? `<div class="art-caplayer" aria-hidden="true" style="--ar:${esc(art.ar)}${art.h ? ';--h:' + esc(art.h) : ''}"><span class="art-cap"${art.capX ? ` style="left:${esc(art.capX)};right:auto;transform:translateX(-50%)"` : ''}>${esc(art.cap[0])}<b>@</b>${esc(art.cap[1])}</span></div>` : ''}` : '')(DOC_ART[d.id])}${(lg => lg ? `<div class="doc-art" aria-hidden="true"><img src="${lg}" alt=""></div>` : '')(d.logo || CAT_LOGO[String(d.category || '').toLowerCase()])}
+    <main class="docmain">${d.overview ? ovHead(d, actions) : `<header class="dochead doc">${(art => art ? `<div class="doc-art fade" aria-hidden="true"><i style="--m:url('${esc(art.src)}');--ar:${esc(art.ar)}${art.h ? ';--h:' + esc(art.h) : ''}"></i></div>${art.cap ? `<div class="art-caplayer" aria-hidden="true" style="--ar:${esc(art.ar)}${art.h ? ';--h:' + esc(art.h) : ''}"><span class="art-cap"${art.capX ? ` style="left:${esc(art.capX)};right:auto;transform:translateX(-50%)"` : ''}>${esc(art.cap[0])}<b>@</b>${esc(art.cap[1])}</span></div>` : ''}` : '')(DOC_ART[d.id])}${(lg => lg ? `<div class="doc-art" aria-hidden="true"><img src="${lg}" alt=""></div>` : '')(d.logo || CAT_LOGO[String(d.category || '').toLowerCase()])}
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#" class="crumb-home">${ICON.home}Home</a><span>/</span>${(o => o && !d.overview ? `<a href="#doc-${esc(o.id)}">${esc(d.section)}</a>` : `<a href="#library" data-gocat="All">${esc(d.section)}</a>`)(overviewOf(d.section))}${d.category !== d.section && !d.overview ? `<span>/</span><a href="#library" data-gocat="${esc(d.category)}">${esc(d.category)}</a>` : ''}${d.group && d.group !== d.category ? `<span>/</span><a href="#doc-${esc(slugify(d.group))}">${esc(d.group)}</a>` : ''}<span>/</span><span aria-current="page">${esc(d.overview ? 'Overview' : d.group ? shortTitle(d) : d.title)}</span></nav>
       <div class="titlerow"><a href="#" class="mini-home" aria-label="Home" title="Home">${ICON.home}</a><h1>${esc(d.title)}</h1>
         ${actions}</div>
-      <div class="meta"><span>Updated ${esc(fmt(d.updated))}</span>${d.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div></header>
-      <article><div class="prose">${md(d.body)}</div>${d.overview ? `<div class="prose"><h2>${esc(d.listTitle || 'Guides')}</h2></div><div class="rows list ovlist">${guides().filter(g => g.section === d.section).sort(byUpdated).map(rowHTML).join('') || '<p class="none">Nothing here yet.</p>'}</div>` : ''}</article>${d.embed ? `<div class="embed"><iframe src="${esc(d.embed)}" title="${esc(d.title)}"></iframe><div class="embed-bar"><a href="${esc(d.embed)}" target="_blank" rel="noopener">Open in a new tab</a></div></div>` : ''}</main>
+      <div class="meta"><span>Updated ${esc(fmt(d.updated))}</span>${d.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div></header>`}
+      <article><div class="prose">${md(d.body)}</div>${d.overview ? `<div id="ov-list"><div class="prose"><h2>${esc(d.listTitle || 'Guides')}</h2></div><div class="rows list ovlist">${guides().filter(g => g.section === d.section).sort(byUpdated).map(rowHTML).join('') || '<p class="none">Nothing here yet.</p>'}</div></div>` : ''}</article>${d.embed ? `<div class="embed"><iframe src="${esc(d.embed)}" title="${esc(d.title)}"></iframe><div class="embed-bar"><a href="${esc(d.embed)}" target="_blank" rel="noopener">Open in a new tab</a></div></div>` : ''}</main>
     <aside class="rail"><div class="toc" aria-label="On this page"><h2>${ICON.list}On this page</h2><button type="button" class="totop" data-act="totop">Back to top</button><ol></ol></div></aside></div>`;
   decorate(app.querySelector('.prose'));
   const hs = [...app.querySelectorAll('.prose h2, .prose h3')];
@@ -816,16 +863,12 @@ app.addEventListener('click', e => {
   if (jump) {
     e.preventDefault();
     const sec = document.getElementById(jump.dataset.jump); if (!sec) return;
-    // Shrink the frozen band first, so the target is measured below its final height.
-    document.body.classList.add('compact');
-    const band = app.querySelector('.welcome'), mark = sec.querySelector('.kicker') || sec;
-    const y = mark.getBoundingClientRect().top + scrollY - topBar.offsetHeight - (band ? band.offsetHeight : 0) - 20;
-    scrollTo({top: Math.max(0, y), behavior: 'auto'}); // instant: a smooth scroll passes the top, where the band un-shrinks mid-way
+    bandJump(sec.querySelector('.kicker') || sec);
     return;
   }
   const fto = e.target.closest('[data-fto]');
   if (fto) { const it = embedItems[+fto.dataset.fto], f = app.querySelector('.embed iframe'); if (it && f) { f.scrollIntoView({block: 'end'}); it.el.scrollIntoView({behavior: reduced ? 'auto' : 'smooth'}); } return; }
-  if (to) { document.getElementById(to.dataset.to)?.scrollIntoView({behavior: reduced ? 'auto' : 'smooth'}); app.querySelectorAll('.toc ol button').forEach(b => b.classList.toggle('active', b === to)); return; }
+  if (to) { const el = document.getElementById(to.dataset.to); if (el && app.querySelector('.ovband') && scrollY < 80) bandJump(el); else el?.scrollIntoView({behavior: reduced ? 'auto' : 'smooth'}); app.querySelectorAll('.toc ol button').forEach(b => b.classList.toggle('active', b === to)); return; }
   const actEl = e.target.closest('[data-act]'), act = actEl?.dataset.act;
   const cur = docs.find(x => x.id === decodeURIComponent(location.hash.slice(5)));
   if (act === 'copycode') { const pre = actEl.closest('.code').querySelector('pre'); copyText(pre.innerText.replace(/\n$/, ''), actEl); }

@@ -1,6 +1,8 @@
 ---
 title: eve-ng — Overview
 overview: true
+headline: Fixes for a bare-metal EVE-NG Pro lab
+lede: Getting nodes to start, connecting them, and fixing what breaks. Every guide starts from a real failure and ends with commands that work.
 section: eve-ng
 category: eve-ng
 tags: [eve-ng, eve-ng-pro, lab]

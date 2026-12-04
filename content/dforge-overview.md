@@ -1,6 +1,8 @@
 ---
 title: d'Forge — Overview
 overview: true
+headline: Apps and tools built in the lab
+lede: Small web apps that run in the browser with nothing to install. Each one comes with an overview, step-by-step instructions and the app itself, built into the page.
 list_title: Apps and tools
 section: d'Forge
 category: d'Forge

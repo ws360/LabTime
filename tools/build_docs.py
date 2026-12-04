@@ -16,6 +16,8 @@ Front matter between --- lines sets the metadata:
     logo: localstack-1.png     # optional: a .png in the repo root shown faded in the guide's header
     overview: true             # optional: the platform's overview (landing) page; not counted as a guide
     list_title: Apps and tools # optional, overview pages: heading of the generated guide list (default Guides)
+    headline: Apps and tools built in the lab   # optional, overview pages: big line in the green banner
+    lede: One or two sentences under the headline.  # optional, overview pages (default: summary)
     tags: [localstack, docker]
     summary: One line shown in the library.
     created: 2026-11-30T07:20:00Z
@@ -81,6 +83,9 @@ def parse(path: Path) -> dict:
         doc["overview"] = True
         if meta.get("list_title"):
             doc["listTitle"] = meta["list_title"]
+        for key in ("headline", "lede"):
+            if meta.get(key):
+                doc[key] = meta[key]
     if meta.get("group"):
         doc["group"] = meta["group"]
         if meta.get("group_title"):
