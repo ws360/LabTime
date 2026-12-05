@@ -43,13 +43,14 @@
   "tags": [
    "rsync",
    "tar",
+   "cp",
    "backup",
    "restore",
    "cli"
   ],
-  "summary": "The FlagForge app: pick flags and paths, and copy the finished rsync or tar command.",
+  "summary": "The FlagForge app: pick flags and paths, and copy the finished rsync, tar or cp command.",
   "created": "2026-12-02T07:30:00Z",
-  "updated": "2026-12-02T07:55:00Z",
+  "updated": "2026-12-05T07:30:00Z",
   "body": "Build a command below. **On this page** jumps to each part of the app; open it in a new tab for the side-by-side layout.\n",
   "embed": "flagforge.html",
   "group": "FlagForge",
@@ -63,14 +64,15 @@
   "tags": [
    "rsync",
    "tar",
+   "cp",
    "backup",
    "restore",
    "cli"
   ],
-  "summary": "Build an rsync or tar command in FlagForge, step by step.",
+  "summary": "Build an rsync, tar or cp command in FlagForge, step by step.",
   "created": "2026-12-02T07:30:00Z",
-  "updated": "2026-12-02T07:55:00Z",
-  "body": "## 1. Choose rsync or tar\n\nUse the switch at the top of the app. Each command keeps its own flags and paths.\n\n## 2. Pick flags\n\nPick up to ten flags from the **Flags** list. Search, or filter by category. Your picks appear under **Selected flags**; click × to remove one. tar takes one operation (`-c`, `-x`, `-t` and so on), so picking another swaps it out.\n\n## 3. Fill in the paths\n\nFill in **Source-Directory**, **Destination-Directory** and **Target File or Folder**. Add **REMOTE** (`user@host`) to copy to or from another machine over SSH.\n\n## 4. Monitor progress (optional)\n\nTurn on **Monitor progress** for a live progress line (rsync, overall or per file) or a progress bar with `pv` (tar). It doesn't use any of your ten flags.\n\n## 5. Copy the command\n\nClick **Copy**. Switch between **Short flags** and **Long flags** to change the style. Under it, FlagForge gives the matching restore or unpack command, and a command to check what's inside first.\n",
+  "updated": "2026-12-05T07:30:00Z",
+  "body": "## 1. Choose rsync, tar or cp\n\nUse the switch at the top of the app. Each command keeps its own flags and paths.\n\n## 2. Pick flags\n\nPick up to ten flags from the **Flags** list. Search, or filter by category. Your picks appear under **Selected flags**; click × to remove one. tar takes one operation (`-c`, `-x`, `-t` and so on), so picking another swaps it out.\n\n## 3. Fill in the paths\n\nFill in **Source-Directory**, **Destination-Directory** and **Target File or Folder**. For rsync and tar, add **REMOTE** (`user@host`) to copy to or from another machine over SSH. cp only copies on this machine, so it has no REMOTE field.\n\n## 4. Monitor progress (optional)\n\nTurn on **Monitor progress** for a live progress line (rsync, overall or per file), a progress bar with `pv` (tar), or the `progress` tool following cp. It doesn't use any of your ten flags.\n\n## 5. Copy the command\n\nClick **Copy**. Switch between **Short flags** and **Long flags** to change the style. Under it, FlagForge gives the matching restore command (rsync and cp) or unpack command (tar), and a command to check what's inside first.\n",
   "group": "FlagForge",
   "order": 2
  },
@@ -82,16 +84,17 @@
   "tags": [
    "rsync",
    "tar",
+   "cp",
    "backup",
    "restore",
    "cli"
   ],
-  "summary": "What FlagForge is: an rsync and tar command builder that explains every flag as you pick it.",
+  "summary": "What FlagForge is: an rsync, tar and cp command builder that explains every flag as you pick it.",
   "created": "2026-12-02T07:30:00Z",
-  "updated": "2026-12-02T07:55:00Z",
-  "body": "## What it is\n\nFlagForge builds `rsync` and `tar` commands one flag at a time. It covers 54 rsync flags and 52 tar flags, grouped by category and searchable, with up to ten flags per command.\n\n## What you get\n\n- The full command, ready to copy, with short or long flags.\n- A plain-English summary of what the command will do.\n- A breakdown of every flag and path in the command.\n- Warnings for risky or conflicting choices, such as `--delete` without a dry run.\n- The matching restore command (rsync) or unpack command (tar).\n\n## Where your choices are kept\n\nYour flags and paths are saved in this browser, so the app opens where you left off.\n",
+  "updated": "2026-12-05T07:30:00Z",
+  "body": "## What it is\n\nFlagForge builds `rsync`, `tar` and `cp` commands one flag at a time. It covers 54 rsync flags, 52 tar flags and 29 cp flags, grouped by category and searchable, with up to ten flags per command.\n\n## What you get\n\n- The full command, ready to copy, with short or long flags.\n- A plain-English summary of what the command will do.\n- A breakdown of every flag and path in the command.\n- Warnings for risky or conflicting choices, such as `--delete` without a dry run, or `cp` overwriting files without asking.\n- The matching restore command (rsync and cp) or unpack command (tar).\n\n## Where your choices are kept\n\nYour flags and paths are saved in this browser, so the app opens where you left off.\n",
   "group": "FlagForge",
-  "groupTitle": "FlagForge: rsync & tar command builder",
+  "groupTitle": "FlagForge: rsync, tar & cp command builder",
   "order": 1
  },
  {

@@ -148,9 +148,9 @@ h2{font:700 20px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 10px;letter-spaci
 </head>
 <body>
 <header class="top"><div class="in">
-  <div><h1><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="14.5" fill="#00463c" stroke="#e6f5c8" stroke-opacity=".28" stroke-width="2"/><g transform="translate(2.5 0)"><g fill="none" stroke="#e6f5c8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 33H51v3.5c0 2.8-2.3 5-5 5h-4.5L44 47h4.5v4.5H22.5V47H27l2.5-5.5H24C16.5 41.5 10.5 38 8 33z"/><path d="M36 33V11"/><path d="M22 26.5l-3.5-3M25.5 22l-.8-4.6M18.5 30.5l-4.6-.6"/></g><path d="M37.6 11.2h13.2l-4 5 4 5H37.6z" fill="#ff6f59"/></g></svg>FlagForge</h1><div class="tag" title="lɪnʊks = Linux, said out loud">lɪnʊks<span class="at">@</span>FlagForge:~#</div><p>rsync &amp; tar commands, explained. Pick up to ten flags. The command and what it does update as you go.</p></div>
+  <div><h1><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="14.5" fill="#00463c" stroke="#e6f5c8" stroke-opacity=".28" stroke-width="2"/><g transform="translate(2.5 0)"><g fill="none" stroke="#e6f5c8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 33H51v3.5c0 2.8-2.3 5-5 5h-4.5L44 47h4.5v4.5H22.5V47H27l2.5-5.5H24C16.5 41.5 10.5 38 8 33z"/><path d="M36 33V11"/><path d="M22 26.5l-3.5-3M25.5 22l-.8-4.6M18.5 30.5l-4.6-.6"/></g><path d="M37.6 11.2h13.2l-4 5 4 5H37.6z" fill="#ff6f59"/></g></svg>FlagForge</h1><div class="tag" title="lɪnʊks = Linux, said out loud">lɪnʊks<span class="at">@</span>FlagForge:~#</div><p>rsync, tar &amp; cp commands, explained. Pick up to ten flags. The command and what it does update as you go.</p></div>
   <div class="ctl">
-    <div class="seg" role="group" aria-label="Command"><button id="c-rsync" data-cmd="rsync">rsync</button><button id="c-tar" data-cmd="tar">tar</button></div>
+    <div class="seg" role="group" aria-label="Command"><button id="c-rsync" data-cmd="rsync">rsync</button><button id="c-tar" data-cmd="tar">tar</button><button id="c-cp" data-cmd="cp">cp</button></div>
     <div class="count" id="count"><div class="pips" id="pips"></div><span id="cnum"></span></div>
   </div>
   <div id="msg" aria-live="polite"></div>
@@ -170,11 +170,11 @@ h2{font:700 20px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 10px;letter-spaci
     </div>
     <div class="sec"><h2>Paths and values</h2><div class="prow" id="mkrow" style="margin-bottom:14px"><button class="switch" id="mk-on" aria-pressed="false"><i aria-hidden="true"></i>Create missing folders (--mkpath)</button><span class="cap" style="margin:0">Needs rsync 3.2.3+. Doesn't use any of your 10 flags.</span></div><div class="fields" id="fields"></div></div>
     <div class="sec"><h2>What it does</h2><p id="sum"></p><div id="notes"></div><div class="bd" id="bd"></div></div>
-    <div class="sec" id="unp"><h2>Unpack command</h2>
+    <div class="sec" id="unp"><h2 id="uhead">Unpack command</h2>
       <p class="empty" id="uoff">Pick -c (create) to get the matching command for unpacking the archive.</p>
       <div id="uon">
         <div class="cmdbox"><code id="ucmd" class="cl"></code><div class="bar"><span class="cap" id="ucap" style="margin:0"></span><button class="btn" id="ucopy">Copy</button></div></div>
-        <div class="fields" style="margin-top:14px"><div><label for="f-unp"><b>Unpack into</b><small id="uhint">(blank = current directory)</small></label><input id="f-unp" spellcheck="false" autocomplete="off"></div><div><label for="f-urem"><b>REMOTE</b><small>(user@host, blank = this machine)</small></label><input id="f-urem" placeholder="user@backup-server" spellcheck="false" autocomplete="off"></div></div>
+        <div class="fields" style="margin-top:14px"><div><label for="f-unp"><b>Unpack into</b><small id="uhint">(blank = current directory)</small></label><input id="f-unp" spellcheck="false" autocomplete="off"></div><div id="urem-w"><label for="f-urem"><b>REMOTE</b><small>(user@host, blank = this machine)</small></label><input id="f-urem" placeholder="user@backup-server" spellcheck="false" autocomplete="off"></div></div>
         <p class="usum" id="usum"></p><div id="unotes"></div>
         <div class="lrow"><span>Check what's inside first:</span><code id="lcmd"></code><button class="btn sm2" id="lcopy">Copy</button></div>
       </div>
@@ -299,10 +299,41 @@ tar:[
 [null,"--mtime=DATE","Archive","Set the stored modification time for all members."],
 ["-w","--interactive","Output","Ask for confirmation before each action (alias --confirmation)."],
 [null,"--totals","Output","Print total bytes written after creating an archive."],
-[null,"--checkpoint=N","Output","Show progress every N records (pair with --checkpoint-action=dot)."]]};
+[null,"--checkpoint=N","Output","Show progress every N records (pair with --checkpoint-action=dot)."]],
+cp:[
+["-a","--archive","Common","Archive mode: same as -dR --preserve=all (recursive, keep symlinks, permissions, times, owners, links, xattrs). The usual choice for backups."],
+["-r","--recursive","Common","Copy folders and everything inside them (-R works too; included in -a). Without it cp skips folders."],
+["-v","--verbose","Output","Print each file as it's copied (source -> destination)."],
+[null,"--debug","Output","Explain how each file is copied (reflink, sparse, plain copy). Implies -v (coreutils 9.1+)."],
+["-i","--interactive","Overwrite","Ask before overwriting an existing file."],
+["-n","--no-clobber","Overwrite","Never overwrite an existing file; skip it quietly (same as --update=none)."],
+["-u","--update","Overwrite","Only replace a file when the source is newer, or the destination is missing."],
+["-f","--force","Overwrite","If an existing destination file can't be opened, remove it and try again."],
+[null,"--remove-destination","Overwrite","Delete each existing destination file before copying over it (contrast with -f)."],
+["-b","--backup","Backup","Before overwriting a file, keep the old one as name~."],
+["-S","--suffix=SUFFIX","Backup","Use SUFFIX instead of ~ for backups made by -b."],
+["-p",null,"Preservation","Same as --preserve=mode,ownership,timestamps (included in -a)."],
+[null,"--preserve=ATTR_LIST","Preservation","Keep the listed attributes: mode, ownership, timestamps, links, context, xattr or all."],
+[null,"--no-preserve=ATTR_LIST","Preservation","Don't keep the listed attributes, e.g. ownership when copying to another user."],
+[null,"--attributes-only","Preservation","Copy only the attributes (permissions, times, owner), not the file data."],
+["-Z",null,"Preservation","Set the SELinux context of copies to the default type for their new location."],
+["-d",null,"Links","Same as --no-dereference --preserve=links: copy symlinks as symlinks and keep hard links (included in -a)."],
+["-P","--no-dereference","Links","Never follow symlinks in SOURCE; copy them as links."],
+["-L","--dereference","Links","Always follow symlinks in SOURCE and copy the files they point to."],
+["-H",null,"Links","Follow symlinks named on the command line, but not ones found inside folders."],
+["-l","--link","Links","Make hard links instead of copying. Instant and uses no space; same filesystem only."],
+["-s","--symbolic-link","Links","Make symlinks to the sources instead of copying."],
+["-t","--target-directory=DIRECTORY","Paths","Name the destination folder first, so sources can follow (handy with find or xargs)."],
+["-T","--no-target-directory","Paths","Treat DEST as a file name, never as a folder to copy into."],
+[null,"--parents","Paths","Recreate each source's full path under the destination folder."],
+[null,"--strip-trailing-slashes","Paths","Remove trailing slashes from each source."],
+["-x","--one-file-system","Filesystem","Don't cross into other mounted filesystems while copying folders."],
+[null,"--sparse=WHEN","Filesystem","Control sparse files (VM disks, databases): auto, always or never."],
+[null,"--reflink=WHEN","Filesystem","Copy-on-write clone on Btrfs, XFS or ZFS: instant and space-saving. always, auto or never."]]};
 
 const DEF={"rsync--chown":"www-data:www-data","rsync--chmod":"D755,F644","rsync--bwlimit":"5M","rsync--max-size":"100M","rsync--exclude":"node_modules","rsync--exclude-from":"excludes.txt","rsync--include":"*.jpg","rsync--files-from":"list.txt","rsync--filter":"- *.tmp","rsync--rsh":"ssh -p 2222","rsync--timeout":"60","rsync--backup-dir":"../old","rsync--link-dest":"../daily.1","rsync--log-file":"rsync.log",
-"tar--directory":"/var/www","tar--use-compress-program":"zstd -19 -T0","tar--exclude":"*.o","tar--exclude-from":"excludes.txt","tar--files-from":"list.txt","tar--newer":"2026-11-01","tar--strip-components":"1","tar--transform":"s,^build,app,","tar--owner":"0","tar--mtime":"2026-01-01","tar--listed-incremental":"snap.file","tar--checkpoint":"1000"};
+"tar--directory":"/var/www","tar--use-compress-program":"zstd -19 -T0","tar--exclude":"*.o","tar--exclude-from":"excludes.txt","tar--files-from":"list.txt","tar--newer":"2026-11-01","tar--strip-components":"1","tar--transform":"s,^build,app,","tar--owner":"0","tar--mtime":"2026-01-01","tar--listed-incremental":"snap.file","tar--checkpoint":"1000",
+"cp--suffix":".bak","cp--preserve":"mode,timestamps","cp--no-preserve":"ownership","cp--sparse":"always","cp--reflink":"auto"};
 const OPS=["--create","--extract","--list","--append","--update","--catenate","--diff","--delete"];
 const OPFILES={"--create":"html","--extract":"","--list":"","--append":"notes.txt","--update":"html","--catenate":"extra.tar","--diff":"","--delete":"old.log"};
 const COMP={"--gzip":["gzip",".tgz"],"--bzip2":["bzip2",".tar.bz2"],"--xz":["xz",".tar.xz"],"--zstd":["zstd",".tar.zst"],"--auto-compress":["the compressor its extension implies",".tgz"],"--use-compress-program":["a custom program",".tar.zst"],"--compress":["compress",".tar.Z"]};
@@ -314,19 +345,25 @@ const MAX=10,K="flagforge-v1";
 const F={},IDX={};
 for(const c in RAW){F[c]=RAW[c].map(([s,l,cat,d],i)=>{let base=l,p=null;const m=l&&l.match(/^(--[\w-]+)=(.+)$/);if(m&&/^[A-Z][A-Z:_]*$/.test(m[2])){base=m[1];p=m[2]}return{id:base||s,s,l:base,p,cat,d,i}});IDX[c]=Object.fromEntries(F[c].map(f=>[f.id,f]))}
 
-let S={cmd:"rsync",long:false,q:"",cat:[],sel:{rsync:["--archive","--verbose","--human-readable"],tar:["--create","--gzip","--verbose","--file","--directory"]},val:{},op:{rsync:{dst:"",files:"",dir:""},tar:{arc:"",files:""}},prog:{rsync:{on:true,style:"overall"},tar:{on:false,style:"pv"}},mkpath:false};
-const PSTY={rsync:[["overall","Overall"],["file","Per file"]],tar:[["pv","Progress bar (pv)"],["dots","Built-in dots"]]};
-const PDESC={"@mk":"Creates any missing folders along the Destination-Directory path before copying (rsync 3.2.3+).","@p2":"One live line for the whole transfer: bytes copied, percent done, speed and time left.","@nir":"Scans every file before copying, so the overall percentage is accurate from the start (costs a little memory and startup time).","@pg":"A live progress line for each file as it copies.","@ckpt":"A checkpoint every 1000 records (about 10 MB).","@dot":"Prints a dot at each checkpoint, so a growing row of dots shows tar is working.","@pv":"pv draws the progress bar with percent, speed and ETA. The size, measured with du, lets it show a percentage.","@pvin":"pv reads the archive and shows a bar with percent, speed and ETA while it feeds tar.","@comp":"Compresses after pv, so the bar tracks the uncompressed data that du measured.","@out":"Writes the finished archive."};
+let S={cmd:"rsync",long:false,q:"",cat:[],sel:{rsync:["--archive","--verbose","--human-readable"],tar:["--create","--gzip","--verbose","--file","--directory"],cp:["--archive","--verbose"]},val:{},op:{rsync:{dst:"",files:"",dir:""},tar:{arc:"",files:""},cp:{dst:"",files:"",dir:""}},prog:{rsync:{on:true,style:"overall"},tar:{on:false,style:"pv"},cp:{on:false,style:"prg"}},mkpath:false};
+const D0=JSON.parse(JSON.stringify(S));
+const PSTY={rsync:[["overall","Overall"],["file","Per file"]],tar:[["pv","Progress bar (pv)"],["dots","Built-in dots"]],cp:[["prg","progress -m"]]};
+const PDESC={"@mk":"Creates any missing folders along the Destination-Directory path before copying (rsync 3.2.3+).","@p2":"One live line for the whole transfer: bytes copied, percent done, speed and time left.","@nir":"Scans every file before copying, so the overall percentage is accurate from the start (costs a little memory and startup time).","@pg":"A live progress line for each file as it copies.","@ckpt":"A checkpoint every 1000 records (about 10 MB).","@dot":"Prints a dot at each checkpoint, so a growing row of dots shows tar is working.","@pv":"pv draws the progress bar with percent, speed and ETA. The size, measured with du, lets it show a percentage.","@pvin":"pv reads the archive and shows a bar with percent, speed and ETA while it feeds tar.","@comp":"Compresses after pv, so the bar tracks the uncompressed data that du measured.","@out":"Writes the finished archive.","@prg":"& runs cp in the background, and the progress tool follows it ($! is cp's process ID): the file being copied, percent done, speed and time left. It exits when cp finishes."};
 const ZCMD={"--gzip":"gzip","--bzip2":"bzip2","--xz":"xz","--zstd":"zstd","--compress":"compress"};
-try{const v=JSON.parse(localStorage.getItem(K)||"null");if(v&&v.sel&&v.op&&v.val){for(const c of ["rsync","tar"])v.sel[c]=(v.sel[c]||[]).filter(id=>IDX[c][id]).slice(0,MAX);if(!(v.prog&&v.prog.rsync&&v.prog.tar))delete v.prog;if(!v.op.rsync||v.op.rsync.files===undefined){v.op.rsync=S.op.rsync;v.sel.rsync=S.sel.rsync}S={...S,...v,q:"",cat:[]}}}catch(e){}
+try{const v=JSON.parse(localStorage.getItem(K)||"null");if(v&&v.sel&&v.op&&v.val){
+  /* Saved state from before cp existed has no cp entries: fill them from the defaults. */
+  if(!Array.isArray(v.sel.cp))v.sel.cp=D0.sel.cp;if(!v.op.cp||v.op.cp.files===undefined)v.op.cp=D0.op.cp;if(v.prog&&!v.prog.cp)v.prog.cp=D0.prog.cp;if(!RAW[v.cmd])v.cmd="rsync";
+  for(const c of ["rsync","tar","cp"])v.sel[c]=(v.sel[c]||[]).filter(id=>IDX[c][id]).slice(0,MAX);if(!(v.prog&&v.prog.rsync&&v.prog.tar&&v.prog.cp))delete v.prog;if(!v.op.rsync||v.op.rsync.files===undefined){v.op.rsync=S.op.rsync;v.sel.rsync=S.sel.rsync}S={...S,...v,q:"",cat:[]}}}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 /* Blank fields show examples as placeholders. While every path field for a command is blank, the command is built from those examples; once anything is typed, blank means blank. */
-const EX={rsync:{dir:"/var/www",dst:"/srv/backups/",files:"html"},tarDir:"/srv/backups/"};
+const EX={rsync:{dir:"/var/www",dst:"/srv/backups/",files:"html"},tarDir:"/srv/backups/",cp:{dir:"/etc/nginx",dst:"/srv/backups/",files:"nginx.conf"}};
 const tarEx=()=>OPFILES[S.sel.tar.find(id=>OPS.includes(id))]??"";
 const rP=()=>!(S.op.rsync.dir.trim()||S.op.rsync.dst.trim()||S.op.rsync.files.trim());
 const tP=()=>!(S.op.tar.files.trim()||S.op.tar.arc.trim());
+const cP=()=>!(S.op.cp.dir.trim()||S.op.cp.dst.trim()||S.op.cp.files.trim());
 const X={rsync:{get dir(){return rP()?EX.rsync.dir:S.op.rsync.dir},get dst(){return rP()?EX.rsync.dst:S.op.rsync.dst},get files(){return rP()?EX.rsync.files:S.op.rsync.files},get remote(){return S.op.rsync.remote||""}},
-tar:{get arc(){return S.op.tar.arc||""},get files(){return tP()?tarEx():S.op.tar.files},get remote(){return S.op.tar.remote||""}}};
+tar:{get arc(){return S.op.tar.arc||""},get files(){return tP()?tarEx():S.op.tar.files},get remote(){return S.op.tar.remote||""}},
+cp:{get dir(){return cP()?EX.cp.dir:S.op.cp.dir},get dst(){return cP()?EX.cp.dst:S.op.cp.dst},get files(){return cP()?EX.cp.files:S.op.cp.files}}};
 
 const $=id=>document.getElementById(id);
 const esc=v=>String(v).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
@@ -340,7 +377,7 @@ const arcName=()=>{const a=X.tar.arc.trim(),c=Object.keys(COMP).find(has),ext=c?
   if(a.endsWith("/"))return a+auto;
   const base=a.split("/").pop();if(!/\.(tar|tgz|taz|tbz2?|tb2|txz|tzst|tlz|gz|bz2|xz|zst|lz|lzma|lz4|Z)$/i.test(base))return a+ext;
   return a};
-const valOf=f=>S.cmd==="tar"&&f.id==="--file"?arcName():(S.val[S.cmd+f.id]||DEF[S.cmd+f.id]||"");
+const valOf=f=>S.cmd==="tar"&&f.id==="--file"?arcName():S.cmd==="cp"&&f.id==="--target-directory"?(X.cp.dst.trim()||"DEST"):(S.val[S.cmd+f.id]||DEF[S.cmd+f.id]||"");
 const isRemote=v=>/^[^\/\s:]+:/.test(v);
 const words=v=>v.trim()?v.trim().split(/\s+/):[];
 
@@ -354,17 +391,27 @@ function srcList(){
 function remHost(){return(X.rsync.remote||"").trim().replace(/:+$/,"")}
 function dstFull(){const r=remHost(),d=X.rsync.dst.trim();return r&&!isRemote(d)?r+":"+d:d}
 function looksFile(p){return /[^.\/]\.[A-Za-z0-9]{1,8}$/.test(p.replace(/\/+$/,"").split("/").pop())}
-function syncDst(){
-  if(!S.op.rsync.dst.trim())return;
-  const ws=words(S.op.rsync.files),first=ws[0]||S.op.rsync.dir.trim();if(!first)return;
+/* cp sources: each Target joined onto Source-Directory, or the folder itself. cp ignores a trailing slash on a source, so nothing is added. */
+function cpSrc(){
+  const d=X.cp.dir.trim(),ws=words(X.cp.files);
+  return ws.length?ws.map(w=>!d||w.startsWith("/")?w:d.replace(/\/+$/,"")+"/"+w):d?[d]:[];
+}
+const cpLinkMode=()=>has("--link")||has("--symbolic-link")||has("--attributes-only");
+/* Keeps a "...-backup" Destination-Directory name in step with the first Target (rsync and cp). */
+function syncDst(c="rsync"){
+  const O=S.op[c],fid=c==="cp"?"f-cdst":"f-dst";
+  if(!O.dst.trim())return;
+  const ws=words(O.files),first=ws[0]||O.dir.trim();if(!first)return;
   let nm=first.replace(/\/+$/,"").split("/").pop();if(/^\.+$/.test(nm))nm="";nm=nm.replace(/[^\w.-]+/g,"_");
   const file=ws.length&&!first.endsWith("/")&&looksFile(first);
   const nb=file?nm.replace(/(\.[A-Za-z0-9]{1,8})$/,"-backup$1"):(nm?nm+"-":"")+"backup";
-  const a=S.op.rsync.dst.trim();let dir,base;
+  const a=O.dst.trim();let dir,base;
   if(!a||a.endsWith("/")){dir=a;base=""}else{const i=a.lastIndexOf("/");dir=i>=0?a.slice(0,i+1):"";base=i>=0?a.slice(i+1):a}
   if(base&&!/(?:^|-)backup(\.[A-Za-z0-9]{1,8})?$/.test(base))return;
-  S.op.rsync.dst=dir+nb;
-  const el=$("f-dst");if(el&&el!==document.activeElement)el.value=S.op.rsync.dst;
+  /* cp: a folder destination (trailing /) stays a folder, and several sources, -t or --parents always copy into a folder. */
+  if(c==="cp"&&(!base||ws.length>1||S.sel.cp.includes("--target-directory")||S.sel.cp.includes("--parents")))return;
+  O.dst=dir+nb;
+  const el=$(fid);if(el&&el!==document.activeElement)el.value=O.dst;
 }
 function tarMode(){
   const p=S.prog.tar;if(!p.on)return"none";
@@ -408,6 +455,13 @@ function tokens(){
     if(pr.on&&pr.style==="overall"){if(!has("--info=progress2"))T.push({t:"--info=progress2",k:"f",ids:["@p2"]});T.push({t:"--no-inc-recursive",k:"f",ids:["@nir"]})}
     if(pr.on&&pr.style==="file"&&!has("--progress")&&!has("-P"))T.push({t:"--progress",k:"f",ids:["@pg"]});
     const ss=srcList(),dst=dstFull();if(ss.length)for(const x of ss)T.push({t:q(x),k:"o",ids:["@src"]});else T.push({t:"SRC",k:"o",ids:["@src"]});T.push({t:dst?q(dst):"DEST",k:"o",ids:["@dst"]});
+    return T;
+  }
+  if(S.cmd==="cp"){
+    const T=[{t:"cp",k:"n",ids:[]}];flagToks(selF(),false,"",T);
+    const ss=cpSrc(),dst=X.cp.dst.trim();if(ss.length)for(const x of ss)T.push({t:q(x),k:"o",ids:["@src"]});else T.push({t:"SRC",k:"o",ids:["@src"]});
+    if(!has("--target-directory"))T.push({t:dst?q(dst):"DEST",k:"o",ids:["@dst"]});
+    if(S.prog.cp.on)T.push({t:"&",k:"p",ids:["@prg"]},{t:"progress",k:"n",ids:["@prg"]},{t:S.long?"--monitor --pid":"-mp",k:"f",ids:["@prg"]},{t:"$!",k:"o",ids:["@prg"]});
     return T;
   }
   const m=tarMode(),comp=Object.keys(COMP).find(has),rem=tarRemote(),pipe=m==="pvc"||m==="pvx"||!!rem;
@@ -527,9 +581,73 @@ function tarInfo(){
   return[s,N];
 }
 
+const CP_INC=["--recursive","-d","-p","--no-dereference"];
+function cpInfo(){
+  const ss=cpSrc(),N=[],D=X.cp.dst.trim(),dst=D||"DEST",src=ss[0]||"SRC",tgt=has("--target-directory"),noT=has("--no-target-directory");
+  const rec=has("--archive")||has("--recursive"),dirs=ss.filter(x=>!looksFile(x)&&!/\/\.$/.test(x)),nm=x=>x.replace(/\/+$/,"").split("/").pop();
+  const named=ss.length===1&&!tgt&&(noT||!D.endsWith("/"));
+  const verb=has("--link")?"Hard-links ":has("--symbolic-link")?"Makes symlinks to ":has("--attributes-only")?"Copies only the attributes (not the data) of ":"Copies ";
+  let s;
+  if(named)s=verb+src+" to "+dst+(/\/\.$/.test(src)?" (the folder's contents, merged into "+dst+")":"");
+  else s=verb+(ss.length?ss.join(", "):"SRC")+" into the folder "+dst.replace(/\/+$/,"")+(has("--parents")?", recreating each source's full path inside it":ss.length?" (as "+ss.map(x=>dst.replace(/\/+$/,"")+"/"+nm(x)).join(", ")+")":"");
+  if(!rec&&dirs.length)s+=", files only: folders are skipped";
+  if(has("--archive"))s+=", keeping permissions, times, owners, symlinks and other attributes";
+  else if(has("-p"))s+=", keeping permissions, owner and times";
+  if(has("--preserve"))s+=", keeping "+valOf(IDX.cp["--preserve"]);
+  if(has("--no-preserve"))s+=", without keeping "+valOf(IDX.cp["--no-preserve"]);
+  if(has("--dereference"))s+=", following symlinks to copy the real files";
+  if(has("--no-clobber"))s+=", never overwriting files that already exist";
+  else if(has("--interactive"))s+=", asking before overwriting anything";
+  else if(has("--update"))s+=", replacing only files that are older than the source";
+  if(has("--backup"))s+=", saving any file it replaces as name"+(has("--suffix")?valOf(IDX.cp["--suffix"]):"~");
+  if(has("--one-file-system")&&rec)s+=", staying on one filesystem";
+  s+=".";
+  if(has("--verbose")||has("--debug"))s+=" Each file is listed as it's copied.";
+  /* Notes */
+  if(named&&!noT&&!/\/\.$/.test(src))N.push(["tip","If "+dst+" already exists as a folder, cp puts the copy inside it ("+dst.replace(/\/+$/,"")+"/"+nm(src)+"). Add -T to always copy as "+dst+", or end it with / to copy into the folder."]);
+  if(!rec&&dirs.length&&!cpLinkMode())N.push(["warn","Without -r or -a, cp skips folders (\"-r not specified; omitting directory\"). Add -a to copy "+(dirs.length>1?"them":nm(dirs[0]))+" too, or ignore this if "+(dirs.length>1?"they are":"it is")+" a file."]);
+  const slash=ss.filter(x=>x.length>1&&x.endsWith("/"));if(slash.length)N.push(["tip","Unlike rsync, a trailing slash doesn't change what cp copies: "+slash[0]+" still copies the folder itself. Use "+slash[0].replace(/\/+$/,"")+"/. to copy only its contents."]);
+  const red=CP_INC.filter(has);if(has("--archive")&&red.length)N.push(["tip",red.map(id=>IDX.cp[id].s||id).join(", ")+" "+(red.length>1?"are":"is")+" already included in -a."]);
+  if(has("--dereference")&&(has("--no-dereference")||has("-d")||has("--archive")))N.push(["tip","-L wins over "+(has("--archive")?"-a's":"-P/-d's")+" copy-symlinks-as-links behavior: links are followed."]);
+  const ow=["--interactive","--no-clobber","--force"].filter(has);if(ow.length>1)N.push(["warn",ow.map(id=>IDX.cp[id].s).join(", ")+" override each other; only the last one given counts. Pick one."]);
+  if(has("--no-clobber")&&has("--update"))N.push(["tip","-n overrides -u: nothing that exists is replaced."]);
+  if(has("--link")&&has("--symbolic-link"))N.push(["warn","-l and -s are different kinds of link. Pick one."]);
+  if(has("--link"))N.push(["tip","Hard links only work on the same filesystem, and they share data with the originals: editing one edits both. They aren't a backup."]);
+  if(has("--symbolic-link")&&ss.some(x=>!x.startsWith("/")))N.push(["warn","Symlinks to relative paths break when they're placed in another folder. Use absolute source paths with -s."]);
+  if(has("--symbolic-link")&&rec)N.push(["tip","With -r, cp -s recreates the folders and symlinks each file inside them."]);
+  if(tgt&&noT)N.push(["warn","-t and -T contradict each other. Pick one."]);
+  if(noT&&D.endsWith("/"))N.push(["warn","-T treats DEST as a file name, but "+D+" ends with /."]);
+  if(!tgt&&ss.length>1&&!D.endsWith("/"))N.push(["tip","With several sources, Destination-Directory must be an existing folder."]);
+  if(has("--parents")&&ss.some(x=>!x.startsWith("/")))N.push(["tip","--parents copies the path as you typed it, so relative sources keep only their relative part."]);
+  if(has("--suffix")&&!has("--backup"))N.push(["tip","-S on its own also turns on backups."]);
+  if(has("--one-file-system")&&!rec)N.push(["tip","-x only matters when copying folders (-r or -a)."]);
+  if(has("--reflink")&&/^always$/.test(valOf(IDX.cp["--reflink"]).trim()))N.push(["tip","--reflink=always fails on filesystems without copy-on-write (ext4, NTFS). =auto falls back to a normal copy."]);
+  if(has("--debug")&&has("--verbose"))N.push(["tip","--debug already implies -v."]);
+  if(has("--remove-destination")&&has("--force"))N.push(["tip","--remove-destination already removes files first, so -f adds nothing."]);
+  if(!["--interactive","--no-clobber","--update","--backup"].some(has)&&!has("--attributes-only"))N.push(["warn","cp overwrites files that already exist at the destination, without asking. Add -i to confirm each one, -n to skip them, or -b to keep a backup."]);
+  /* Copying into a folder needs that folder; copying to a new name needs its parent. */
+  {const par=tgt||!named||D.endsWith("/")?D.replace(/\/+$/,""):D.slice(0,Math.max(0,D.lastIndexOf("/")));if(par&&par!==".")N.push(["tip","cp doesn't create missing folders. If "+par+" might not exist, run mkdir -p "+q(par)+" first."])}
+  if(/^\/(etc|opt|usr|var|srv|root|boot)\b/.test(D)||(has("--archive")||has("-p"))&&/^\/(etc|root)\b/.test(src))N.push(["tip","These paths are usually owned by root: run it with sudo"+(has("--archive")?". -a also keeps file owners only when run as root.":".")]);
+  const pr=S.prog.cp;
+  if(pr.on){
+    s+=" The progress tool shows the file being copied, percent done, speed and time left.";
+    N.push(["tip","progress isn't installed by default: sudo apt install progress (Debian/Ubuntu) or sudo dnf install progress (Fedora). It follows one file at a time, not the whole job; for one overall bar use rsync -a --info=progress2."]);
+    if(has("--interactive"))N.push(["warn","-i can't ask questions while cp runs in the background. Drop -i, or run cp normally and use progress -m in a second terminal."]);
+    if(has("--verbose")||has("--debug"))N.push(["tip","-v prints a line per file on the same screen as the progress display. Drop it for a clean display."]);
+    if(/^\/(etc|opt|usr|var|srv|root|boot)\b/.test(D)||/^\/(etc|root)\b/.test(src))N.push(["tip","Need sudo? Don't put it in front of cp here: $! would be sudo's process, not cp's. Open a root shell first (sudo -s), then run the line."]);
+  }
+  return[s,N];
+}
+
 function breakdown(T){
   const rows=[];
   for(const t of T)for(const id of t.ids){
+    if(S.cmd==="cp"&&(id==="@src"||id==="@dst")){
+      if(rows.some(r=>r[0]===id))continue;
+      const ss=cpSrc(),D=X.cp.dst.trim(),d=X.cp.dir.trim(),one=ss.length===1&&!D.endsWith("/")&&!has("--target-directory");
+      if(id==="@src"){const v=ss.join(" ")||"SRC";rows.push([id,v,"Source"+(ss.length>1?"s":"")+(d&&words(X.cp.files).length?": the target"+(ss.length>1?"s":"")+" inside "+d+". ":". ")+(/\/\.$/.test(v)?"Ending in /. copies only the folder's contents.":ss.length===1&&looksFile(v)?"A single file.":"A trailing slash makes no difference to cp; the folder itself is copied.")])}
+      else rows.push([id,D||"DEST",one?"Destination: the name of the copy. If it's an existing folder, the copy goes inside it instead.":"Destination: the folder the copies go into. It must already exist."]);
+      continue}
     if(id==="@src"){if(rows.some(r=>r[0]===id))continue;const ss=srcList(),v=ss.join(" ")||"SRC",d=X.rsync.dir.trim();rows.push([id,v,"Source"+(d&&words(X.rsync.files).length?": the target inside "+d+". ":". ")+(v.endsWith("/")?(ss.length===1&&!X.rsync.dst.trim().endsWith("/")?"The trailing slash puts its contents straight into Destination-Directory, so the copy is named "+X.rsync.dst.trim().split("/").pop()+".":"The trailing slash copies its contents."):ss.length===1&&looksFile(v)?"A single file, copied under the Destination-Directory name.":"No trailing slash, so the folder itself is copied.")]);continue}
     if(id==="@dst"){const v=(S.cmd==="rsync"?dstFull():X.rsync.dst.trim())||"DEST";rows.push([id,v,(S.cmd==="rsync"&&!v.endsWith("/")?"Destination: the name and location of the backup copy":"Destination")+(isRemote(v)?", on a remote host (user@host:path), reached over SSH.":", on this machine.")]);continue}
     if(id==="@files"){if(!rows.some(r=>r[0]==="@files"))rows.push([id,words(X.tar.files).join(" "),has("--extract")||has("--list")?"Only these members are extracted or listed.":"Files and folders the operation works on."]);continue}
@@ -544,7 +662,7 @@ function breakdown(T){
 }
 
 function renderTop(){
-  for(const c of ["rsync","tar"])$("c-"+c).setAttribute("aria-pressed",S.cmd===c);
+  for(const c of ["rsync","tar","cp"])$("c-"+c).setAttribute("aria-pressed",S.cmd===c);
   $("s-short").setAttribute("aria-pressed",!S.long);$("s-long").setAttribute("aria-pressed",S.long);
   const n=S.sel[S.cmd].length;$("pips").innerHTML=Array.from({length:MAX},(_,i)=>`<i class="${i<n?"on":""}"></i>`).join("");
   $("cnum").textContent=n+" of "+MAX+" flags";
@@ -557,16 +675,17 @@ function renderFields(){
   const fs=selF(),h=[];
   const inp=(id,label,val,ph,c)=>`<div${c?` class="${c}"`:""}><label for="${id}">${label}</label><input id="${id}" value="${esc(val)}" placeholder="${esc(ph)}" spellcheck="false" autocomplete="off"></div>`;
   if(S.cmd==="rsync"){h.push(inp("f-rdir","<b>Source-Directory</b>",S.op.rsync.dir,"/var/www","o1 c1"),inp("f-rem","<b>REMOTE</b><small>(user@host, blank = this machine)</small>",S.op.rsync.remote||"","user@backup-server","o2 c2"),inp("f-dst","<b>Destination-Directory</b>",S.op.rsync.dst,"/srv/backups/","o3 c1"),inp("f-rfiles","<b>Target File or Folder</b> <small>(space-separated)</small>",S.op.rsync.files,"html","o4 c2"))}
+  else if(S.cmd==="cp"){h.push(inp("f-cdir","<b>Source-Directory</b>",S.op.cp.dir,EX.cp.dir,"o1 c1"),inp("f-cfiles","<b>Target File or Folder</b> <small>(space-separated)</small>",S.op.cp.files,EX.cp.files,"o2 c2"),inp("f-cdst","<b>Destination-Directory</b>",S.op.cp.dst,EX.cp.dst,"o3 c1"))}
   else{if(has("--file")||piped()||tarHost())h.push(inp("f-arc","<b>Destination-Directory</b>",S.op.tar.arc,arcName(),"o3 c1"));h.push(inp("f-trem","<b>REMOTE</b><small>(user@host, blank = this machine)</small>",S.op.tar.remote||"","user@backup-server","o2 c2"),inp("f-files","<b>Target File or Folder</b> <small>(space-separated)</small>",S.op.tar.files,tarEx()||"blank = whole archive","o4 c2"))}
   const LBL={"tar--directory":"<b>Source-Directory</b>"};
-  for(const f of fs)if(f.p&&!(S.cmd==="tar"&&f.id==="--file"))h.push(inp("v-"+f.id.replace(/\W/g,""),LBL[S.cmd+f.id]||`<b>${esc(f.s||f.l)}</b> ${esc(f.p)}`,S.val[S.cmd+f.id]??"",DEF[S.cmd+f.id]||f.p,S.cmd==="tar"&&f.id==="--directory"?"o1 c1":"o5").replace("<input ",`<input data-v="${esc(f.id)}" `));
+  for(const f of fs)if(f.p&&!(S.cmd==="tar"&&f.id==="--file")&&!(S.cmd==="cp"&&f.id==="--target-directory"))h.push(inp("v-"+f.id.replace(/\W/g,""),LBL[S.cmd+f.id]||`<b>${esc(f.s||f.l)}</b> ${esc(f.p)}`,S.val[S.cmd+f.id]??"",DEF[S.cmd+f.id]||f.p,S.cmd==="tar"&&f.id==="--directory"?"o1 c1":"o5").replace("<input ",`<input data-v="${esc(f.id)}" `));
   $("fields").innerHTML=h.join("");
 }
 function renderOut(){
   const T=tokens();
   $("cmd").innerHTML=`<span class="pr">$ </span>`+T.map(t=>`<span class="tk ${t.k}" data-ids="${esc(t.ids.join(" "))}">${esc(t.t)}</span>`).join(" ");
   $("minicmd").textContent="$ "+cmdText();
-  const[s,N]=S.cmd==="rsync"?rsyncInfo():tarInfo();
+  const[s,N]=S.cmd==="rsync"?rsyncInfo():S.cmd==="cp"?cpInfo():tarInfo();
   $("sum").textContent=s;
   $("notes").innerHTML=N.map(([k,t])=>`<p class="note ${k}"><b>${k==="warn"?"Watch out":"Tip"}</b><span>${esc(t)}</span></p>`).join("");
   renderUnpack();
@@ -585,6 +704,7 @@ const two=n=>String(Math.floor(n)).padStart(2,"0"),hms=s=>Math.floor(s/3600)+":"
 const hum=b=>b>=1e9?(b/1e9).toFixed(2)+"G":b>=1e6?(b/1e6).toFixed(2)+"M":(b/1e3).toFixed(2)+"K";
 function previewMode(){
   if(S.cmd==="rsync")return S.prog.rsync.on?S.prog.rsync.style:"off";
+  if(S.cmd==="cp")return S.prog.cp.on?"prg":"off";
   if(!S.prog.tar.on)return"off";const m=tarMode();
   return m==="none"?"noop":m==="dots"?"dots":(m==="pvc"&&!words(X.tar.files).length)?"pvnos":"pv";
 }
@@ -601,6 +721,10 @@ function drawPreview(){
     fl.forEach(([nm,sz],i)=>{if(i>cur)return;const fp=i<cur||p>=1?1:p*4-cur,sp=(38+i*7+Math.sin(p*30)*2).toFixed(2);
       L.push(nm,pad(num(fp*sz),14)+pad(Math.floor(fp*100)+"%",5)+pad(sp+"MB/s",12)+"    "+hms((1-fp)*(sz/4e7))+(fp>=1?" (xfr#"+(i+1)+", to-chk="+(3-i)+"/4)":""))});
     t=L.join("\n");cap="Sample output: a progress line under each file name.";}
+  else if(m==="prg"){const fl=[["video/demo.mp4",5.0],["images/disk.qcow2",12.4],["backup/db.sql",1.8]],i=Math.min(2,Math.floor(p*3)),fp=p>=1?1:p*3-i,[f0,gb]=fl[i],sp=98+Math.sin(p*23)*6;
+    const src=(cpSrc()[0]||"/srv/data").replace(/\/+$/,"");
+    t="["+pad(24816,5)+"] cp "+(looksFile(src)?src:src+"/"+f0)+"\n        "+(fp*100).toFixed(1)+"% ("+(fp*gb).toFixed(1)+" GiB / "+gb.toFixed(1)+" GiB) "+sp.toFixed(1)+" MiB/s remaining "+hms((1-fp)*gb*1024/sp);
+    cap="Sample output from progress: the file cp is copying right now, percent, speed and time left.";}
   else if(m==="pv"){const w=28,n=Math.round(p*w),bar=p>=1?"=".repeat(w):"=".repeat(Math.max(0,n-1))+">"+" ".repeat(w-Math.max(n,1));
     t=(p*2.37).toFixed(2)+"GiB "+hms(p*24)+" ["+(96+Math.sin(p*17)*5).toFixed(1)+"MiB/s] ["+bar+"] "+pad(Math.floor(p*100),3)+"% ETA "+hms((1-p)*24);
     cap="Sample output from pv: bytes, elapsed time, speed, bar, percent and ETA.";}
@@ -685,19 +809,55 @@ function rsyncRestore(){
   if(uh&&/^\/(opt|usr|etc|var|srv)\b/.test(dest))N.push(["tip","Writing to "+dest+" on "+uh+" may need root: log in as root or use sudo rsync."]);
   return{cmd,lst,s,N,orig,dest,uh};
 }
-const curUnpack=()=>S.cmd==="rsync"?rsyncRestore():unpackInfo();
+/* cp restore: copy the backup back over the original. -n and -u are dropped (a restore must replace the newer files); link-making flags don't apply. */
+const CKEEP=["--archive","--recursive","--verbose","-p","--preserve","--no-preserve","-d","--no-dereference","--dereference","-H","--interactive","--backup","--suffix","--sparse","--reflink","-Z"];
+const CDROP=["--no-clobber","--update"];
+function cpRestore(){
+  const ss=cpSrc(),D=X.cp.dst.trim();if(!ss.length||!D||cpLinkMode())return null;
+  if(has("--parents")&&ss.some(x=>!x.startsWith("/")))return null;
+  const fs=selF().filter(f=>CKEEP.includes(f.id)),T=[];flagToks(fs,false,"",T);const fl=T.map(t=>t.t);
+  const base=D.replace(/\/+$/,"")||D,nm=x=>x.replace(/\/+$/,"").split("/").pop(),tgt=has("--target-directory");
+  const named=ss.length===1&&!tgt&&(has("--no-target-directory")||!D.endsWith("/"));
+  let rs,orig,cmd,lst;
+  if(has("--parents")){
+    /* --parents stored /srv/backups/etc/nginx/nginx.conf: copy the same relative paths back under / */
+    rs=ss.map(x=>x.replace(/^\/+/,"").replace(/\/+$/,""));orig="/";
+  }else if(named){
+    const s0=ss[0].replace(/\/\.$/,"");
+    if(looksFile(s0)&&!/\/\.$/.test(ss[0])){rs=[base];orig=s0}else{rs=[base+"/."];orig=s0.replace(/\/+$/,"")}
+  }else{
+    rs=ss.map(x=>base+"/"+nm(x));const p0=ss[0].replace(/\/+$/,"");orig=p0.includes("/")?p0.slice(0,p0.lastIndexOf("/")+1)||"/":"./";
+  }
+  const dest=((S.cUnpackDir??orig).trim())||orig;
+  if(has("--parents")){cmd="cd "+q(base)+" && "+["cp",...fl,"--parents",...rs.map(q),q(dest)].join(" ");lst="ls -la "+rs.map(x=>q(base+"/"+x)).join(" ")}
+  else{cmd=["cp",...fl,...rs.map(q),q(dest)].join(" ");lst="ls -la "+rs.map(x=>q(x.replace(/\/\.$/,""))).join(" ")}
+  const N=[],dirs=ss.some(x=>!looksFile(x.replace(/\/\.$/,"")));
+  let s="Copies the backup "+(has("--parents")?rs.map(x=>base+"/"+x).join(", "):rs.join(", "))+" back to "+dest+(dest===orig?" (where it came from)":"")+".";
+  if(named&&/\/\.$/.test(rs[0]))s+=" Ending in /. merges the backup's contents into "+dest+" instead of nesting a second folder inside it.";
+  if(!has("--interactive"))N.push(["warn","Files with the same name at "+dest+" are overwritten by the backup copies, without asking. Add -i to confirm each one."]);
+  N.push(["tip","Files added there since the backup are left alone. For an exact copy of the backup, use rsync -a --delete instead."]);
+  const dr=CDROP.filter(has);if(dr.length)N.push(["tip","Left out of the restore on purpose: "+dr.map(id=>IDX.cp[id].s).join(", ")+". The backup is older than the files it replaces, so they would skip everything."]);
+  if(dirs&&!has("--archive")&&!has("--recursive"))N.push(["warn","Add -a (or -r): without it cp skips folders when copying back."]);
+  if(!has("--archive")&&!has("-p")&&!has("--preserve"))N.push(["tip","Add -a (or -p) to restore permissions and times as well as the data."]);
+  if(dest!==orig&&!named)N.push(["tip","cp doesn't create missing folders: run mkdir -p "+q(dest.replace(/\/+$/,"")||"/")+" first if it might not exist."]);
+  if(/^\/(etc|opt|usr|var|srv|root|boot)\b/.test(dest)||dest==="/")N.push(["tip","Writing to "+dest+" usually needs root: use sudo cp."]);
+  return{cmd,lst,s,N,orig,dest};
+}
+const curUnpack=()=>S.cmd==="rsync"?rsyncRestore():S.cmd==="cp"?cpRestore():unpackInfo();
 function renderUnpack(){
-  const r=S.cmd==="rsync",box=$("unp");box.hidden=false;
-  const on=r?srcList().length>0&&!!X.rsync.dst.trim():has("--create");
-  $("uoff").textContent=r?"Fill in Destination-Directory and Source-Directory or Target File or Folder to get the matching restore command.":"Pick -c (create) to get the matching command for unpacking the archive.";
+  const c=S.cmd==="cp",r=S.cmd==="rsync"||c,box=$("unp");box.hidden=false;
+  $("uhead").textContent=r?"Restore command":"Unpack command";$("urem-w").hidden=c;
+  const cr=c?cpRestore():null;
+  const on=c?!!cr:S.cmd==="rsync"?srcList().length>0&&!!X.rsync.dst.trim():has("--create");
+  $("uoff").textContent=c?(cpLinkMode()?"Links and attribute-only copies don't hold a separate copy of the data, so there's nothing to restore.":has("--parents")&&cpSrc().some(x=>!x.startsWith("/"))?"Use absolute source paths with --parents to get the matching restore command.":"Fill in Destination-Directory and Source-Directory or Target File or Folder to get the matching restore command."):r?"Fill in Destination-Directory and Source-Directory or Target File or Folder to get the matching restore command.":"Pick -c (create) to get the matching command for unpacking the archive.";
   $("uoff").hidden=on;$("uon").hidden=!on;if(!on)return;
-  const u=curUnpack(),orig=r?u.orig:has("--directory")?valOf(IDX.tar["--directory"]):"";
+  const u=c?cr:curUnpack(),orig=r?u.orig:has("--directory")?valOf(IDX.tar["--directory"]):"";
   $("ucmd").innerHTML=`<span class="pr">$ </span>${esc(u.cmd)}`;
-  const ud=r?u.dest:(S.unpackDir||orig).trim(),rv=r?S.rUnpackRemote:S.unpackRemote;
+  const ud=r?u.dest:(S.unpackDir||orig).trim(),rv=c?"":S.cmd==="rsync"?S.rUnpackRemote:S.unpackRemote;
   const uh=(rv||"").trim();const ue=$("f-urem");if(ue!==document.activeElement)ue.value=rv||"";
   $("ucap").textContent=uh?"Unpacks on "+uh.replace(/:+$/,"")+".":!ud?"Unpacks where you run it.":ud===orig?(r?"Restores to the original location.":"Restores to the original -C folder."):(r?"Restores to a different folder.":"Unpacks to a different folder.");
   $("uhint").textContent=r||orig?"(blank = original location)":"(blank = current directory)";
-  const el=$("f-unp");if(el){if(el!==document.activeElement)el.value=(r?S.rUnpackDir:S.unpackDir)??"";el.placeholder=orig||"current directory"}
+  const el=$("f-unp");if(el){if(el!==document.activeElement)el.value=(c?S.cUnpackDir:S.cmd==="rsync"?S.rUnpackDir:S.unpackDir)??"";el.placeholder=orig||"current directory"}
   $("usum").textContent=u.s;
   $("unotes").innerHTML=u.N.map(([k,t])=>`<p class="note ${k}"><b>${k==="warn"?"Watch out":"Tip"}</b><span>${esc(t)}</span></p>`).join("");
   $("lcmd").textContent=u.lst;
@@ -744,9 +904,11 @@ document.addEventListener("input",e=>{
   const t=e.target;
   if(t.id==="q"){S.q=t.value;renderList();keepTop();return}
   if(t.id==="f-urem"){if(S.cmd==="rsync")S.rUnpackRemote=t.value;else S.unpackRemote=t.value;renderUnpack();save();return}
+  if(t.id==="f-unp"&&S.cmd==="cp"){const o=cpRestore()?.orig;S.cUnpackDir=!t.value.trim()||t.value===o?null:t.value;renderUnpack();save();return}
   if(t.id==="f-unp"&&S.cmd==="rsync"){const o=rsyncRestore()?.orig;S.rUnpackDir=!t.value.trim()||t.value===o?null:t.value;renderUnpack();save();return}
   if(t.id==="f-unp"){const o=has("--directory")?valOf(IDX.tar["--directory"]):"";S.unpackDir=!t.value.trim()||t.value===o?null:t.value;renderUnpack();save();return}
   if(t.id==="f-rfiles"){S.op.rsync.files=t.value;syncDst()}else if(t.id==="f-rdir"){S.op.rsync.dir=t.value;syncDst()}else if(t.id==="f-dst")S.op.rsync.dst=t.value;else if(t.id==="f-rem")S.op.rsync.remote=t.value;
+  else if(t.id==="f-cfiles"){S.op.cp.files=t.value;syncDst("cp")}else if(t.id==="f-cdir"){S.op.cp.dir=t.value;syncDst("cp")}else if(t.id==="f-cdst")S.op.cp.dst=t.value;
   else if(t.id==="f-arc")S.op.tar.arc=t.value;else if(t.id==="f-trem")S.op.tar.remote=t.value;else if(t.id==="f-files"){S.op.tar.files=t.value;syncArc()}
   else if(t.dataset.v)S.val[S.cmd+t.dataset.v]=t.value;else return;
   {const ea=$("f-arc");if(ea)ea.placeholder=arcName()}
@@ -776,7 +938,7 @@ const phStuck=()=>ph.getBoundingClientRect().top<=hhNow()+1&&ph.parentElement.ge
 function keepTop(){if(phStuck())scrollTo({top:ph.parentElement.getBoundingClientRect().top+scrollY-hhNow()})}
 addEventListener("scroll",()=>{stick();ph.classList.toggle("stuck",phStuck())},{passive:true});stick();
 if(build_)build_.addEventListener("scroll",stick,{passive:true});
-syncDst();
+syncDst();syncDst("cp");
 all();
 }
 </script>

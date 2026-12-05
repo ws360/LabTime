@@ -21,8 +21,8 @@ Runbooks and fixes from an EVE-NG Pro home lab: what broke, why, and the exact c
 
 **d'Forge**
 
-- [FlagForge: rsync & tar command builder](content/flagforge-overview.md) — What FlagForge is: an rsync and tar command builder that explains every flag as you pick it. · [Read on the site](https://ws360.github.io/LabTime/#doc-flagforge)  
-  `rsync` `tar` `backup` `restore` `cli`
+- [FlagForge: rsync, tar & cp command builder](content/flagforge-overview.md) — What FlagForge is: an rsync, tar and cp command builder that explains every flag as you pick it. · [Read on the site](https://ws360.github.io/LabTime/#doc-flagforge)  
+  `rsync` `tar` `cp` `backup` `restore` `cli`
   - [Overview](content/flagforge-overview.md) · [Read on the site](https://ws360.github.io/LabTime/#doc-flagforge-overview)
   - [How to use it](content/flagforge-how-to-use.md) · [Read on the site](https://ws360.github.io/LabTime/#doc-flagforge-how-to-use)
   - [Interactive app](content/flagforge-app.md) · [Read on the site](https://ws360.github.io/LabTime/#doc-flagforge-app)
