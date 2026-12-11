@@ -33,6 +33,8 @@ Runbooks and fixes from an EVE-NG Pro home lab: what broke, why, and the exact c
 
 **eve-ng**
 
+- [Kali instance recovery : apt key, libc and dnsmasq fix](content/kali-instance-recovery.md) — Recover a 2020-era Kali VM on EVE-NG Pro: fix the apt signing key, a libc upgrade that broke sudo and Perl, and get dnsmasq running. · [Read on the site](https://ws360.github.io/LabTime/#doc-kali-instance-recovery)  
+  `kali` `apt` `libc` `dnsmasq` `qemu` `eve-ng-pro`
 - [Running LocalStack on EVE-NG Pro (Docker nodes)](content/localstack-on-eve-ng-pro.md) — Fix "Failed to start node (12)" and license exit code 55 so LocalStack images run as EVE-NG Pro Docker nodes. · [Read on the site](https://ws360.github.io/LabTime/#doc-localstack-on-eve-ng-pro)  
   `localstack` `docker` `eve-ng-pro` `aws` `azure` `snowflake`
 <!-- guides:end -->
