@@ -291,6 +291,92 @@ body.compact .stats .when b{font-size:14px}
 .tips kbd{flex:none;min-width:34px;height:30px;padding:0 8px;display:grid;place-items:center;font:500 13px "JetBrains Mono",monospace;color:var(--ink);border:1px solid var(--rule);border-bottom-width:2px;border-radius:7px;background:var(--side)}
 .wfoot{margin-top:56px;padding:22px 0 40px;border-top:1px solid var(--rule);color:var(--mute);font-size:14px;display:flex;gap:8px 20px;flex-wrap:wrap;justify-content:space-between}
 .wfoot a{color:var(--mute)}.wfoot a:hover{color:var(--accent)}
+/* Welcome page (#): search-first hero with the error -> fix card; latest guides; anatomy + testbed side by side */
+.wl .wrap{padding-block:clamp(40px,6vw,80px) clamp(28px,3.5vw,44px)}
+.wl .w-art{right:-60px;z-index:0}
+.wl .w-art i{opacity:.03;height:min(480px,90%)}
+.wl-hero{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:clamp(32px,4vw,64px);align-items:center}
+.wl .w-text{flex:1 1 520px;max-width:760px}
+.wl h1{font-size:clamp(38px,5vw,64px);max-width:20ch}
+.wl-search{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px;max-width:620px}
+.wl-search label{flex:1 1 320px;display:flex;align-items:center;gap:10px;height:56px;padding:0 14px 0 16px;border-radius:12px;background:#101115;border:1px solid #3a3f7a;color:#999cad}
+.wl-search label:focus-within{border-color:#bdc3ff}
+.wl-search input{flex:1;background:none;border:0;outline:none;color:#f2f3f8;font-size:16px}
+.wl-search input::placeholder{color:#8f93b8}
+.wl-search kbd{font:500 12px "JetBrains Mono",monospace;border:1px solid #2f323b;border-radius:6px;padding:1px 7px}
+.wl-search .btn{height:56px;padding:0 24px;justify-content:center;border:0;border-radius:12px;background:#fff;color:#171d4f;font-weight:600}
+.wl-try{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;font-size:14px;color:var(--band-soft)}
+.wl-try button{min-height:34px;padding:4px 12px;border-radius:999px;border:1px solid #3a3f7a;background:none;color:#e6e7ee;font:13px "JetBrains Mono",monospace}
+.wl-try button:hover{border-color:#bdc3ff;color:#fff}
+.fx{flex:1 1 400px;max-width:560px;border-radius:16px;background:#101115;border:1px solid #2f323b;color:#e6e7ee;overflow:hidden;display:flex;flex-direction:column}
+.fx-slide{min-height:500px;display:flex;flex-direction:column}
+.fx-slide:not([hidden]){animation:fxIn .5s ease}
+@keyframes fxIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.fx-top{display:flex;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid #2f323b;font:12px "JetBrains Mono",monospace;color:#999cad}
+.fx-err{display:flex;flex-direction:column;gap:6px;padding:16px 18px 14px;border-bottom:1px dashed #2f323b;font:13px/1.6 "JetBrains Mono",monospace}
+.fx-err div{display:flex;gap:10px;overflow-wrap:anywhere}
+.fx-err b{flex:none;color:#ff8a7a;font-weight:500}
+.fx-body{flex:1;display:flex;flex-direction:column;padding:16px 18px 18px}
+.fx-lbl,.fx-sl{font:12px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#7fd6a4;margin:0 0 6px}
+.fx-sl{color:#999cad;font-size:11px;margin-top:2px}
+.fx h3{font-size:19px;font-weight:600;color:#fff;line-height:1.25}
+.fx-meta{margin:4px 0 12px;font-size:13px;color:#999cad}
+.fx ol{margin:0 0 14px;padding:0;list-style:none;counter-reset:fx;font-size:13px;color:#c9cbe0}
+.fx ol li{counter-increment:fx;display:flex;gap:10px;padding:1px 0}
+.fx ol li::before{content:counter(fx);flex:0 0 16px;font-family:"JetBrains Mono",monospace;color:#6d7196}
+.fx-sum{margin:0 0 14px;font-size:14px;color:#c9cbe0}
+.fx-go{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#bdc3ff;text-decoration:none}
+.fx-go:hover{color:#fff}
+.fx-dots{display:flex;align-items:center;gap:2px;padding:6px 12px;border-top:1px solid #2f323b}
+.fx-dots button{width:36px;height:36px;border:0;background:none;padding:0;display:grid;place-items:center}
+.fx-dots i{display:block;width:6px;height:6px;border-radius:3px;background:#3a3f55;transition:width .2s}
+.fx-dots [aria-current] i{width:22px;background:#bdc3ff}
+.fx-pos{margin-left:auto;padding-right:6px;font:12px "JetBrains Mono",monospace;color:#999cad}
+.wl .stats{position:relative;z-index:1}
+.wl-otp{border-bottom:1px solid var(--rule);background:var(--bg)}
+.wl-otp .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding-block:12px;font-size:15px}
+.wl-otp span{display:inline-flex;align-items:center;gap:8px;font:600 15px "Space Grotesk",Inter,sans-serif;color:var(--toc);margin-right:6px}
+.wl-otp a{color:var(--mute);text-decoration:none;padding:6px 0}
+.wl-otp a:hover{color:var(--accent)}
+.wl-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
+.wl-filter{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.wl-filter button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--rule);background:none;color:var(--mute);font-size:14px}
+.wl-filter button[aria-pressed=true]{border-color:var(--accent);background:var(--mist);color:var(--ink)}
+.wl-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+@media(max-width:1000px){.wl-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.wl-cards{grid-template-columns:minmax(0,1fr)}}
+.wl-card{display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:14px;border:1px solid var(--rule);background:var(--field);color:var(--ink);text-decoration:none}
+.wl-card:hover{border-color:var(--accent)}
+.wl-card[hidden]{display:none}
+.wl-meta{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute)}
+.wl-meta .new{color:light-dark(#1d7a4b,#7fd6a4);font-weight:600}
+.wl-card h3{font-size:21px;font-weight:600;line-height:1.25}
+.wl-card p{margin:0;font-size:15px;color:var(--mute)}
+.wl-card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.wl-why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px;margin-top:22px}
+.wl-why>div{padding:22px 4px 0;border-top:2px solid var(--rule)}
+.wl-why>div:first-child{border-top-color:var(--accent)}
+.wl-why h3{font-size:19px;font-weight:600}
+.wl-why p{margin:8px 0 0;color:var(--mute);font-size:15px}
+.wl-why code{font:.88em "JetBrains Mono",monospace;background:var(--mist);padding:1px 5px;border-radius:5px}
+.wl-band{margin-top:clamp(44px,6vw,76px);background:var(--side);border-block:1px solid var(--rule)}
+.wl-two{display:flex;flex-wrap:wrap;gap:clamp(32px,4vw,64px);padding-block:clamp(44px,5vw,64px)}
+.wl-two>section{flex:1 1 440px}
+.wl-two h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:26px}
+.wl-parts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;counter-reset:p}
+.wl-parts li{counter-increment:p}
+.wl-parts b{display:block;font-weight:600;font-size:17px}
+.wl-parts b::before{content:counter(p,decimal-leading-zero);font:500 12px "JetBrains Mono",monospace;color:var(--accent);margin-right:8px}
+.wl-parts span{color:var(--mute);font-size:14px}
+.wl-bed{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.wl-bed li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding:16px 20px;border-radius:12px;border:1px solid var(--rule);background:var(--bg)}
+.wl-bed li.host{border-color:var(--accent);background:light-dark(#eef0ff,#1f2340)}
+.wl-bed span{flex:0 0 130px;font:500 11px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.wl-bed li.host span{color:var(--accent)}
+.wl-bed p{margin:0;font-size:14px;color:var(--mute)}
+.wl-bed b{font-size:16px;color:var(--ink)}
+body.compact .wl .wl-search,body.compact .wl .wl-try,body.compact .wl .fx{display:none}
+@media(max-width:600px){.wl-parts{grid-template-columns:minmax(0,1fr)}.fx-slide{min-height:0}.wl-search .btn{flex:1}}
 @media(max-width:1000px){.topo{flex-direction:column}.wire{flex-basis:30px}.wire svg{transform:rotate(90deg)}}
 /* Platform overview pages (d'Forge, eve-ng): the welcome band, inside the guide column */
 .dochead.ovband{padding:0;margin:-26px calc(-1 * clamp(20px,4vw,64px)) 32px;max-width:none;border-bottom:0}
@@ -524,8 +610,41 @@ const WICON = {
   right: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 7l5 5-5 5"/></svg>',
   gh: '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.5-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .6 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.8V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>'
 };
+// Error -> fix card on the welcome page: built from each guide's own text, so new guides join it automatically.
+// Errors: backticked text on "**Symptom:**" lines and in the first column of a Troubleshooting table whose
+// first header is "Symptom". Steps: "### " headings under "## Fix sequence", else "## Step N — …" headings,
+// else numbered "## 1. …" headings (e.g. a how-to sub-page).
+const ERRISH = /error|fail|cannot|can't|unable|refused|denied|not found|not signed|NO_PUBKEY|exit code|required|unknown|invalid|not absolute|\(\d+\)/i;
+function guideFacts(g) {
+  const pages = g.group ? docs.filter(x => x.group === g.group && x.category === g.category && !x.overview).sort((a, b) => a.order - b.order) : [g];
+  const errs = [], add = s => { s = s.trim(); if (s && ERRISH.test(s) && !errs.includes(s)) errs.push(s); };
+  let steps = [], label = '';
+  pages.forEach(p => {
+    const lines = String(p.body || '').split('\n');
+    let symCol = false;
+    lines.forEach(l => {
+      if (/\*\*Symptom:?\*\*/i.test(l)) (l.match(/`([^`]+)`/g) || []).forEach(m => add(m.slice(1, -1)));
+      if (/^\|\s*Symptom\s*\|/i.test(l)) { symCol = true; return; }
+      if (symCol && /^\|/.test(l)) { if (!/^\|\s*-/.test(l)) (l.split('|')[1].match(/`([^`]+)`/g) || []).forEach(m => add(m.slice(1, -1))); }
+      else symCol = false;
+    });
+    if (steps.length) return;
+    const fx = lines.findIndex(l => /^##\s+Fix sequence\s*$/i.test(l));
+    if (fx >= 0) {
+      for (let i = fx + 1; i < lines.length && !/^##\s/.test(lines[i]); i++) { const m = lines[i].match(/^###\s+(?:\d+[.)]\s*)?(.+)/); if (m) steps.push(m[1].trim()); }
+      label = 'Fix sequence'; return;
+    }
+    const st = lines.map(l => l.match(/^##\s+Step\s+\d+\s*[—–:-]\s*(.+)/i)).filter(Boolean).map(m => m[1].trim());
+    if (st.length) { steps = st; label = 'Steps'; return; }
+    const nu = lines.map(l => l.match(/^##\s+\d+[.)]\s+(.+)/)).filter(Boolean).map(m => m[1].trim());
+    if (nu.length) { steps = nu; label = pages.length > 1 ? shortTitle(p) : 'Steps'; }
+  });
+  return { errors: errs.slice(0, 3), steps: steps.slice(0, 7), label };
+}
+let rotTimer = 0;
 function renderWelcome() {
   view = 'welcome';
+  clearInterval(rotTimer);
   const docs = guides();
   document.title = 'Welcome · LabTime Docs';
   const cs = cats(), latest = [...docs].sort(byUpdated), last = latest[0];
@@ -533,86 +652,125 @@ function renderWelcome() {
   const stat = (n, label, attrs) => `<a ${attrs}><b>${ready ? n : '—'}</b><span>${label}</span></a>`;
   const pl = (n, one, many) => n === 1 ? one : many;
   const ghRepo = `https://github.com/${REPO}`;
+  const short = s => { const o = overviewOf(s); return o && o.headline && o.headline.length <= 24 ? `${s} · ${o.headline}` : s; };
+  const clip = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
+
+  // Rotating card: the newest guides that have errors or steps to show.
+  const slides = ready ? latest.map(g => ({ g, f: guideFacts(g) })).filter(x => x.f.errors.length || x.f.steps.length).slice(0, 5) : [];
+  const slideHTML = ({ g, f }, i) => `<div class="fx-slide" data-i="${i}"${i ? ' hidden' : ''} role="group" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}: ${esc(g.title)}">
+      <div class="fx-top"><span>${esc(short(g.section))}</span><span>${f.errors.length ? 'from a real failure' : g.pages ? g.pages + ' pages' : 'guide'}</span></div>
+      ${f.errors.length ? `<div class="fx-err">${f.errors.map(e => `<div><b>ERROR</b><span>${esc(clip(e, 96))}</span></div>`).join('')}</div>` : ''}
+      <div class="fx-body"><p class="fx-lbl">${f.errors.length ? 'Fixed in' : 'Guide'}</p>
+        <h3>${esc(g.title)}</h3><p class="fx-meta">${esc(g.section)} · ${esc(fmt(g.updated))}</p>
+        ${!f.errors.length && f.steps.length && g.summary ? `<p class="fx-sum">${esc(g.summary)}</p>` : ''}${f.steps.length ? `<p class="fx-sl">${esc(f.label)}</p><ol>${f.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : `<p class="fx-sum">${esc(g.summary)}</p>`}
+        <a class="fx-go" href="#doc-${esc(g.id)}">${f.errors.length ? 'Open the runbook' : 'Open the guide'} ${WICON.right}</a></div></div>`;
+  const card = slides.length ? `<div class="fx" aria-roledescription="carousel" aria-label="Errors and the guides that fix them">
+      ${slides.map(slideHTML).join('')}
+      ${slides.length > 1 ? `<div class="fx-dots">${slides.map((x, i) => `<button type="button" data-fx="${i}" aria-label="Show ${esc(x.g.title)}"${i ? '' : ' aria-current="true"'}><i></i></button>`).join('')}<span class="fx-pos">1 / ${slides.length}</span></div>` : ''}
+    </div>` : '';
+  // Example searches: the first error of each guide shown on the card, then tags.
+  const tries = [...new Set([...slides.flatMap(x => x.f.errors.slice(0, 1)).filter(e => e.length <= 32), ...latest.flatMap(g => g.tags).slice(0, 4)])].slice(0, 4);
 
   let browse = stateBlock();
-  if (!browse) browse = !docs.length
-    ? `<div class="empty"><h2>No guides yet</h2><p>The first guide will show up here as soon as it is published.</p></div>`
-    : `<div class="topics">${sections().map(s => cs.filter(c => docs.some(d => d.section === s && d.category === c)).map(c =>
-        `<a class="topic" href="#library" data-gocat="${esc(c)}"><span class="sec">${esc(s)} /</span>${esc(c)}<small>${docs.filter(d => d.category === c).length}</small></a>`).join('')).join('')}</div>
-      <div class="latest"><div class="rows">${latest.slice(0, 3).map(rowHTML).join('')}</div></div>
-      <a class="more" href="#library">${docs.length > 3 ? `See all ${docs.length} guides` : 'Open the library'} ${WICON.right}</a>`;
+  if (!browse) {
+    const secs = sections().filter(s => docs.some(d => d.section === s));
+    browse = !docs.length
+      ? `<div class="empty"><h2>No guides yet</h2><p>The first guide will show up here as soon as it is published.</p></div>`
+      : `<div class="wl-filter" role="group" aria-label="Filter by platform"><button type="button" data-wsec="All" aria-pressed="true">All · ${docs.length}</button>${secs.map(s => `<button type="button" data-wsec="${esc(s)}" aria-pressed="false">${esc(s)} · ${docs.filter(d => d.section === s).length}</button>`).join('')}</div>
+        <div class="wl-cards">${latest.map((d, i) => `<a class="wl-card" href="#doc-${esc(d.id)}" data-sec="${esc(d.section)}"${i > 2 ? ' hidden' : ''}>
+          <div class="wl-meta"><span${i === 0 ? ' class="new"' : ''}>${i === 0 ? 'New · ' : ''}${esc(short(d.section))}${d.pages ? ` · ${d.pages} pages` : ''}</span><span>${esc(fmt(d.updated))}</span></div>
+          <h3>${esc(d.title)}</h3>${d.summary ? `<p>${esc(d.summary)}</p>` : ''}
+          ${d.tags.length ? `<div class="tags">${d.tags.slice(0, 4).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}</a>`).join('')}</div>
+        <a class="more" href="#library">${docs.length > 3 ? `See all ${docs.length} guides` : 'Open the full library'} ${WICON.right}</a>`;
+  }
 
-  app.innerHTML = `<section class="welcome"><div class="wrap">
-      <div class="w-text"><p class="eyebrow">Welcome to LabTime</p>
-      <h1>Runbooks from a working <span class="nb">EVE-NG Pro</span> lab</h1>
-      <p class="lede">What broke, why, and the exact commands that fixed it. Every guide is tested on real hardware, with the error messages written out so you can search for them.</p>
-      <div class="cta"><a class="btn primary" href="#library">Browse the guides ${WICON.right}</a>
-        ${ready && last ? `<a class="btn ghost" href="#doc-${esc(last.id)}"><span>Latest: ${esc(last.title)}</span></a>` : ''}</div>
-      <div class="stats">${stat(docs.length, pl(docs.length, 'guide', 'guides'), 'href="#library" title="Browse all guides"')}${stat(sections().length, pl(sections().length, 'platform', 'platforms'), 'href="#library" data-gocat="All" title="Guides grouped by platform"')}${stat(cs.length, pl(cs.length, 'category', 'categories'), 'href="#w-browse" data-jump="w-browse" title="Jump to categories"')}
-        <div class="when"><b>${ready && last ? esc(fmt(last.updated)) : '—'}</b><span>last updated</span></div></div></div>
+  app.innerHTML = `<section class="welcome wl"><div class="wrap">
       <div class="w-art" aria-hidden="true"><i></i></div>
+      <div class="wl-hero">
+        <div class="w-text"><p class="eyebrow">Welcome to LabTime</p>
+          <h1>Runbooks from a working <span class="nb">EVE-NG Pro</span> lab</h1>
+          <p class="lede">What broke, why, and the exact commands that fixed it. Every guide is tested on real hardware, with the error messages written out so you can search for them.</p>
+          <form class="wl-search" role="search" data-act="wsearch"><label><span hidden>Search the runbooks</span>${WICON.search}<input type="search" name="q" placeholder="Paste an error, a command or a tag" autocomplete="off"><kbd>/</kbd></label><button class="btn" type="submit">Search</button></form>
+          ${tries.length ? `<div class="wl-try"><span>Try</span>${tries.map(t => `<button type="button" data-try="${esc(t)}">${esc(t)}</button>`).join('')}</div>` : ''}
+        </div>
+        ${card}
+      </div>
+      <div class="stats">${stat(docs.length, pl(docs.length, 'guide', 'guides'), 'href="#library" title="Browse all guides"')}${stat(sections().length, pl(sections().length, 'platform', 'platforms'), 'href="#library" data-gocat="All" title="Guides grouped by platform"')}${stat(cs.length, pl(cs.length, 'category', 'categories'), 'href="#library" data-gocat="All" title="Open the library"')}
+        <div class="when"><b>${ready && last ? esc(fmt(last.updated)) : '—'}</b><span>last updated</span></div></div>
     </div></section>
 
+    <nav class="wl-otp" aria-label="On this page"><div class="wrap"><span>${ICON.list}On this page</span>
+      <a href="#w-latest" data-jump="w-latest">Latest guides</a><a href="#w-why" data-jump="w-why">Why LabTime</a><a href="#w-anatomy" data-jump="w-anatomy">Anatomy of a guide</a><a href="#w-lab" data-jump="w-lab">The Testbed</a></div></nav>
+
     <div class="wrap">
-      <section class="wsec" aria-labelledby="w-what">
-        <p class="kicker">Overview</p>
-        <h2 id="w-what">What you'll find here</h2>
-        <p class="sub">LabTime is a working notebook, not a tutorial site. Each guide starts from a real failure in the lab and ends with something that runs.</p>
-        <div class="cards">
-          <div class="card"><div class="ic">${WICON.check}</div><h3>Tested on real hardware</h3><p>Every step ran on bare-metal EVE-NG Pro before it was written down, with the versions it was tested on.</p></div>
-          <div class="card"><div class="ic">${WICON.search}</div><h3>Errors you can search</h3><p>Error messages are quoted exactly, like <code>Failed to start node (12)</code>, so pasting what you see into search finds the fix.</p></div>
-          <div class="card"><div class="ic">${WICON.term}</div><h3>Commands you can lift</h3><p>Every code block has a Copy button. Placeholders such as <code>ls-YOUR-TOKEN</code> mark the values you replace.</p></div>
-        </div>
+      <section class="wsec" id="w-latest" aria-labelledby="w-latest-h">
+        <div class="wl-head"><div><p class="kicker">Latest</p><h2 id="w-latest-h">Fresh from the lab</h2></div></div>
+        ${browse}
       </section>
 
-      <section class="wsec" aria-labelledby="w-shape">
+      <section class="wsec" id="w-why" aria-labelledby="w-why-h">
+        <p class="kicker">Why LabTime</p>
+        <h2 id="w-why-h">A working notebook, not a tutorial site</h2>
+        <div class="wl-why">
+          <div><h3>Tested on real hardware</h3><p>Every step ran on bare-metal EVE-NG Pro before it was written down, with the versions it was tested on.</p></div>
+          <div><h3>Errors you can search</h3><p>Error messages are quoted exactly, so pasting what you see into search finds the fix.</p></div>
+          <div><h3>Commands you can lift</h3><p>Every code block has a Copy button. Placeholders such as <code>ls-YOUR-TOKEN</code> mark what you replace.</p></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="wl-band"><div class="wrap wl-two">
+      <section id="w-anatomy" aria-labelledby="w-anatomy-h">
         <p class="kicker">How a guide reads</p>
-        <h2 id="w-shape">Same shape, every time</h2>
-        <p class="sub">Guides follow one layout, so you can jump straight to the part you need. The contents rail on the right of each guide tracks where you are.</p>
-        <ol class="anatomy">
+        <h2 id="w-anatomy-h">Anatomy of a guide</h2>
+        <ol class="wl-parts">
           <li><b>Overview</b><span>What fails, and every reason it fails.</span></li>
-          <li><b>Prerequisites</b><span>Access, accounts and licenses you need first.</span></li>
+          <li><b>Prerequisites</b><span>Access, accounts and licenses first.</span></li>
           <li><b>Steps</b><span>Numbered commands, manual and scripted.</span></li>
           <li><b>Verify</b><span>What a passing result looks like.</span></li>
           <li><b>Troubleshooting</b><span>Symptom, where it shows, cause, fix.</span></li>
           <li><b>Limitations</b><span>What still won't work, and upkeep.</span></li>
         </ol>
       </section>
-
-      <section class="wsec" aria-labelledby="w-lab">
+      <section id="w-lab" aria-labelledby="w-lab-h">
         <p class="kicker">The lab</p>
-        <h2 id="w-lab">Where the guides are tested</h2>
-        <p class="sub">One EVE-NG Pro host on bare metal, reached from a Windows workstation through a Cisco router. Lab nodes that need the internet sit on an EVE cloud network bridged to the LAN.</p>
-        <div class="topo" role="list">
-          <div class="node" role="listitem"><div class="lbl">Workstation</div><h3>Windows + WSL</h3><ul><li>EVE-NG web UI</li><li>Azure CLI</li><li>SSH to the EVE host</li></ul></div>
-          <div class="wire" aria-hidden="true">${WICON.arrow}</div>
-          <div class="node" role="listitem"><div class="lbl">Network</div><h3>Cisco</h3><ul><li>LAN and internet uplink</li><li>Bridged EVE cloud (Cloud0)</li></ul></div>
-          <div class="wire" aria-hidden="true">${WICON.arrow}</div>
-          <div class="node host" role="listitem"><div class="lbl">Host</div><h3>EVE-NG Pro</h3><ul><li>Bare metal</li><li>Docker and QEMU nodes</li></ul></div>
-          <div class="wire" aria-hidden="true">${WICON.arrow}</div>
-          <div class="node" role="listitem"><div class="lbl">Lab nodes</div><h3>Docker + Linux</h3><ul><li>LocalStack: AWS, Azure, Snowflake</li><li>Ubuntu</li><li>Kali Linux</li></ul></div>
-        </div>
-      </section>
-
-      <section class="wsec" aria-labelledby="w-browse">
-        <p class="kicker">Library</p>
-        <h2 id="w-browse">Start with a category</h2>
-        <p class="sub">Guides are grouped by platform, then by category. Pick a category, or read the newest guides below.</p>
-        ${browse}
-      </section>
-
-      <section class="wsec" aria-labelledby="w-tips">
-        <p class="kicker">Getting around</p>
-        <h2 id="w-tips">Using the site</h2>
-        <ul class="tips">
-          <li><kbd>/</kbd><div><b>Search anything</b>Titles, commands, tags and error text.</div></li>
-          <li><kbd>Copy</kbd><div><b>Copy a command</b>Each code block copies on its own.</div></li>
-          <li><kbd>◐</kbd><div><b>Light or dark</b>The theme button switches between Light and Dark.</div></li>
+        <h2 id="w-lab-h">The Testbed behind every guide</h2>
+        <ul class="wl-bed">
+          <li><span>Workstation</span><p><b>Windows + WSL</b> · EVE-NG web UI, Azure CLI, SSH</p></li>
+          <li><span>Network</span><p><b>Cisco</b> · LAN, uplink, bridged Cloud0</p></li>
+          <li class="host"><span>Host</span><p><b>EVE-NG Pro</b> · bare metal, Docker and QEMU nodes</p></li>
+          <li><span>Lab nodes</span><p><b>Docker + Linux</b> · LocalStack, Ubuntu, Kali</p></li>
         </ul>
       </section>
+    </div></div>
 
-      <footer class="wfoot"><span>LabTime · runbooks and fixes from an EVE-NG Pro home lab</span><span><a href="#library">All guides</a> · <a href="${ghRepo}" target="_blank" rel="noopener noreferrer">${esc(REPO)}</a></span></footer>
-    </div>`;
+    <div class="wrap"><footer class="wfoot"><span>LabTime · runbooks and fixes from an EVE-NG Pro home lab</span><span><a href="#library">All guides</a> · <a href="${ghRepo}" target="_blank" rel="noopener noreferrer">${esc(REPO)}</a></span></footer></div>`;
+
+  // Rotate the card every 7 s; a dot click, hover or keyboard focus stops it. Reduced motion: no rotation.
+  const fx = app.querySelector('.fx');
+  if (fx && slides.length > 1) {
+    let cur = 0;
+    const show = n => {
+      cur = n;
+      fx.querySelectorAll('.fx-slide').forEach((s, i) => { s.hidden = i !== n; });
+      fx.querySelectorAll('[data-fx]').forEach((b, i) => { if (i === n) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+      fx.querySelector('.fx-pos').textContent = `${n + 1} / ${slides.length}`;
+    };
+    const stop = () => clearInterval(rotTimer);
+    fx.addEventListener('click', e => { const b = e.target.closest('[data-fx]'); if (b) { stop(); show(+b.dataset.fx); } });
+    fx.addEventListener('mouseenter', stop); fx.addEventListener('focusin', stop);
+    if (!reduced) rotTimer = setInterval(() => { if (view !== 'welcome' || !fx.isConnected) return stop(); show((cur + 1) % slides.length); }, 7000);
+  }
+  // Platform filter on the latest-guide cards: up to three cards for the chosen platform.
+  app.querySelector('.wl-filter')?.addEventListener('click', e => {
+    const b = e.target.closest('[data-wsec]'); if (!b) return;
+    app.querySelectorAll('[data-wsec]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    let n = 0; app.querySelectorAll('.wl-card').forEach(c => { c.hidden = !((b.dataset.wsec === 'All' || c.dataset.sec === b.dataset.wsec) && n++ < 3); });
+  });
+  // Hero search and example searches hand the text to the header search, which opens the filtered library.
+  const toLibrary = v => { if (!v.trim()) return; qIn.value = v; cat = 'All'; go('library'); qIn.focus(); };
+  app.querySelector('.wl-search')?.addEventListener('submit', e => { e.preventDefault(); toLibrary(e.target.q.value); });
+  app.querySelector('.wl-try')?.addEventListener('click', e => { const b = e.target.closest('[data-try]'); if (b) toLibrary(b.dataset.try); });
 }
 
 const ICON = {
@@ -911,7 +1069,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenus()
 app.addEventListener('change', e => { if (e.target.matches('[data-act="navcat"]')) { navCat = e.target.value; const cur = docs.find(x => x.id === decodeURIComponent(location.hash.slice(5))); const nav = app.querySelector('.sidenav'); if (cur && nav) nav.outerHTML = sideNav(cur); } });
 qIn.addEventListener('input', () => { if (view !== 'home') { cat = 'All'; go('library'); } else renderHome(); });
 document.addEventListener('keydown', e => {
-  if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); qIn.focus(); }
+  if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); const h = !document.body.classList.contains('compact') && app.querySelector('.wl-search input'); (h || qIn).focus(); }
 });
 $('#home').addEventListener('click', e => { e.preventDefault(); qIn.value = ''; cat = 'All'; document.title = 'LabTime Docs'; go(''); });
 addEventListener('hashchange', () => { if (!location.hash.startsWith('#doc-') && !location.hash.startsWith('#edit-') && location.hash !== '#new') document.title = 'LabTime Docs'; setCompact(false); route(); scrollTo(0, 0); });
