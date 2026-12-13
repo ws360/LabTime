@@ -291,6 +291,20 @@ body.compact .stats .when b{font-size:14px}
 .tips kbd{flex:none;min-width:34px;height:30px;padding:0 8px;display:grid;place-items:center;font:500 13px "JetBrains Mono",monospace;color:var(--ink);border:1px solid var(--rule);border-bottom-width:2px;border-radius:7px;background:var(--side)}
 .wfoot{margin-top:56px;padding:22px 0 40px;border-top:1px solid var(--rule);color:var(--mute);font-size:14px;display:flex;gap:8px 20px;flex-wrap:wrap;justify-content:space-between}
 .wfoot a{color:var(--mute)}.wfoot a:hover{color:var(--accent)}
+/* Site footer on every page: what LabTime is, who built it (LinkedIn in the middle), and where it lives */
+/* Same footer on every page: it starts right where the page ends. Guide and overview pages run their side
+   menu and contents rail down to it; pages without side columns get the welcome page's breathing room above it. */
+#app:not(:has(.docpage, .wl-band)){padding-bottom:clamp(48px,6vw,72px)}
+.sitefoot{border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
+.sitefoot .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px 24px;padding-block:22px 36px}
+.sf-author{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.sf-author b{color:var(--ink);font-weight:600}
+.sf-in{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px;border:1px solid var(--rule);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:500}
+.sf-in svg{color:light-dark(#0a66c2,#70b5f9)}
+.sf-in:hover{border-color:light-dark(#0a66c2,#70b5f9);color:light-dark(#0a66c2,#70b5f9)}
+.sf-links{justify-self:end;text-align:right}
+.sf-links a{color:var(--mute)}.sf-links a:hover{color:var(--accent)}
+@media(max-width:900px){.sitefoot .wrap{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.sf-links{justify-self:center;text-align:center}}
 /* Welcome page (#): search-first hero with the error -> fix card; latest guides; anatomy + testbed side by side */
 .wl .wrap{padding-block:clamp(40px,6vw,80px) clamp(28px,3.5vw,44px)}
 .wl .w-art{right:-60px;z-index:0}
@@ -412,6 +426,11 @@ body.compact .ov-in{padding-block:12px 12px}
   <a class="btn primary" href="#new" id="newBtn" hidden>New doc</a>
 </div></header>
 <main id="app"></main>
+<footer class="sitefoot"><div class="wrap">
+  <span class="sf-site">LabTime · runbooks and fixes from an EVE-NG Pro home lab</span>
+  <span class="sf-author">Built and tested by <b>Victor Fasanya</b><a class="sf-in" href="https://www.linkedin.com/in/victor-fasanya-a6675522" target="_blank" rel="noopener noreferrer" aria-label="Victor Fasanya on LinkedIn (opens in a new tab)"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></span>
+  <span class="sf-links"><a href="#library">All guides</a> · <a href="https://github.com/ws360/LabTime" target="_blank" rel="noopener noreferrer">ws360/LabTime</a></span>
+</div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
@@ -529,7 +548,9 @@ new MutationObserver(watchSticky).observe(app, {childList: true});
 // Compact band: while it's small, the page keeps its full height, so shrinking the band can't
 // pull the scroll position back to the top (which used to expand it again at once).
 function setCompact(on) {
-  if (on) { app.style.minHeight = app.offsetHeight + 'px'; document.body.classList.add('compact'); }
+  // Hold the page's height only when it is too short to stay scrolled once the band shrinks;
+  // otherwise the held height shows up as an empty gap above the footer.
+  if (on) { const h = app.offsetHeight; document.body.classList.add('compact'); if (document.documentElement.scrollHeight - innerHeight < 120) app.style.minHeight = h + 'px'; }
   else { document.body.classList.remove('compact'); app.style.minHeight = ''; }
 }
 const onScroll = () => {
@@ -651,7 +672,6 @@ function renderWelcome() {
   const ready = loaded && !loadErr;
   const stat = (n, label, attrs) => `<a ${attrs}><b>${ready ? n : '—'}</b><span>${label}</span></a>`;
   const pl = (n, one, many) => n === 1 ? one : many;
-  const ghRepo = `https://github.com/${REPO}`;
   const short = s => { const o = overviewOf(s); return o && o.headline && o.headline.length <= 24 ? `${s} · ${o.headline}` : s; };
   const clip = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
 
@@ -743,8 +763,7 @@ function renderWelcome() {
         </ul>
       </section>
     </div></div>
-
-    <div class="wrap"><footer class="wfoot"><span>LabTime · runbooks and fixes from an EVE-NG Pro home lab</span><span><a href="#library">All guides</a> · <a href="${ghRepo}" target="_blank" rel="noopener noreferrer">${esc(REPO)}</a></span></footer></div>`;
+`;
 
   // Rotate the card every 7 s; a dot click, hover or keyboard focus stops it. Reduced motion: no rotation.
   const fx = app.querySelector('.fx');
