@@ -61,6 +61,7 @@ body.compact .chips{padding-top:10px}
 body.compact .doc-art{display:none}
 @media(max-width:600px){.doc-art{display:none}}
 .doc-art.fade{align-items:center;padding:0;overflow:hidden}
+.doc-art.fade.art-top{align-items:flex-start;right:clamp(8px,2vw,32px)}
 .art-caplayer{position:absolute;right:0;top:0;bottom:0;width:calc(var(--h,225px) * var(--ar));pointer-events:none;z-index:2}
 body.compact .art-caplayer{display:none}
 @media(max-width:600px){.art-caplayer{display:none}}
@@ -451,7 +452,8 @@ const ANVIL = {src: 'anvil-1.png', ar: '487/480'};
 const FF_ART = {src: 'filetransfer2-matrix-v4.png', ar: '640/630', h: '190px', capX: '50%', cap: ['lɪnʊks', 'FlagForge:~#']};
 const ANVIL_HD = {src: 'anvil-1-enhanced.png', ar: '710/640'};
 const OV_ART = {'dforge-overview': {src: 'forge-smith-workshop-v3.png', ar: '656/760', h: 'min(400px, 88%)', onLine: true}, 'eve-ng-overview': {src: 'eve-ng-art.svg', ar: '420/320'}};
-const KALI_ART = {src: 'kali-dragon.png', ar: '720/536', h: 'min(300px, 98%)', minH: '300px'};
+// Sized to the banner (no fixed header height): anchored at the top, a little taller than the banner, so the tail runs off its bottom edge.
+const KALI_ART = {src: 'kali-dragon.png', ar: '720/536', h: '122%', top: true};
 const DOC_ART = {'flagforge-overview': FF_ART, 'flagforge-how-to-use': FF_ART, 'flagforge-app': FF_ART, 'kali-instance-recovery': KALI_ART};
 const LOGO_RE = /^[a-z0-9][a-z0-9-]{0,60}\.png$/;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -882,7 +884,7 @@ function renderDoc(id) {
   // Owners and Editors get Edit and Delete here (Claude copy only); everyone else sees no buttons.
   const actions = w && !staticMode ? `<div class="docacts"><a class="btn sm" href="#edit-${esc(d.id)}">${ICON.edit}Edit</a><button type="button" class="btn sm danger" data-act="del">${ICON.trash}Delete</button></div>` : '';
   app.innerHTML = `<div class="docpage">${sideNav(d)}
-    <main class="docmain">${d.overview ? ovHead(d, actions) : `<header class="dochead doc"${(DOC_ART[d.id] || {}).minH ? ` style="min-height:${esc(DOC_ART[d.id].minH)}"` : ''}>${(art => art ? `<div class="doc-art fade" aria-hidden="true"><i style="--m:url('${esc(art.src)}');--ar:${esc(art.ar)}${art.h ? ';--h:' + esc(art.h) : ''}"></i></div>${art.cap ? `<div class="art-caplayer" aria-hidden="true" style="--ar:${esc(art.ar)}${art.h ? ';--h:' + esc(art.h) : ''}"><span class="art-cap"${art.capX ? ` style="left:${esc(art.capX)};right:auto;transform:translateX(-50%)"` : ''}>${esc(art.cap[0])}<b>@</b>${esc(art.cap[1])}</span></div>` : ''}` : '')(DOC_ART[d.id])}${(lg => lg ? `<div class="doc-art" aria-hidden="true"><img src="${lg}" alt=""></div>` : '')(d.logo || CAT_LOGO[String(d.category || '').toLowerCase()])}
+    <main class="docmain">${d.overview ? ovHead(d, actions) : `<header class="dochead doc"${(DOC_ART[d.id] || {}).minH ? ` style="min-height:${esc(DOC_ART[d.id].minH)}"` : ''}>${(art => art ? `<div class="doc-art fade${art.top ? ' art-top' : ''}" aria-hidden="true"><i style="--m:url('${esc(art.src)}');--ar:${esc(art.ar)}${art.h ? ';--h:' + esc(art.h) : ''}"></i></div>${art.cap ? `<div class="art-caplayer" aria-hidden="true" style="--ar:${esc(art.ar)}${art.h ? ';--h:' + esc(art.h) : ''}"><span class="art-cap"${art.capX ? ` style="left:${esc(art.capX)};right:auto;transform:translateX(-50%)"` : ''}>${esc(art.cap[0])}<b>@</b>${esc(art.cap[1])}</span></div>` : ''}` : '')(DOC_ART[d.id])}${(lg => lg ? `<div class="doc-art" aria-hidden="true"><img src="${lg}" alt=""></div>` : '')(d.logo || CAT_LOGO[String(d.category || '').toLowerCase()])}
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#" class="crumb-home">${ICON.home}Home</a><span>/</span>${(o => o && !d.overview ? `<a href="#doc-${esc(o.id)}">${esc(d.section)}</a>` : `<a href="#library" data-gocat="All">${esc(d.section)}</a>`)(overviewOf(d.section))}${d.category !== d.section && !d.overview ? `<span>/</span><a href="#library" data-gocat="${esc(d.category)}">${esc(d.category)}</a>` : ''}${d.group && d.group !== d.category ? `<span>/</span><a href="#doc-${esc(slugify(d.group))}">${esc(d.group)}</a>` : ''}<span>/</span><span aria-current="page">${esc(d.overview ? 'Overview' : d.group ? shortTitle(d) : d.title)}</span></nav>
       <div class="titlerow"><a href="#" class="mini-home" aria-label="Home" title="Home">${ICON.home}</a><h1>${esc(d.title)}</h1>
         ${actions}</div>
