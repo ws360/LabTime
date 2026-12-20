@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="94" height="18" viewBox="0 0 94 18" role="img" aria-label="Unverified" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
+  <title>Unverified</title>
+  <rect x="0.5" y="0.5" width="93" height="17" rx="8.5" fill="#ffffff" stroke="#e53935" stroke-width="1"/>
+  <circle cx="9" cy="9" r="6" fill="#e53935"/>
+  <path d="M6.9 6.9l4.2 4.2M11.1 6.9l-4.2 4.2" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round"/>
+  <text x="18.5" y="12.6" font-family="Arial, Helvetica, sans-serif" font-size="9.8" font-weight="800" fill="#0b1320" textLength="68" lengthAdjust="spacingAndGlyphs">UNVERIFIED</text>
+</svg>
