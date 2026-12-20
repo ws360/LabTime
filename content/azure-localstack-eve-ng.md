@@ -37,7 +37,7 @@ Replace these placeholders everywhere in the guide:
 
 > **Note:** `<DNS_IP>` is the only value that changes between Option A and Option B. It appears only in step 3.
 
-## Step 1: Give the node a stable, reachable address <img src="assets/badge-verified.svg" alt="Verified" height="18" style="height:clamp(16px,0.8em,20px);width:auto;vertical-align:middle">
+## Step 1: Give the node a stable, reachable address <img src="assets/badge-verified.svg" alt="Verified" height="20" style="height:clamp(18px,0.9em,23px);width:auto;vertical-align:middle">
 
 Put the node on a segment that your Windows machine and the lab nodes can all reach, and keep its IP fixed.
 
@@ -55,7 +55,7 @@ curl.exe http://<LS_IP>:4566/_localstack/health
 
 Both should succeed. The health call returns JSON.
 
-## Step 2: Set up DNS for the LocalStack names <img src="assets/badge-verified.svg" alt="Verified" height="18" style="height:clamp(16px,0.8em,20px);width:auto;vertical-align:middle">
+## Step 2: Set up DNS for the LocalStack names <img src="assets/badge-verified.svg" alt="Verified" height="20" style="height:clamp(18px,0.9em,23px);width:auto;vertical-align:middle">
 
 Pick one option. Option A answers every name automatically. Option B uses your physical network router, but IOS `ip host` has no wildcards, so you add one line per hostname.
 
@@ -66,7 +66,7 @@ Pick one option. Option A answers every name automatically. Option B uses your p
 | `<DNS_IP>` in step 3 | `<DNS_NODE_IP>` | The router's IP |
 | Best for | Labs where you create many resources | Small labs with fixed resource names |
 
-### Option A: Kali or Ubuntu node running dnsmasq <img src="assets/badge-verified.svg" alt="Verified" height="18" style="height:clamp(16px,0.8em,20px);width:auto;vertical-align:middle">
+### Option A: Kali or Ubuntu node running dnsmasq <img src="assets/badge-verified.svg" alt="Verified" height="20" style="height:clamp(18px,0.9em,23px);width:auto;vertical-align:middle">
 
 > **Note:** To run the DNS server as an EVE-NG Pro Docker node instead, follow [Lab DDI: DHCP, DNS and IP management for lab nodes (lab.internal)](#doc-lab-ddi-lab-internal). The same node can also serve DHCP with hostname registration, list its leases with the ddi command, and give every lab node an automatic `lab.internal` name.
 
@@ -115,7 +115,7 @@ sudo ss -lunp | grep ':53 '   # dnsmasq on <DNS_NODE_IP>, systemd-resolved on 12
 - If the DNS node runs as an EVE Docker node, don't use the commands above: it has no systemd, and `bind-interfaces` with `listen-address` stops dnsmasq at boot because EVE attaches the interface only after the container starts. Build it from the `eve-kali-dns` image in [Lab DDI: DHCP, DNS and IP management for lab nodes (lab.internal)](#doc-lab-ddi-lab-internal) instead: dnsmasq starts on its own under s6, the config and the fixed 165.105.0.253 address survive wipes, and the same node can also serve DHCP.
 - `local=/localhost.localstack.cloud/` keeps every question about those names inside the lab. Without it, IPv6 (AAAA) questions go to 1.1.1.1 and come back with the public zone’s CNAME and an `awsdns-hostmaster.amazon.com` SOA record, which looks like a wrong answer in `Resolve-DnsName`.
 
-### Option B: Physical network router with `ip host` <img src="assets/badge-unverified.svg" alt="Unverified" height="18" style="height:clamp(16px,0.8em,20px);width:auto;vertical-align:middle">
+### Option B: Physical network router with `ip host` <img src="assets/badge-unverified.svg" alt="Unverified" height="20" style="height:clamp(18px,0.9em,23px);width:auto;vertical-align:middle">
 
 > **Note:** This is the physical router on your LAN, not a router node inside EVE-NG. The commands below are Cisco IOS.
 
@@ -178,11 +178,11 @@ Resolve-DnsName azure.localhost.localstack.cloud -Server <DNS_IP>
 
 > **Note:** Every device that uses this router for DNS now gets `<LS_IP>` for `localhost.localstack.cloud` instead of 127.0.0.1. That only matters for a device that also runs LocalStack locally.
 
-## Step 3: Point each client at the DNS server <img src="assets/badge-verified.svg" alt="Verified" height="18" style="height:clamp(16px,0.8em,20px);width:auto;vertical-align:middle">
+## Step 3: Point each client at the DNS server <img src="assets/badge-verified.svg" alt="Verified" height="20" style="height:clamp(18px,0.9em,23px);width:auto;vertical-align:middle">
 
 Use the `<DNS_IP>` from your step 2 option. If a client already gets that server as its DNS through DHCP, skip it. Check with `ipconfig /all` on Windows or `resolvectl status` on Linux.
 
-### Windows <img src="assets/badge-verified.svg" alt="Verified" height="18" style="height:clamp(16px,0.8em,20px);width:auto;vertical-align:middle">
+### Windows <img src="assets/badge-verified.svg" alt="Verified" height="20" style="height:clamp(18px,0.9em,23px);width:auto;vertical-align:middle">
 
 This NRPT rule sends only the LocalStack names to `<DNS_IP>`. Run it in an elevated PowerShell:
 
@@ -192,7 +192,7 @@ Clear-DnsClientCache
 Resolve-DnsName azure.localhost.localstack.cloud   # should return <LS_IP>
 ```
 
-### WSL <img src="assets/badge-unverified.svg" alt="Unverified" height="18" style="height:clamp(16px,0.8em,20px);width:auto;vertical-align:middle">
+### WSL <img src="assets/badge-unverified.svg" alt="Unverified" height="20" style="height:clamp(18px,0.9em,23px);width:auto;vertical-align:middle">
 
 First check whether WSL already follows the Windows rule:
 
@@ -218,7 +218,7 @@ If it still returns 127.0.0.1:
 
 Both DNS options forward other lookups, so normal internet names keep working.
 
-### Ubuntu node <img src="assets/badge-unverified.svg" alt="Unverified" height="18" style="height:clamp(16px,0.8em,20px);width:auto;vertical-align:middle">
+### Ubuntu node <img src="assets/badge-unverified.svg" alt="Unverified" height="20" style="height:clamp(18px,0.9em,23px);width:auto;vertical-align:middle">
 
 Set the nameserver to `<DNS_IP>` in the node's netplan file, then run `sudo netplan apply`. For a quick test without editing files:
 
@@ -228,7 +228,7 @@ sudo resolvectl dns <interface> <DNS_IP>
 
 If the Ubuntu node is also the dnsmasq server (Option A), point it at its own `<DNS_NODE_IP>`.
 
-### Kali node <img src="assets/badge-unverified.svg" alt="Unverified" height="18" style="height:clamp(16px,0.8em,20px);width:auto;vertical-align:middle">
+### Kali node <img src="assets/badge-unverified.svg" alt="Unverified" height="20" style="height:clamp(18px,0.9em,23px);width:auto;vertical-align:middle">
 
 Set the DNS server to `<DNS_IP>` in NetworkManager, or if Kali doesn't use NetworkManager:
 
@@ -238,7 +238,7 @@ echo "nameserver <DNS_IP>" | sudo tee /etc/resolv.conf
 
 If the Kali node is also the dnsmasq server (Option A), point it at its own `<DNS_NODE_IP>`.
 
-### Test on every client <img src="assets/badge-verified.svg" alt="Verified" height="18" style="height:clamp(16px,0.8em,20px);width:auto;vertical-align:middle">
+### Test on every client <img src="assets/badge-verified.svg" alt="Verified" height="20" style="height:clamp(18px,0.9em,23px);width:auto;vertical-align:middle">
 
 This checks DNS and the TLS certificate together, so leave out `-k`:
 
@@ -248,7 +248,7 @@ curl https://localhost.localstack.cloud:4566/_localstack/health
 
 On Windows, use `curl.exe`. A JSON reply with no certificate error means the client is ready.
 
-### Windows gets 127.0.0.1 from the lab DNS server <img src="assets/badge-verified.svg" alt="Verified" height="18" style="height:clamp(16px,0.8em,20px);width:auto;vertical-align:middle">
+### Windows gets 127.0.0.1 from the lab DNS server <img src="assets/badge-verified.svg" alt="Verified" height="20" style="height:clamp(18px,0.9em,23px);width:auto;vertical-align:middle">
 
 **Symptom:** `nslookup azure.localhost.localstack.cloud. <DNS_IP>` or `Resolve-DnsName azure.localhost.localstack.cloud` returns `127.0.0.1`, but the DNS server’s log shows no query from the Windows machine.
 
@@ -285,11 +285,11 @@ If the feature has to stay on, use the hosts file instead (`C:\Windows\System32\
 <LS_IP>  azure.localhost.localstack.cloud
 ```
 
-## Step 4: Install the Azure CLI and lstk <img src="assets/badge-verified.svg" alt="Verified" height="18" style="height:clamp(16px,0.8em,20px);width:auto;vertical-align:middle">
+## Step 4: Install the Azure CLI and lstk <img src="assets/badge-verified.svg" alt="Verified" height="20" style="height:clamp(18px,0.9em,23px);width:auto;vertical-align:middle">
 
 Every client needs two tools: the Azure CLI (`az`) and `lstk`, LocalStack's CLI. `lstk` replaces the older `azlocal` wrapper, which is deprecated. It installs through npm, so each client needs Node.js first.
 
-### Windows <img src="assets/badge-verified.svg" alt="Verified" height="18" style="height:clamp(16px,0.8em,20px);width:auto;vertical-align:middle">
+### Windows <img src="assets/badge-verified.svg" alt="Verified" height="20" style="height:clamp(18px,0.9em,23px);width:auto;vertical-align:middle">
 
 The Azure CLI is already installed. Install Node.js first:
 
@@ -314,7 +314,7 @@ Get-ChildItem "$(npm prefix -g)\lstk*"  # lstk.cmd should be listed
 [Environment]::SetEnvironmentVariable('Path', [Environment]::GetEnvironmentVariable('Path','User') + ";$(npm prefix -g)", 'User')
 ```
 
-### WSL (Ubuntu) and the Ubuntu node <img src="assets/badge-unverified.svg" alt="Unverified" height="18" style="height:clamp(16px,0.8em,20px);width:auto;vertical-align:middle">
+### WSL (Ubuntu) and the Ubuntu node <img src="assets/badge-unverified.svg" alt="Unverified" height="20" style="height:clamp(18px,0.9em,23px);width:auto;vertical-align:middle">
 
 Ubuntu's own `nodejs` package is often old, so use NodeSource's LTS build:
 
@@ -326,7 +326,7 @@ sudo npm install -g @localstack/lstk
 lstk --version
 ```
 
-### Kali node <img src="assets/badge-unverified.svg" alt="Unverified" height="18" style="height:clamp(16px,0.8em,20px);width:auto;vertical-align:middle">
+### Kali node <img src="assets/badge-unverified.svg" alt="Unverified" height="20" style="height:clamp(18px,0.9em,23px);width:auto;vertical-align:middle">
 
 Kali's repo has a current Azure CLI and Node. Microsoft's install script expects Debian or Ubuntu release names and can fail on Kali, so use apt:
 
@@ -341,11 +341,11 @@ lstk --version
 
 The [lstk GitHub Releases](https://github.com/localstack/lstk/releases) page has standalone binaries. Download the Windows or Linux amd64 archive and put the `lstk` executable on your PATH.
 
-## Step 5: Point lstk at the remote emulator <img src="assets/badge-verified.svg" alt="Verified" height="18" style="height:clamp(16px,0.8em,20px);width:auto;vertical-align:middle">
+## Step 5: Point lstk at the remote emulator <img src="assets/badge-verified.svg" alt="Verified" height="20" style="height:clamp(18px,0.9em,23px);width:auto;vertical-align:middle">
 
 `lstk` normally starts LocalStack itself in local Docker and expects it on 127.0.0.1. Your emulator runs on an EVE node, so each client needs three things before `lstk setup azure` works: an lstk config that says you use Azure, the emulator’s address, and `LOCALSTACK_HOST`.
 
-### Tell lstk you use the Azure emulator <img src="assets/badge-verified.svg" alt="Verified" height="18" style="height:clamp(16px,0.8em,20px);width:auto;vertical-align:middle">
+### Tell lstk you use the Azure emulator <img src="assets/badge-verified.svg" alt="Verified" height="20" style="height:clamp(18px,0.9em,23px);width:auto;vertical-align:middle">
 
 Windows, in PowerShell:
 
@@ -367,7 +367,7 @@ cd ~ && mkdir -p .lstk
 printf '[[containers]]\ntype = "azure"\nport = "4566"\n' > .lstk/config.toml
 ```
 
-### Point lstk at the EVE node <img src="assets/badge-verified.svg" alt="Verified" height="18" style="height:clamp(16px,0.8em,20px);width:auto;vertical-align:middle">
+### Point lstk at the EVE node <img src="assets/badge-verified.svg" alt="Verified" height="20" style="height:clamp(18px,0.9em,23px);width:auto;vertical-align:middle">
 
 `LSTK_ENDPOINT_URL` sends lstk to the node instead of local Docker. `LOCALSTACK_HOST` tells it which host serves the Azure endpoints and skips its check that `*.localhost.localstack.cloud` resolves to 127.0.0.1, which is never true here.
 
@@ -388,7 +388,7 @@ echo 'export LOCALSTACK_HOST=localhost.localstack.cloud:4566' >> ~/.bashrc
 source ~/.bashrc
 ```
 
-### Set up the Azure CLI integration <img src="assets/badge-verified.svg" alt="Verified" height="18" style="height:clamp(16px,0.8em,20px);width:auto;vertical-align:middle">
+### Set up the Azure CLI integration <img src="assets/badge-verified.svg" alt="Verified" height="20" style="height:clamp(18px,0.9em,23px);width:auto;vertical-align:middle">
 
 ```bash
 lstk setup azure
@@ -396,7 +396,7 @@ lstk setup azure
 
 It registers a `LocalStack` cloud in a separate Azure CLI settings folder, logs in with dummy credentials and ends with `Azure CLI integration ready`.
 
-### Run Azure CLI commands <img src="assets/badge-verified.svg" alt="Verified" height="18" style="height:clamp(16px,0.8em,20px);width:auto;vertical-align:middle">
+### Run Azure CLI commands <img src="assets/badge-verified.svg" alt="Verified" height="20" style="height:clamp(18px,0.9em,23px);width:auto;vertical-align:middle">
 
 ```bash
 lstk az group list                     # []
@@ -416,7 +416,7 @@ On Linux, find the folder with `find ~ -path '*lstk*' -name clouds.config`, then
 - **`lstk az <command>`** (tested, fails: bug open with LocalStack): runs `az` with lstk’s own settings folder. Plain `az` keeps talking to real Azure.
 - `**lstk az start-interception**` (fails the same way: bug open with LocalStack): makes plain `az` talk to LocalStack in every terminal, so existing scripts run unmodified. Run `lstk az stop-interception` before you work in a real subscription.
 
-### Troubleshooting step 5 <img src="assets/badge-verified.svg" alt="Verified" height="18" style="height:clamp(16px,0.8em,20px);width:auto;vertical-align:middle">
+### Troubleshooting step 5 <img src="assets/badge-verified.svg" alt="Verified" height="20" style="height:clamp(18px,0.9em,23px);width:auto;vertical-align:middle">
 
 **Symptom:** `no azure emulator configured — run 'lstk start' and select the Azure emulator first`, then `Error: Azure CLI integration is not set up`. lstk has no config saying you use Azure, because you never run `lstk start`. Create the config file above and run `lstk setup azure` again.
 
@@ -450,7 +450,7 @@ dc tag <previous-image-id> localstack/localstack-azure:latest
 
 To stop a pull from replacing your node image again, save the image you build under a name of its own, such as `eve-localstack-azure:latest`, and point the EVE node at that name.
 
-## Step 6: Build a first Azure environment <img src="assets/badge-verified.svg" alt="Verified" height="18" style="height:clamp(16px,0.8em,20px);width:auto;vertical-align:middle">
+## Step 6: Build a first Azure environment <img src="assets/badge-verified.svg" alt="Verified" height="20" style="height:clamp(18px,0.9em,23px);width:auto;vertical-align:middle">
 
 This creates a resource group, a virtual network with a subnet, a network security group and a storage account:
 
@@ -472,7 +472,7 @@ To clean up:
 lstk az group delete -n rg-lab --yes
 ```
 
-### If lstk az refuses the emulator <img src="assets/badge-verified.svg" alt="Verified" height="18" style="height:clamp(16px,0.8em,20px);width:auto;vertical-align:middle">
+### If lstk az refuses the emulator <img src="assets/badge-verified.svg" alt="Verified" height="20" style="height:clamp(18px,0.9em,23px);width:auto;vertical-align:middle">
 
 **Symptom:** `lstk az` stops with `Error: could not determine the emulator type running at https://localhost.localstack.cloud:4566 from its health response` (see step 5). Run the same commands with plain `az`, in a window where `AZURE_CONFIG_DIR` points at the settings folder `lstk setup azure` built.
 
@@ -511,7 +511,7 @@ Check that `az cloud show --query name` says `"LocalStack"` before you create an
 
 Day-to-day commands for working with the emulator from a normal (not administrator) PowerShell window. `AZURE_CONFIG_DIR` decides where `az` goes: set, it talks to LocalStack; cleared, or in a new window, it talks to real Azure.
 
-### Start a LocalStack session <img src="assets/badge-verified.svg" alt="Verified" height="18" style="height:clamp(16px,0.8em,20px);width:auto;vertical-align:middle">
+### Start a LocalStack session <img src="assets/badge-verified.svg" alt="Verified" height="20" style="height:clamp(18px,0.9em,23px);width:auto;vertical-align:middle">
 
 Run this in every new window before you work with LocalStack:
 
@@ -536,7 +536,7 @@ az group list -o table          # rg-lab is gone
 
 With `lstk az`: `lstk az group delete -n rg-lab --yes`.
 
-### Reset the whole emulator <img src="assets/badge-verified.svg" alt="Verified" height="18" style="height:clamp(16px,0.8em,20px);width:auto;vertical-align:middle">
+### Reset the whole emulator <img src="assets/badge-verified.svg" alt="Verified" height="20" style="height:clamp(18px,0.9em,23px);width:auto;vertical-align:middle">
 
 To clear every resource rather than one group, stop the AZURE node in EVE, right-click → **Wipe**, then start it. It keeps its reserved address.
 
@@ -551,13 +551,13 @@ az cloud show --query name           # "AzureCloud"
 
 Closing the window does the same.
 
-### If a storage account fails <img src="assets/badge-verified.svg" alt="Verified" height="18" style="height:clamp(16px,0.8em,20px);width:auto;vertical-align:middle">
+### If a storage account fails <img src="assets/badge-verified.svg" alt="Verified" height="20" style="height:clamp(18px,0.9em,23px);width:auto;vertical-align:middle">
 
 **Symptom:** `(OperationFailed) Docker not available` from `az storage account create`, and `az resource list` shows the account stuck in `Creating`.
 
 The emulator needs a Docker engine to create storage accounts. LocalStack’s own `docker run` example mounts the host’s Docker socket (`-v /var/run/docker.sock:/var/run/docker.sock`), but an EVE Docker node starts the container without it. Network resources (vnet, subnet, NSG) don’t need Docker, which is why they still work.
 
-#### Confirm it on the EVE host <img src="assets/badge-verified.svg" alt="Verified" height="18" style="height:clamp(16px,0.8em,20px);width:auto;vertical-align:middle">
+#### Confirm it on the EVE host <img src="assets/badge-verified.svg" alt="Verified" height="20" style="height:clamp(18px,0.9em,23px);width:auto;vertical-align:middle">
 
 ```bash
 dc ps --format '{{.ID}}  {{.Image}}  {{.Names}}'      # find the AZURE container
@@ -574,13 +574,13 @@ az storage account delete -g <resource-group> -n <account> --yes
 
 If that fails, delete the whole group with `az group delete`, or **Wipe** the AZURE node.
 
-#### Fix: give the AZURE node its own Docker engine (Docker-in-Docker) <img src="assets/badge-verified.svg" alt="Verified" height="18" style="height:clamp(16px,0.8em,20px);width:auto;vertical-align:middle">
+#### Fix: give the AZURE node its own Docker engine (Docker-in-Docker) <img src="assets/badge-verified.svg" alt="Verified" height="20" style="height:clamp(18px,0.9em,23px);width:auto;vertical-align:middle">
 
 EVE Docker templates take a `sysbox` key (`1` creates the container with the Sysbox runtime, for Docker-in-Docker) and a `dock_args` key (extra `docker create` arguments). A node made from a Sysbox template runs its own `dockerd`, so the emulator starts its storage helper containers inside the node and reaches them there.
 
 Don’t mount EVE’s own Docker socket through `dock_args` instead. The helper containers would start on the EVE host’s Docker network, which the lab subnet can’t reach, and the node would control the host’s container engine.
 
-##### Check Sysbox and the token (EVE host) <img src="assets/badge-verified.svg" alt="Verified" height="18" style="height:clamp(16px,0.8em,20px);width:auto;vertical-align:middle">
+##### Check Sysbox and the token (EVE host) <img src="assets/badge-verified.svg" alt="Verified" height="20" style="height:clamp(18px,0.9em,23px);width:auto;vertical-align:middle">
 
 ```bash
 dc info 2>/dev/null | grep -i -A3 runtimes                        # look for sysbox-runc
@@ -591,7 +591,7 @@ dc inspect localstack/localstack-azure:latest --format '{{range .Config.Env}}{{p
 
 `Runtimes:` should list `sysbox-runc`. The last line prints `1` if the auth token is already inside the image, without showing it.
 
-##### Make a DinD template (EVE host) <img src="assets/badge-verified.svg" alt="Verified" height="18" style="height:clamp(16px,0.8em,20px);width:auto;vertical-align:middle">
+##### Make a DinD template (EVE host) <img src="assets/badge-verified.svg" alt="Verified" height="20" style="height:clamp(18px,0.9em,23px);width:auto;vertical-align:middle">
 
 ```bash
 for d in intel amd; do
@@ -605,7 +605,7 @@ grep -H -E '^(type|description|sysbox):' /opt/unetlab/html/templates/*/docker-di
 
 EVE reads templates when it starts. If **Docker DinD (Sysbox)** doesn’t appear under Add node, reboot the EVE host.
 
-##### Build the emulator image with Docker inside (EVE host) <img src="assets/badge-verified.svg" alt="Verified" height="18" style="height:clamp(16px,0.8em,20px);width:auto;vertical-align:middle">
+##### Build the emulator image with Docker inside (EVE host) <img src="assets/badge-verified.svg" alt="Verified" height="20" style="height:clamp(18px,0.9em,23px);width:auto;vertical-align:middle">
 
 ```bash
 mkdir -p ~/eve-azure-dind && cd ~/eve-azure-dind
@@ -629,12 +629,12 @@ dc build -t eve-azure-dind:latest .
 
 It builds on the image that already works, so the emulator edition doesn’t change. If the token check printed `0`, add `ENV LOCALSTACK_AUTH_TOKEN=paste-token-here` under `USER root` before you build.
 
-##### Replace the AZURE node <img src="assets/badge-verified.svg" alt="Verified" height="18" style="height:clamp(16px,0.8em,20px);width:auto;vertical-align:middle">
+##### Replace the AZURE node <img src="assets/badge-verified.svg" alt="Verified" height="20" style="height:clamp(18px,0.9em,23px);width:auto;vertical-align:middle">
 
 1. Stop and delete the old AZURE node.
 2. Add a node from the **Docker DinD (Sysbox)** template with image `eve-azure-dind:latest`, connect it to the same lab network, and start it.
 
-##### Move the address reservation to the new node (EVE host) <img src="assets/badge-verified.svg" alt="Verified" height="18" style="height:clamp(16px,0.8em,20px);width:auto;vertical-align:middle">
+##### Move the address reservation to the new node (EVE host) <img src="assets/badge-verified.svg" alt="Verified" height="20" style="height:clamp(18px,0.9em,23px);width:auto;vertical-align:middle">
 
 EVE derives a node’s MAC from its node number, so a new node usually has a new MAC (node 10 → `50:00:00:0a:00:00`). Take the IDs from `dc ps --format '{{.ID}}  {{.Image}}  {{.Names}}'`:
 
@@ -664,7 +664,7 @@ grep -E 'azure|localhost.localstack.cloud' lab.conf
 dc build -t eve-kali-dns:latest .
 ```
 
-##### Check the node and create the storage account <img src="assets/badge-verified.svg" alt="Verified" height="18" style="height:clamp(16px,0.8em,20px);width:auto;vertical-align:middle">
+##### Check the node and create the storage account <img src="assets/badge-verified.svg" alt="Verified" height="20" style="height:clamp(18px,0.9em,23px);width:auto;vertical-align:middle">
 
 On the AZURE node’s console:
 
@@ -690,7 +690,7 @@ The first storage account can take a minute while the node downloads the helper 
 
 **Symptom:** `bash-static: docker: command not found` on the node, while storage accounts still work. The image has the engine (`/usr/sbin/dockerd`) but not the client, because Debian ships the client in a separate `docker-cli` package. Install it on the running node with `apt-get update && apt-get install -y --no-install-recommends docker-cli`, and keep `docker-cli` in the Dockerfile so it survives a wipe.
 
-##### Test the storage account end to end <img src="assets/badge-verified.svg" alt="Verified" height="18" style="height:clamp(16px,0.8em,20px);width:auto;vertical-align:middle">
+##### Test the storage account end to end <img src="assets/badge-verified.svg" alt="Verified" height="20" style="height:clamp(18px,0.9em,23px);width:auto;vertical-align:middle">
 
 Get the account key, create a blob container and list it back (Windows, normal PowerShell, `AZURE_CONFIG_DIR` set):
 
@@ -708,7 +708,7 @@ The create returns `"created": true` and the list shows `test`. On the node, `do
 
 **Symptom:** `argument --account-key: expected one argument`. `$key` is empty because the key request before it failed. Fix that request first; the `if` in the test block stops at `No key returned` instead.
 
-##### If Sysbox isn’t installed <img src="assets/badge-unverified.svg" alt="Unverified" height="18" style="height:clamp(16px,0.8em,20px);width:auto;vertical-align:middle">
+##### If Sysbox isn’t installed <img src="assets/badge-unverified.svg" alt="Unverified" height="20" style="height:clamp(18px,0.9em,23px);width:auto;vertical-align:middle">
 
 Leave out `sysbox: 1` and add this to the template’s `dock_args` (keep any arguments it already has):
 
@@ -718,7 +718,7 @@ dock_args: --privileged -v /var/lib/eve-azure-docker:/var/lib/docker
 
 The volume keeps the inner engine’s storage on the host disk, because Docker storage doesn’t work layered inside another container’s filesystem. A privileged container is less isolated than Sysbox, so use it only in the lab.
 
-#### Alternative: run the emulator on an Ubuntu VM node with Docker <img src="assets/badge-unverified.svg" alt="Unverified" height="18" style="height:clamp(16px,0.8em,20px);width:auto;vertical-align:middle">
+#### Alternative: run the emulator on an Ubuntu VM node with Docker <img src="assets/badge-unverified.svg" alt="Unverified" height="20" style="height:clamp(18px,0.9em,23px);width:auto;vertical-align:middle">
 
 If you’d rather not use Sysbox, move the emulator to a QEMU Ubuntu Server node that runs its own Docker engine.
 
@@ -764,7 +764,7 @@ Run `az storage account create` again. It should end with `"provisioningState": 
 
 > **Note:** If you also run LocalStack in Docker Desktop on the Windows machine, remove the NRPT rule first with `Remove-DnsClientNrptRule`.
 
-## Running a second LocalStack emulator <img src="assets/badge-unverified.svg" alt="Unverified" height="18" style="height:clamp(16px,0.8em,20px);width:auto;vertical-align:middle">
+## Running a second LocalStack emulator <img src="assets/badge-unverified.svg" alt="Unverified" height="20" style="height:clamp(18px,0.9em,23px);width:auto;vertical-align:middle">
 
 This applies to AWS and Azure LocalStack nodes alike: both serve their endpoints under `localhost.localstack.cloud`. A second node (LS2 below) boots fine in the same lab, but it can’t use the default names while the first node owns them. Run one emulator at a time (option A) unless you need both at the same moment (option B).
 
