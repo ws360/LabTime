@@ -1,5 +1,5 @@
 ---
-title: Emulating Azure with LocalStack on EVE-NG Pro
+title: Deploying LocalStack in EVE-NG Pro
 section: eve-ng
 category: eve-ng
 logo: localstack-1.png
