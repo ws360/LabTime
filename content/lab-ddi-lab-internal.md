@@ -5,12 +5,12 @@ category: eve-ng
 tags: [dnsmasq, dhcp, dns, ddi, kali, docker, s6, eve-ng-pro]
 summary: A dnsmasq Docker node for the EVE-NG Pro lab: automatic lab.internal names for every address, DHCP with hostname registration and MAC reservations, and the ddi command.
 created: 2026-12-11T06:00:00Z
-updated: 2026-12-20T06:40:00Z
+updated: 2026-12-21T00:15:00Z
 ---
 
 Every address in the lab subnet gets a DNS name under lab.internal automatically, so new LocalStack or other nodes resolve without adding a record for each one. The same node can also hand out addresses by DHCP, register each client's hostname, and list its leases (steps 8 and 9).
 
-> **Note:** `lab.internal` throughout is a placeholder: replace it with your lab's own domain in every file and command.
+> **Note:** `lab.internal` and the 192.168.100.0/24 addresses throughout are placeholders: replace them with your lab's own domain and subnet in every file and command.
 
 > **Note:** Supporting article for [Deploying LocalStack in EVE-NG Pro](#doc-azure-localstack-eve-ng): this is the DNS server that guide's clients and LocalStack Azure node rely on.
 
@@ -20,31 +20,31 @@ dnsmasq's `synth-domain` option builds a name from each IP address in a range an
 
 | IP address | Generated name |
 | --- | --- |
-| 165.105.0.22 | `ip-165-105-0-22.lab.internal` |
-| 165.105.0.30 | `ip-165-105-0-30.lab.internal` |
-| 165.105.0.41 | `ip-165-105-0-41.lab.internal` |
+| 192.168.100.22 | `ip-192-168-100-22.lab.internal` |
+| 192.168.100.30 | `ip-192-168-100-30.lab.internal` |
+| 192.168.100.41 | `ip-192-168-100-41.lab.internal` |
 
-The main LocalStack node keeps its fixed record, so tools that use the default `localhost.localstack.cloud` name still reach 165.105.0.22.
+The main LocalStack node keeps its fixed record, so tools that use the default `localhost.localstack.cloud` name still reach 192.168.100.22.
 
-Only one node can own the `localhost.localstack.cloud` names. Point the `address=` line at the emulator you use with the default names, and reserve that node’s address by MAC (`dhcp-host=`, step 8) so a new DHCP lease can’t move it. Reach other LocalStack nodes by their own names, such as `http://ip-165-105-0-30.lab.internal:4566`. The `local=/localhost.localstack.cloud/` line beside it keeps IPv6 questions for those names in the lab, so no public CNAME or `awsdns-hostmaster.amazon.com` record comes back.
+Only one node can own the `localhost.localstack.cloud` names. Point the `address=` line at the emulator you use with the default names, and reserve that node’s address by MAC (`dhcp-host=`, step 8) so a new DHCP lease can’t move it. Reach other LocalStack nodes by their own names, such as `http://ip-192-168-100-30.lab.internal:4566`. The `local=/localhost.localstack.cloud/` line beside it keeps IPv6 questions for those names in the lab, so no public CNAME or `awsdns-hostmaster.amazon.com` record comes back.
 
 > **Note:** `local=/lab.internal/` makes the DNS node the only authority for `lab.internal`: lookups for that domain are never forwarded to 1.1.1.1 or 8.8.8.8, even if the name exists on the internet.
 
-## Step 1: Hardcode 165.105.0.253 and the gateway into the kali-dns image
+## Step 1: Hardcode 192.168.100.253 and the gateway into the kali-dns image
 
-Lab nodes find the DNS server by its address, so it must never change. EVE's Docker node dialog has no static-IP field, so the `kali-dns` image sets its own network at every start: **165.105.0.253/24** as the primary address on eth0, a fixed default gateway (no DHCP), and itself as its resolver.
+Lab nodes find the DNS server by its address, so it must never change. EVE's Docker node dialog has no static-IP field, so the `kali-dns` image sets its own network at every start: **192.168.100.253/24** as the primary address on eth0, a fixed default gateway (no DHCP), and itself as its resolver.
 
 **1. Find the lab gateway.** On any lab node that still uses DHCP:
 
 ```bash
-ip route | grep default        # e.g. "default via 165.105.0.1 dev eth0" -> gateway 165.105.0.1
+ip route | grep default        # e.g. "default via 192.168.100.1 dev eth0" -> gateway 192.168.100.1
 ```
 
 **2. Test by hand,** in the running `kali-dns` node's console. Put the real gateway on the first line:
 
 ```bash
-GW=165.105.0.1     # this lab's gateway, used only inside this node
-ip addr add 165.105.0.253/24 dev eth0 2>/dev/null; ip -4 addr show eth0
+GW=192.168.100.1     # this lab's gateway, used only inside this node
+ip addr add 192.168.100.253/24 dev eth0 2>/dev/null; ip -4 addr show eth0
 ip route replace default via $GW dev eth0
 ip route | grep default        # default via <gateway> dev eth0
 dig @1.1.1.1 kali.org +short   # upstream works: public addresses (the image has no ping)
@@ -56,12 +56,12 @@ dig @1.1.1.1 kali.org +short   # upstream works: public addresses (the image has
 
 ```bash
 cd ~/eve-kali-dns
-GW=165.105.0.1     # this lab's gateway; only written into the kali-dns script below, the EVE host is not changed
+GW=192.168.100.1     # this lab's gateway; only written into the kali-dns script below, the EVE host is not changed
 cat > lab-ip <<'EOF'
 #!/bin/sh
 while ! ip link show eth0 >/dev/null 2>&1; do sleep 1; done
 ip link set eth0 up
-ip -4 addr show dev eth0 | grep -q ' 165.105.0.253/' || ip addr add 165.105.0.253/24 dev eth0
+ip -4 addr show dev eth0 | grep -q ' 192.168.100.253/' || ip addr add 192.168.100.253/24 dev eth0
 ip route replace default via GATEWAY dev eth0
 printf 'nameserver 127.0.0.1\nsearch lab.internal\n' > /etc/resolv.conf
 exec sleep infinity
@@ -80,7 +80,7 @@ tail -4 Dockerfile
 
 ## Step 2: Update lab.conf on the EVE host
 
-The DNS node's settings are baked into the `eve-kali-dns` image, so edit them on the EVE host (`root@eve360PRO`). This replaces the whole file, keeping the existing upstream servers and LocalStack record:
+The DNS node's settings are baked into the `eve-kali-dns` image, so edit them on the EVE host (`root@eve-host`). This replaces the whole file, keeping the existing upstream servers and LocalStack record:
 
 ```bash
 cd ~/eve-kali-dns
@@ -98,13 +98,13 @@ domain=lab.internal
 local=/lab.internal/
 
 # Automatic names for every address in the lab subnet
-synth-domain=lab.internal,165.105.0.0/24,ip-
+synth-domain=lab.internal,192.168.100.0/24,ip-
 
 # Fixed names (synth-domain only creates ip-a-b-c-d names)
-host-record=dns.lab.internal,165.105.0.253
+host-record=dns.lab.internal,192.168.100.253
 
 # Main LocalStack node under its default name
-address=/localhost.localstack.cloud/165.105.0.22
+address=/localhost.localstack.cloud/192.168.100.22
 local=/localhost.localstack.cloud/
 EOF
 cat lab.conf
@@ -127,10 +127,10 @@ In the `kali-dns` node's console:
 ```bash
 s6-svstat /run/service/custom-svc-dnsmasq                 # up (pid …)
 grep -E 'synth|local=|domain' /etc/dnsmasq.d/lab.conf     # the new lines are in the image
-dig @127.0.0.1 ip-165-105-0-22.lab.internal +short           # 165.105.0.22
-dig @127.0.0.1 ip-165-105-0-99.lab.internal +short           # 165.105.0.99, even with no node there
-dig @127.0.0.1 -x 165.105.0.22 +short                     # ip-165-105-0-22.lab.internal.
-dig @127.0.0.1 localhost.localstack.cloud +short          # 165.105.0.22
+dig @127.0.0.1 ip-192-168-100-22.lab.internal +short           # 192.168.100.22
+dig @127.0.0.1 ip-192-168-100-99.lab.internal +short           # 192.168.100.99, even with no node there
+dig @127.0.0.1 -x 192.168.100.22 +short                     # ip-192-168-100-22.lab.internal.
+dig @127.0.0.1 localhost.localstack.cloud +short          # 192.168.100.22
 dig @127.0.0.1 kali.org +short                           # public addresses
 ```
 
@@ -144,12 +144,12 @@ dnsmasq -k --log-facility=- -7 /etc/dnsmasq.d
 
 ## Step 5: Point lab nodes at the DNS server
 
-Each node that should use the names needs the DNS node as its resolver and `lab.internal` as its search domain. Set `DNS_IP` to the address from step 1 first, for example `DNS_IP=165.105.0.253`.
+Each node that should use the names needs the DNS node as its resolver and `lab.internal` as its search domain. Set `DNS_IP` to the address from step 1 first, for example `DNS_IP=192.168.100.253`.
 
 **Kali VM (NetworkManager):**
 
 ```bash
-DNS_IP=165.105.0.253
+DNS_IP=192.168.100.253
 CON=$(nmcli -g NAME connection show --active | head -1); echo "$CON"
 sudo nmcli connection modify "$CON" ipv4.dns "$DNS_IP" ipv4.dns-search lab.internal ipv4.ignore-auto-dns yes
 sudo nmcli connection up "$CON"
@@ -158,15 +158,15 @@ sudo nmcli connection up "$CON"
 **EVE Docker nodes (LocalStack, Kali Docker):** in the node's interface settings in EVE, set the **DNS** field to the DNS node's IP. With DHCP ticked, the lab DHCP hands out its own DNS server and overwrites a hand-edited `/etc/resolv.conf` at the next lease, so the EVE setting is the one that lasts. For a quick test without restarting the node:
 
 ```bash
-DNS_IP=165.105.0.253
+DNS_IP=192.168.100.253
 printf 'nameserver %s\nsearch lab.internal\n' "$DNS_IP" > /etc/resolv.conf
 ```
 
 **Check from any node:**
 
 ```bash
-getent hosts ip-165-105-0-22                 # short name works through the search domain
-dig ip-165-105-0-22.lab.internal +short         # 165.105.0.22
+getent hosts ip-192-168-100-22                 # short name works through the search domain
+dig ip-192-168-100-22.lab.internal +short         # 192.168.100.22
 ```
 
 ## Step 6: Use the names with LocalStack, and limits
@@ -174,16 +174,16 @@ dig ip-165-105-0-22.lab.internal +short         # 165.105.0.22
 A new LocalStack node is reachable as soon as it has an address. Point AWS tools at its generated name:
 
 ```bash
-aws --endpoint-url http://ip-165-105-0-30.lab.internal:4566 s3 ls
+aws --endpoint-url http://ip-192-168-100-30.lab.internal:4566 s3 ls
 aws configure set default.s3.addressing_style path    # S3 by path, no per-bucket subdomains
 ```
 
-So that URLs LocalStack returns (S3 object URLs, SQS queue URLs) carry the node's name instead of `localhost.localstack.cloud`, set `LOCALSTACK_HOST=ip-165-105-0-30.lab.internal:4566` in that node's image; EVE Pro's Docker dialog has no field for environment variables.
+So that URLs LocalStack returns (S3 object URLs, SQS queue URLs) carry the node's name instead of `localhost.localstack.cloud`, set `LOCALSTACK_HOST=ip-192-168-100-30.lab.internal:4566` in that node's image; EVE Pro's Docker dialog has no field for environment variables.
 
-**Azure (LocalStack for Azure image).** The `az` CLI reaches the emulator through LocalStack's `lstk` tool. When `lstk` didn't start the emulator itself, as with an EVE node, its tool proxies take the emulator's address from `LSTK_ENDPOINT_URL` (or `--endpoint-url`). With the Azure node at 165.105.0.30:
+**Azure (LocalStack for Azure image).** The `az` CLI reaches the emulator through LocalStack's `lstk` tool. When `lstk` didn't start the emulator itself, as with an EVE node, its tool proxies take the emulator's address from `LSTK_ENDPOINT_URL` (or `--endpoint-url`). With the Azure node at 192.168.100.30:
 
 ```bash
-export LSTK_ENDPOINT_URL=http://ip-165-105-0-30.lab.internal:4566
+export LSTK_ENDPOINT_URL=http://ip-192-168-100-30.lab.internal:4566
 lstk setup azure                                   # once: registers a LocalStack cloud in an isolated az config
 lstk az group create --name rg-lab --location westeurope
 lstk az group list
@@ -198,14 +198,14 @@ az group list
 lstk az stop-interception                          # az talks to the real Azure cloud again
 ```
 
-> **Note:** Azure data-plane URLs use names under the default domain, such as `<account>.blob.core.azure.localhost.localstack.cloud:4566`. The `address=/localhost.localstack.cloud/165.105.0.22` line sends all of those to the main LocalStack node, so storage, queue and similar data-plane calls work against the Azure emulator only if it is that node. Install `az` with `sudo apt install -y azure-cli` and `lstk` as the [LocalStack docs](https://docs.localstack.cloud/azure/integrations/az/) describe; sources: [lstk proxy commands](https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/cloud-and-iac-commands/).
+> **Note:** Azure data-plane URLs use names under the default domain, such as `<account>.blob.core.azure.localhost.localstack.cloud:4566`. The `address=/localhost.localstack.cloud/192.168.100.22` line sends all of those to the main LocalStack node, so storage, queue and similar data-plane calls work against the Azure emulator only if it is that node. Install `az` with `sudo apt install -y azure-cli` and `lstk` as the [LocalStack docs](https://docs.localstack.cloud/azure/integrations/az/) describe; sources: [lstk proxy commands](https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/cloud-and-iac-commands/).
 
 Limits of this setup:
 
 | Limit | What to do |
 | --- | --- |
 | Names follow the IP. If a node gets a different address from DHCP, its name changes too. | Give LocalStack nodes static IPs in EVE. |
-| `synth-domain` answers the name itself, not subdomains, so S3 virtual-host style (`bucket.s3.<name>`) fails. | Use path style (above), or add one line per instance, e.g. `address=/ip-165-105-0-30.lab.internal/165.105.0.30`. |
+| `synth-domain` answers the name itself, not subdomains, so S3 virtual-host style (`bucket.s3.<name>`) fails. | Use path style (above), or add one line per instance, e.g. `address=/ip-192-168-100-30.lab.internal/192.168.100.30`. |
 | Names are IP-based, not friendly like `localstack2.lab.internal`. | Let dnsmasq hand out the lab's DHCP leases: it then registers each node's hostname under `lab.internal` automatically. This replaces the EVE NAT cloud's DHCP on that network. |
 | `lab.internal` is a placeholder for your lab's domain. | Replace it everywhere with your own domain. A name under `.internal`, which is reserved for private networks, is safest: a real public domain stops lab nodes reaching that domain's websites, because `local=/<domain>/` never forwards it. |
 
@@ -215,14 +215,14 @@ Step 6 runs on whichever machine runs the `aws` or `az` commands. Lab nodes insi
 
 | Need | Lab nodes in EVE | External Windows machine |
 | --- | --- | --- |
-| Route to 165.105.0.0/24 | Already there | Open item: the lab sits behind EVE's NAT |
+| Route to 192.168.100.0/24 | Already there | Open item: the lab sits behind EVE's NAT |
 | `lab.internal` lookups answered by kali-dns | Step 5 | Name Resolution Policy rules (below) |
 | `aws`, `az`, `lstk` installed | `apt` | `winget` (below) |
 
 **1. Check the route.** In PowerShell:
 
 ```powershell
-Test-NetConnection 165.105.0.253 -Port 53
+Test-NetConnection 192.168.100.253 -Port 53
 ```
 
 > **Note:** `TcpTestSucceeded : True` means Windows reaches the lab. Open question: if it fails, the lab needs to join a network Windows can reach (for example EVE's Management (Cloud0) bridge) or a route through the EVE host; that design is not settled yet.
@@ -230,10 +230,10 @@ Test-NetConnection 165.105.0.253 -Port 53
 **2. Send only the lab names to kali-dns.** Windows keeps its normal DNS for everything else. In an administrator PowerShell:
 
 ```powershell
-Add-DnsClientNrptRule -Namespace ".lab.internal" -NameServers "165.105.0.253"
-Add-DnsClientNrptRule -Namespace "localhost.localstack.cloud", ".localhost.localstack.cloud" -NameServers "165.105.0.253"
-Resolve-DnsName ip-165-105-0-22.lab.internal        # 165.105.0.22
-Resolve-DnsName localhost.localstack.cloud        # 165.105.0.22
+Add-DnsClientNrptRule -Namespace ".lab.internal" -NameServers "192.168.100.253"
+Add-DnsClientNrptRule -Namespace "localhost.localstack.cloud", ".localhost.localstack.cloud" -NameServers "192.168.100.253"
+Resolve-DnsName ip-192-168-100-22.lab.internal        # 192.168.100.22
+Resolve-DnsName localhost.localstack.cloud        # 192.168.100.22
 ```
 
 > **Note:** Skip the second rule if LocalStack also runs on this Windows machine: it would send those names to the lab instead of to the local emulator. To remove the rules later:
@@ -248,8 +248,8 @@ Get-DnsClientNrptRule | Remove-DnsClientNrptRule -Force
 winget install Amazon.AWSCLI
 winget install Microsoft.AzureCLI
 
-aws --endpoint-url http://ip-165-105-0-30.lab.internal:4566 s3 ls
-$env:LSTK_ENDPOINT_URL = "http://ip-165-105-0-30.lab.internal:4566"
+aws --endpoint-url http://ip-192-168-100-30.lab.internal:4566 s3 ls
+$env:LSTK_ENDPOINT_URL = "http://ip-192-168-100-30.lab.internal:4566"
 lstk setup azure
 lstk az group list
 ```
@@ -261,35 +261,35 @@ The automatic names only take the form `ip-a-b-c-d.lab.internal`, so a node's ow
 **1. Quick test, in the `kali-dns` node** (EVE console, prompt `root@kali-dns:~#`). Works at once, but only until the node is wiped:
 
 ```bash
-echo 'host-record=dns.lab.internal,165.105.0.253' >> /etc/dnsmasq.d/lab.conf
+echo 'host-record=dns.lab.internal,192.168.100.253' >> /etc/dnsmasq.d/lab.conf
 s6-svc -r /run/service/custom-svc-dnsmasq
-dig @127.0.0.1 dns.lab.internal +short     # 165.105.0.253
+dig @127.0.0.1 dns.lab.internal +short     # 192.168.100.253
 ```
 
-**2. Permanent, on the EVE host** (SSH, prompt `root@eve360PRO:~#`), where the image is built:
+**2. Permanent, on the EVE host** (SSH, prompt `root@eve-host:~#`), where the image is built:
 
 ```bash
 cd ~/eve-kali-dns
-echo 'host-record=dns.lab.internal,165.105.0.253' >> lab.conf
+echo 'host-record=dns.lab.internal,192.168.100.253' >> lab.conf
 dc build -t eve-kali-dns:latest .
 ```
 
 Then in EVE: stop the `kali-dns` node, **Wipe** it and start it, so it runs from the rebuilt image. Part 2 alone is enough; part 1 only tests the name without a rebuild.
 
-**3. Test from a client node,** for example the AZURE node (prompt `root@AZURE:~#`):
+**3. Test from a client node,** for example a LocalStack Azure node (prompt `root@azure:~#`):
 
 ```bash
-cat /etc/resolv.conf                 # nameserver 165.105.0.253
+cat /etc/resolv.conf                 # nameserver 192.168.100.253
 ping -c2 dns.lab.internal
 ```
 
-> **Note:** `Name or service not known` while `/etc/resolv.conf` shows another nameserver means the client doesn't use kali-dns yet; set it up as in step 5. More names follow the same pattern, one line each, for example `host-record=azure.lab.internal,165.105.0.30`.
+> **Note:** `Name or service not known` while `/etc/resolv.conf` shows another nameserver means the client doesn't use kali-dns yet; set it up as in step 5. More names follow the same pattern, one line each, for example `host-record=azure.lab.internal,192.168.100.30`.
 
 ## Step 8: Serve DHCP from the DNS node
 
 The DNS node can hand out addresses as well. Each client that takes a lease is then registered under its own hostname, such as `kali2.lab.internal`, next to its `ip-a-b-c-d` name, because `domain=lab.internal` is already set in lab.conf.
 
-Only one DHCP server may answer on a network. **Symptom:** clients get addresses outside the planned pool, or `/etc/resolv.conf` shows a nameserver other than `165.105.0.253`. Two DHCP servers are answering; turn the other one off for this lab network before going on.
+Only one DHCP server may answer on a network. **Symptom:** clients get addresses outside the planned pool, or `/etc/resolv.conf` shows a nameserver other than `192.168.100.253`. Two DHCP servers are answering; turn the other one off for this lab network before going on.
 
 ### Find the current DHCP server
 
@@ -299,16 +299,16 @@ On a client that uses DHCP:
 sudo dhclient -v -r eth0 && sudo dhclient -v eth0 2>&1 | grep -E 'DHCPOFFER|DHCPACK'
 ```
 
-`DHCPOFFER of 165.105.0.x from 165.105.0.Y` names the current server, `Y`. Disable DHCP there for this network.
+`DHCPOFFER of 192.168.100.x from 192.168.100.Y` names the current server, `Y`. Disable DHCP there for this network.
 
 ### Plan the addresses
 
 | Range | Use |
 | --- | --- |
-| 165.105.0.1 | Gateway |
-| 165.105.0.2 – .49 | Fixed addresses (LocalStack .22, reservations) |
-| 165.105.0.50 – .199 | DHCP pool |
-| 165.105.0.253 | DNS/DHCP node (`dns.lab.internal`) |
+| 192.168.100.1 | Gateway |
+| 192.168.100.2 – .49 | Fixed addresses (LocalStack .22, reservations) |
+| 192.168.100.50 – .199 | DHCP pool |
+| 192.168.100.253 | DNS/DHCP node (`dns.lab.internal`) |
 
 ### Test in the running node
 
@@ -316,9 +316,9 @@ In the DNS node's console:
 
 ```bash
 cat > /etc/dnsmasq.d/dhcp.conf <<'EOF'
-dhcp-range=165.105.0.50,165.105.0.199,255.255.255.0,12h
-dhcp-option=option:router,165.105.0.1
-dhcp-option=option:dns-server,165.105.0.253
+dhcp-range=192.168.100.50,192.168.100.199,255.255.255.0,12h
+dhcp-option=option:router,192.168.100.1
+dhcp-option=option:dns-server,192.168.100.253
 dhcp-option=option:domain-search,lab.internal
 dhcp-authoritative
 dhcp-sequential-ip
@@ -336,7 +336,7 @@ s6-svstat /run/service/custom-svc-dnsmasq        # up (pid …)
 
 ```bash
 ip -4 addr | grep inet                  # an address in .50–.199, lowest free first
-cat /etc/resolv.conf                    # nameserver 165.105.0.253, search lab.internal
+cat /etc/resolv.conf                    # nameserver 192.168.100.253, search lab.internal
 ping -c2 dns.lab.internal
 ping -c2 "$(hostname).lab.internal"    # its own name, registered by DHCP
 ```
@@ -346,7 +346,7 @@ ping -c2 "$(hostname).lab.internal"    # its own name, registered by DHCP
 Servers such as LocalStack keep the same address by MAC reservation. Take the MAC from the leases (step 9) or `ip link` on the node, and replace the example below with it:
 
 ```bash
-echo 'dhcp-host=aa:bb:cc:dd:ee:22,localstack-aws,165.105.0.22' >> /etc/dnsmasq.d/dhcp.conf
+echo 'dhcp-host=aa:bb:cc:dd:ee:22,localstack-aws,192.168.100.22' >> /etc/dnsmasq.d/dhcp.conf
 s6-svc -r /run/service/custom-svc-dnsmasq
 ```
 
@@ -364,9 +364,9 @@ sed -i '/^# DHCP$/d; /^dhcp-\(range\|option\|authoritative\|sequential-ip\)/d; /
 cat >> lab.conf <<'EOF'
 
 # DHCP
-dhcp-range=165.105.0.50,165.105.0.199,255.255.255.0,12h
-dhcp-option=option:router,165.105.0.1
-dhcp-option=option:dns-server,165.105.0.253
+dhcp-range=192.168.100.50,192.168.100.199,255.255.255.0,12h
+dhcp-option=option:router,192.168.100.1
+dhcp-option=option:dns-server,192.168.100.253
 dhcp-option=option:domain-search,lab.internal
 dhcp-authoritative
 dhcp-sequential-ip
@@ -382,14 +382,14 @@ The lease list starts empty after a wipe; clients request their addresses again.
 
 ### Check the range dnsmasq loaded
 
-**Symptom:** leases start at `165.105.0.100` or higher, even though `dhcp-range` starts at `.50`.
+**Symptom:** leases start at `192.168.100.100` or higher, even though `dhcp-range` starts at `.50`.
 
 On the EVE host, find the node's container by the image it was started from, then read the range from its startup log. `ancestor=` filters miss a container made before the last rebuild, so this checks the image name instead:
 
 ```bash
 CID=$(for id in $(dc ps -q); do [ "$(dc inspect -f '{{.Config.Image}}' "$id")" = eve-kali-dns:latest ] && echo "$id"; done | head -1)
 echo "container: $CID"
-dc logs "$CID" 2>&1 | grep 'DHCP, IP range' | tail -1     # DHCP, IP range 165.105.0.50 -- 165.105.0.199, lease time 12h
+dc logs "$CID" 2>&1 | grep 'DHCP, IP range' | tail -1     # DHCP, IP range 192.168.100.50 -- 192.168.100.199, lease time 12h
 ```
 
 If the log shows `.50 -- .199`, the config is right. Clients renew the address they already hold, and without `dhcp-sequential-ip` dnsmasq picks a new client's address from a hash of its MAC, not the lowest free one. Clear the old leases in the node's console, then renew the clients:
@@ -400,7 +400,7 @@ s6-svc -d /run/service/custom-svc-dnsmasq
 s6-svc -u /run/service/custom-svc-dnsmasq
 ```
 
-Watch the offers on the EVE host; the first renewed client should get `165.105.0.50`:
+Watch the offers on the EVE host; the first renewed client should get `192.168.100.50`:
 
 ```bash
 dc logs -f --tail 20 "$CID" 2>&1 | grep -E 'DHCPOFFER|DHCPACK'
@@ -415,7 +415,7 @@ cd /etc/dnsmasq.d
 cp lab.conf /root/lab.conf.bak            # never keep backups in /etc/dnsmasq.d
 sed -i '/^dhcp-range=/d' lab.conf
 awk '!(/^(dhcp-|log-dhcp)/ && seen[$0]++)' lab.conf > /tmp/lab.conf && cat /tmp/lab.conf > lab.conf
-echo 'dhcp-range=165.105.0.50,165.105.0.199,255.255.255.0,12h' >> lab.conf
+echo 'dhcp-range=192.168.100.50,192.168.100.199,255.255.255.0,12h' >> lab.conf
 grep -n '^dhcp-\|^log-dhcp' lab.conf      # one of each
 dnsmasq --test -7 /etc/dnsmasq.d          # dnsmasq: syntax check OK.
 ```
@@ -491,7 +491,7 @@ dc ps --filter ancestor=eve-kali-dns --format '{{.ID}}'
 dc logs -f --tail 50 <container-id>
 ```
 
-Each DNS query shows as `query[A] … from 165.105.0.x`; with `log-dhcp` on, every DHCP request and reply appears too.
+Each DNS query shows as `query[A] … from 192.168.100.x`; with `log-dhcp` on, every DHCP request and reply appears too.
 
 **Symptom:** `dig not found: install it with 'apt-get install -y dnsutils'` from `ddi dns` or `ddi stats`. The image lacks `dnsutils`; add it to the `apt-get install` line in the Dockerfile and rebuild.
 
@@ -644,7 +644,7 @@ Cisco's `show arp` is `ip neigh` on Linux, and `show ip dhcp binding` is the dns
 | Cisco IOS | Linux (`kali-dns` node) |
 | --- | --- |
 | `show arp` | `ip neigh show` |
-| `show ip arp 165.105.0.20` | `ip neigh show 165.105.0.20` |
+| `show ip arp 192.168.100.20` | `ip neigh show 192.168.100.20` |
 | `clear arp` | `ip neigh flush dev eth0` |
 | `show ip dhcp binding` | `ddi leases` |
 
@@ -672,7 +672,7 @@ The same MAC in both lists means the client holds a lease and is answering now. 
 
 ```bash
 apt-get update && apt-get install -y arp-scan
-arp-scan --interface=eth0 --localnet     # sweeps 165.105.0.0/24
+arp-scan --interface=eth0 --localnet     # sweeps 192.168.100.0/24
 ```
 
 A package installed in the console is gone after a Wipe. To keep `arp-scan`, add it to the `apt-get install` line in the Dockerfile (Step 1).
