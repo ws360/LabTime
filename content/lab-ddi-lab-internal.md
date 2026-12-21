@@ -4,6 +4,7 @@ section: eve-ng
 category: eve-ng
 tags: [dnsmasq, dhcp, dns, ddi, kali, docker, s6, eve-ng-pro]
 summary: A dnsmasq Docker node for the EVE-NG Pro lab: automatic lab.internal names for every address, DHCP with hostname registration and MAC reservations, and the ddi command.
+about: lab DNS/DHCP
 created: 2026-12-11T06:00:00Z
 updated: 2026-12-21T00:45:00Z
 ---

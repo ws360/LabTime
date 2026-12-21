@@ -67,6 +67,7 @@ FlagForge is developed here in LabTime and published to Linux-Flags automaticall
    category: LocalStack   # topic: tab on the site, sub-heading in this README
    tags: [localstack, docker]
    summary: One line shown on the site and in this README.
+   about: LocalStack     # short label for the repo's About description
    created: 2026-11-30T07:20:00Z
    updated: 2026-11-30T08:05:00Z
    ---
@@ -84,6 +85,8 @@ FlagForge is developed here in LabTime and published to Linux-Flags automaticall
 One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**. The site publishes at `https://ws360.github.io/LabTime/`.
 
 `.github/workflows/sync-flagforge.yml` runs when `flagforge.html` or `content/flagforge-*.md` changes on `main`: it copies FlagForge to [Linux-Flags](https://github.com/ws360/Linux-Flags) (`index.html` and `docs/`). Edit FlagForge here, not in Linux-Flags. It needs the `LINUX_FLAGS_TOKEN` secret: a fine-grained token for ws360/Linux-Flags with **Contents: Read and write**.
+
+`.github/workflows/update-about.yml` runs when a guide changes on `main`: it rebuilds the repo's **About** description from each guide's `about:` label (`tools/build_about.py`) and updates it on GitHub if it changed. It needs the `LABTIME_ABOUT_TOKEN` secret: a fine-grained token for ws360/LabTime with **Administration: Read and write**.
 
 ## Secrets
 

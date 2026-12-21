@@ -1,0 +1,69 @@
+name: Update repo description
+
+# Rebuilds the repo's About description from the guides in content/
+# (tools/build_about.py) whenever a guide is added or changed on main,
+# and updates it on GitHub if it changed.
+#
+# Each guide's short label comes from its `about:` front-matter line.
+#
+# Needs one repository secret: LABTIME_ABOUT_TOKEN, a fine-grained personal
+# access token limited to ws360/LabTime with
+# Repository permissions -> Administration: Read and write.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - content/*.md
+      - tools/build_about.py
+      - .github/workflows/update-about.yml
+  workflow_dispatch:      # "Run workflow" button to refresh it by hand
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-about
+  cancel-in-progress: true
+
+jobs:
+  about:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build the description
+        id: build
+        run: |
+          python3 tools/build_about.py --check > description.txt
+          echo "New description:"
+          cat description.txt
+
+      - name: Update it on GitHub if it changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ABOUT_TOKEN: ${{ secrets.LABTIME_ABOUT_TOKEN }}
+        run: |
+          new="$(cat description.txt)"
+          current="$(gh api "repos/${GITHUB_REPOSITORY}" --jq '.description // ""')"
+          if [ "$new" = "$current" ]; then
+            echo "Description is already up to date."
+            exit 0
+          fi
+          if [ -z "$ABOUT_TOKEN" ]; then
+            echo "::error title=LABTIME_ABOUT_TOKEN not set::Add a LABTIME_ABOUT_TOKEN secret (Settings > Secrets and variables > Actions): a fine-grained token for ws360/LabTime with Administration: Read and write."
+            exit 1
+          fi
+          GH_TOKEN="$ABOUT_TOKEN" gh api -X PATCH "repos/${GITHUB_REPOSITORY}" -f description="$new" --jq '.description' > /dev/null
+          {
+            echo "### About description updated"
+            echo
+            echo "**Before:** ${current}"
+            echo
+            echo "**After:** ${new}"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "Updated."

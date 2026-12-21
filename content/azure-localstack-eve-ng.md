@@ -5,6 +5,7 @@ category: eve-ng
 logo: localstack-1.png
 tags: [localstack, azure, az-cli, lstk, dnsmasq, docker, sysbox, eve-ng-pro]
 summary: Drive a LocalStack for Azure node in EVE-NG Pro with the Azure CLI from Windows, WSL and lab nodes: lab DNS, lstk setup, and storage with Docker-in-Docker.
+about: LocalStack
 created: 2026-11-30T07:00:00Z
 updated: 2026-12-20T06:40:00Z
 ---

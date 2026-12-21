@@ -4,6 +4,7 @@ section: eve-ng
 category: eve-ng
 tags: [kali, apt, libc, dnsmasq, qemu, eve-ng-pro]
 summary: Recover a 2020-era Kali VM on EVE-NG Pro: fix the apt signing key, a libc upgrade that broke sudo and Perl, and get dnsmasq running.
+about: Kali
 created: 2026-12-11T19:45:00Z
 updated: 2026-12-11T19:45:00Z
 ---

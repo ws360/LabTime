@@ -5,6 +5,7 @@ category: eve-ng
 logo: localstack-1.png
 tags: [localstack, docker, eve-ng-pro, aws, azure, snowflake]
 summary: Fix "Failed to start node (12)" and license exit code 55 so LocalStack images run as EVE-NG Pro Docker nodes.
+about: LocalStack
 created: 2026-11-30T07:20:00Z
 updated: 2026-11-30T08:05:00Z
 ---

@@ -7,6 +7,7 @@ section: d'Forge
 category: d'Forge
 tags: [rsync, tar, cp, scp, ssh, backup, restore, cli]
 summary: What FlagForge is: an rsync, tar, cp and scp command builder that explains every flag as you pick it.
+about: the FlagForge command builder
 created: 2026-12-02T07:30:00Z
 updated: 2026-12-13T04:30:00Z
 ---
