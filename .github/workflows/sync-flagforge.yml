@@ -1,0 +1,85 @@
+name: Sync FlagForge to Linux-Flags
+
+# Copies FlagForge from LabTime into the ws360/Linux-Flags repo whenever
+# the app or its guides change on main. LabTime is the source of truth:
+# edit FlagForge here, not in Linux-Flags (changes made there are overwritten).
+#
+#   LabTime                               ->  Linux-Flags
+#   flagforge.html                        ->  index.html
+#   content/flagforge-overview.md         ->  docs/flagforge-overview.md
+#   content/flagforge-how-to-use.md       ->  docs/flagforge-how-to-use.md
+#   content/flagforge-app.md              ->  docs/flagforge-app.md  (embed path -> ../index.html)
+#
+# Linux-Flags' README.md is its own and is never touched.
+#
+# Needs one repository secret in LabTime: LINUX_FLAGS_TOKEN, a fine-grained
+# personal access token limited to ws360/Linux-Flags with
+# Repository permissions -> Contents: Read and write.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - flagforge.html
+      - content/flagforge-*.md
+      - .github/workflows/sync-flagforge.yml
+  workflow_dispatch:      # "Run workflow" button for a manual sync
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-flagforge
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check for the Linux-Flags token
+        env:
+          LINUX_FLAGS_TOKEN: ${{ secrets.LINUX_FLAGS_TOKEN }}
+        run: |
+          if [ -z "$LINUX_FLAGS_TOKEN" ]; then
+            echo "::error title=LINUX_FLAGS_TOKEN not set::Add a LINUX_FLAGS_TOKEN secret in LabTime (Settings > Secrets and variables > Actions): a fine-grained token for ws360/Linux-Flags with Contents: Read and write."
+            exit 1
+          fi
+
+      - name: Check out LabTime
+        uses: actions/checkout@v4
+        with:
+          path: labtime
+
+      - name: Check out Linux-Flags
+        uses: actions/checkout@v4
+        with:
+          repository: ws360/Linux-Flags
+          token: ${{ secrets.LINUX_FLAGS_TOKEN }}
+          path: linux-flags
+
+      - name: Copy FlagForge files
+        run: |
+          set -euo pipefail
+          src=labtime
+          dst=linux-flags
+          mkdir -p "$dst/docs"
+          cp "$src/flagforge.html" "$dst/index.html"
+          for f in overview how-to-use app; do
+            cp "$src/content/flagforge-$f.md" "$dst/docs/flagforge-$f.md"
+          done
+          sed -i 's#^embed: flagforge\.html$#embed: ../index.html#' "$dst/docs/flagforge-app.md"
+
+      - name: Commit and push to Linux-Flags
+        working-directory: linux-flags
+        run: |
+          git add index.html docs/flagforge-*.md
+          if git diff --cached --quiet; then
+            echo "Linux-Flags already matches LabTime; nothing to push."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sync FlagForge from LabTime ${GITHUB_SHA::7}" \
+                     -m "Source: https://github.com/${GITHUB_REPOSITORY}/commit/${GITHUB_SHA}"
+          git push
+          echo "### FlagForge synced to [ws360/Linux-Flags](https://github.com/ws360/Linux-Flags)" >> "$GITHUB_STEP_SUMMARY"
