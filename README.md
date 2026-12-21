@@ -12,6 +12,19 @@ Runbooks and fixes from an EVE-NG Pro home lab: what broke, why, and the exact c
 
 **[Browse the guides on the site](https://ws360.github.io/LabTime/)** · [Add a guide](#add-a-guide)
 
+**A Workstation360 product** · [LabTime](https://ws360.github.io/LabTime/) · [Linux-Flags](https://ws360.github.io/Linux-Flags/)
+
+## The Workstation360 family
+
+LabTime and Linux-Flags are both built and maintained by **Workstation360 (WS360)**. They share the same FlagForge app.
+
+| Product | What it is | Site | Repo |
+|---|---|---|---|
+| **LabTime** | Workstation360's lab documentation hub: hands-on Linux and cloud lab guides (lɪnʊksCave, cloudCave), with FlagForge built in. | [ws360.github.io/LabTime](https://ws360.github.io/LabTime/) | [ws360/LabTime](https://github.com/ws360/LabTime) |
+| **Linux-Flags** | FlagForge on its own: the rsync, tar, cp & scp command builder as a standalone app. | [ws360.github.io/Linux-Flags](https://ws360.github.io/Linux-Flags/) | [ws360/Linux-Flags](https://github.com/ws360/Linux-Flags) |
+
+FlagForge is developed here in LabTime and published to Linux-Flags automatically (see [Publishing](#publishing)).
+
 ## Guides
 
 <!-- guides:start -->
@@ -87,6 +100,12 @@ When a guide covers a new subject, also add it to the repo's **About** descripti
 
 One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**. The site publishes at `https://ws360.github.io/LabTime/`.
 
+`.github/workflows/sync-flagforge.yml` runs when `flagforge.html` or `content/flagforge-*.md` changes on `main`: it copies FlagForge to [Linux-Flags](https://github.com/ws360/Linux-Flags) (`index.html` and `docs/`). Edit FlagForge here, not in Linux-Flags. It needs the `LINUX_FLAGS_TOKEN` secret: a fine-grained token for ws360/Linux-Flags with **Contents: Read and write**.
+
 ## Secrets
 
 This repo is public. Never commit an auth token, password or other credential. Guides and scripts use placeholders such as `ls-YOUR-TOKEN`, and scripts take real values as command-line arguments.
+
+---
+
+© Workstation360 (WS360) · [LabTime](https://ws360.github.io/LabTime/) · [Linux-Flags](https://ws360.github.io/Linux-Flags/)
