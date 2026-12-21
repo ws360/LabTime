@@ -5,14 +5,14 @@ category: eve-ng
 tags: [dnsmasq, dhcp, dns, ddi, kali, docker, s6, eve-ng-pro]
 summary: A dnsmasq Docker node for the EVE-NG Pro lab: automatic lab.internal names for every address, DHCP with hostname registration and MAC reservations, and the ddi command.
 created: 2026-12-11T06:00:00Z
-updated: 2026-12-21T00:15:00Z
+updated: 2026-12-21T00:45:00Z
 ---
 
-Every address in the lab subnet gets a DNS name under lab.internal automatically, so new LocalStack or other nodes resolve without adding a record for each one. The same node can also hand out addresses by DHCP, register each client's hostname, and list its leases (steps 8 and 9).
+Every address in the lab subnet gets a DNS name under lab.internal automatically, so new lab-endpoints and other nodes resolve without adding a record for each one. The same node can also hand out addresses by DHCP, register each client's hostname, and list its leases (steps 8 and 9).
 
 > **Note:** `lab.internal` and the 192.168.100.0/24 addresses throughout are placeholders: replace them with your lab's own domain and subnet in every file and command.
 
-> **Note:** Supporting article for [Deploying LocalStack in EVE-NG Pro](#doc-azure-localstack-eve-ng): this is the DNS server that guide's clients and LocalStack Azure node rely on.
+> **Note:** Supporting article for [Deploying LocalStack in EVE-NG Pro](#doc-azure-localstack-eve-ng): this is the DNS server that guide's clients and lab-endpoints rely on.
 
 ## How it works
 
@@ -24,9 +24,9 @@ dnsmasq's `synth-domain` option builds a name from each IP address in a range an
 | 192.168.100.30 | `ip-192-168-100-30.lab.internal` |
 | 192.168.100.41 | `ip-192-168-100-41.lab.internal` |
 
-The main LocalStack node keeps its fixed record, so tools that use the default `localhost.localstack.cloud` name still reach 192.168.100.22.
+The main lab-endpoints node keeps its fixed record, so tools that use the default `localhost.localstack.cloud` name still reach 192.168.100.22.
 
-Only one node can own the `localhost.localstack.cloud` names. Point the `address=` line at the emulator you use with the default names, and reserve that node’s address by MAC (`dhcp-host=`, step 8) so a new DHCP lease can’t move it. Reach other LocalStack nodes by their own names, such as `http://ip-192-168-100-30.lab.internal:4566`. The `local=/localhost.localstack.cloud/` line beside it keeps IPv6 questions for those names in the lab, so no public CNAME or `awsdns-hostmaster.amazon.com` record comes back.
+Only one node can own the `localhost.localstack.cloud` names. Point the `address=` line at the emulator you use with the default names, and reserve that node’s address by MAC (`dhcp-host=`, step 8) so a new DHCP lease can’t move it. Reach other lab-endpoints by their own names, such as `http://ip-192-168-100-30.lab.internal:4566`. The `local=/localhost.localstack.cloud/` line beside it keeps IPv6 questions for those names in the lab, so no public CNAME or `awsdns-hostmaster.amazon.com` record comes back.
 
 > **Note:** `local=/lab.internal/` makes the DNS node the only authority for `lab.internal`: lookups for that domain are never forwarded to 1.1.1.1 or 8.8.8.8, even if the name exists on the internet.
 
@@ -80,7 +80,7 @@ tail -4 Dockerfile
 
 ## Step 2: Update lab.conf on the EVE host
 
-The DNS node's settings are baked into the `eve-kali-dns` image, so edit them on the EVE host (`root@eve-host`). This replaces the whole file, keeping the existing upstream servers and LocalStack record:
+The DNS node's settings are baked into the `eve-kali-dns` image, so edit them on the EVE host (`root@eve-host`). This replaces the whole file, keeping the existing upstream servers and lab-endpoints record:
 
 ```bash
 cd ~/eve-kali-dns
@@ -103,7 +103,7 @@ synth-domain=lab.internal,192.168.100.0/24,ip-
 # Fixed names (synth-domain only creates ip-a-b-c-d names)
 host-record=dns.lab.internal,192.168.100.253
 
-# Main LocalStack node under its default name
+# Main lab-endpoints node under its default name
 address=/localhost.localstack.cloud/192.168.100.22
 local=/localhost.localstack.cloud/
 EOF
@@ -155,7 +155,7 @@ sudo nmcli connection modify "$CON" ipv4.dns "$DNS_IP" ipv4.dns-search lab.inter
 sudo nmcli connection up "$CON"
 ```
 
-**EVE Docker nodes (LocalStack, Kali Docker):** in the node's interface settings in EVE, set the **DNS** field to the DNS node's IP. With DHCP ticked, the lab DHCP hands out its own DNS server and overwrites a hand-edited `/etc/resolv.conf` at the next lease, so the EVE setting is the one that lasts. For a quick test without restarting the node:
+**EVE Docker nodes (lab-endpoints, Kali Docker):** in the node's interface settings in EVE, set the **DNS** field to the DNS node's IP. With DHCP ticked, the lab DHCP hands out its own DNS server and overwrites a hand-edited `/etc/resolv.conf` at the next lease, so the EVE setting is the one that lasts. For a quick test without restarting the node:
 
 ```bash
 DNS_IP=192.168.100.253
@@ -169,18 +169,18 @@ getent hosts ip-192-168-100-22                 # short name works through the se
 dig ip-192-168-100-22.lab.internal +short         # 192.168.100.22
 ```
 
-## Step 6: Use the names with LocalStack, and limits
+## Step 6: Use the names with lab-endpoints, and limits
 
-A new LocalStack node is reachable as soon as it has an address. Point AWS tools at its generated name:
+A new lab-endpoints node is reachable as soon as it has an address. Point the lab-endpoints tools at its generated name:
 
 ```bash
 aws --endpoint-url http://ip-192-168-100-30.lab.internal:4566 s3 ls
 aws configure set default.s3.addressing_style path    # S3 by path, no per-bucket subdomains
 ```
 
-So that URLs LocalStack returns (S3 object URLs, SQS queue URLs) carry the node's name instead of `localhost.localstack.cloud`, set `LOCALSTACK_HOST=ip-192-168-100-30.lab.internal:4566` in that node's image; EVE Pro's Docker dialog has no field for environment variables.
+So that URLs the lab-endpoints return (S3 object URLs, SQS queue URLs) carry the node's name instead of `localhost.localstack.cloud`, set `LOCALSTACK_HOST=ip-192-168-100-30.lab.internal:4566` in that node's image; EVE Pro's Docker dialog has no field for environment variables.
 
-**Azure (LocalStack for Azure image).** The `az` CLI reaches the emulator through LocalStack's `lstk` tool. When `lstk` didn't start the emulator itself, as with an EVE node, its tool proxies take the emulator's address from `LSTK_ENDPOINT_URL` (or `--endpoint-url`). With the Azure node at 192.168.100.30:
+**Second lab-endpoints node.** The `az` CLI reaches the emulator through the `lstk` tool. When `lstk` didn't start the emulator itself, as with an EVE node, its tool proxies take the emulator's address from `LSTK_ENDPOINT_URL` (or `--endpoint-url`). With that lab-endpoints node at 192.168.100.30:
 
 ```bash
 export LSTK_ENDPOINT_URL=http://ip-192-168-100-30.lab.internal:4566
@@ -198,15 +198,15 @@ az group list
 lstk az stop-interception                          # az talks to the real Azure cloud again
 ```
 
-> **Note:** Azure data-plane URLs use names under the default domain, such as `<account>.blob.core.azure.localhost.localstack.cloud:4566`. The `address=/localhost.localstack.cloud/192.168.100.22` line sends all of those to the main LocalStack node, so storage, queue and similar data-plane calls work against the Azure emulator only if it is that node. Install `az` with `sudo apt install -y azure-cli` and `lstk` as the [LocalStack docs](https://docs.localstack.cloud/azure/integrations/az/) describe; sources: [lstk proxy commands](https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/cloud-and-iac-commands/).
+> **Note:** lab-endpoints data-plane URLs use names under the default domain, such as `<account>.blob.core.azure.localhost.localstack.cloud:4566`. The `address=/localhost.localstack.cloud/192.168.100.22` line sends all of those to the main lab-endpoints node, so storage, queue and similar data-plane calls work only against that node. Install `az` with `sudo apt install -y azure-cli` and `lstk` as the [LocalStack docs](https://docs.localstack.cloud/azure/integrations/az/) describe; sources: [lstk proxy commands](https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/cloud-and-iac-commands/).
 
 Limits of this setup:
 
 | Limit | What to do |
 | --- | --- |
-| Names follow the IP. If a node gets a different address from DHCP, its name changes too. | Give LocalStack nodes static IPs in EVE. |
+| Names follow the IP. If a node gets a different address from DHCP, its name changes too. | Give lab-endpoints static IPs in EVE. |
 | `synth-domain` answers the name itself, not subdomains, so S3 virtual-host style (`bucket.s3.<name>`) fails. | Use path style (above), or add one line per instance, e.g. `address=/ip-192-168-100-30.lab.internal/192.168.100.30`. |
-| Names are IP-based, not friendly like `localstack2.lab.internal`. | Let dnsmasq hand out the lab's DHCP leases: it then registers each node's hostname under `lab.internal` automatically. This replaces the EVE NAT cloud's DHCP on that network. |
+| Names are IP-based, not friendly like `lab-endpoints2.lab.internal`. | Let dnsmasq hand out the lab's DHCP leases: it then registers each node's hostname under `lab.internal` automatically. This replaces the EVE NAT cloud's DHCP on that network. |
 | `lab.internal` is a placeholder for your lab's domain. | Replace it everywhere with your own domain. A name under `.internal`, which is reserved for private networks, is safest: a real public domain stops lab nodes reaching that domain's websites, because `local=/<domain>/` never forwards it. |
 
 ## Step 7: Use the lab names from an external Windows machine
@@ -236,7 +236,7 @@ Resolve-DnsName ip-192-168-100-22.lab.internal        # 192.168.100.22
 Resolve-DnsName localhost.localstack.cloud        # 192.168.100.22
 ```
 
-> **Note:** Skip the second rule if LocalStack also runs on this Windows machine: it would send those names to the lab instead of to the local emulator. To remove the rules later:
+> **Note:** Skip the second rule if lab-endpoints also run on this Windows machine: it would send those names to the lab instead of to the local emulator. To remove the rules later:
 
 ```powershell
 Get-DnsClientNrptRule | Remove-DnsClientNrptRule -Force
@@ -256,7 +256,7 @@ lstk az group list
 
 ## Add a fixed name for a node
 
-The automatic names only take the form `ip-a-b-c-d.lab.internal`, so a node's own name, such as `kali-dns` or `azure`, resolves only after a `host-record` line is added for it. Use this for nodes with a static address. The example gives the DNS node the name `dns.lab.internal`.
+The automatic names only take the form `ip-a-b-c-d.lab.internal`, so a node's own name, such as `kali-dns` or `lab-endpoints`, resolves only after a `host-record` line is added for it. Use this for nodes with a static address. The example gives the DNS node the name `dns.lab.internal`.
 
 **1. Quick test, in the `kali-dns` node** (EVE console, prompt `root@kali-dns:~#`). Works at once, but only until the node is wiped:
 
@@ -276,14 +276,14 @@ dc build -t eve-kali-dns:latest .
 
 Then in EVE: stop the `kali-dns` node, **Wipe** it and start it, so it runs from the rebuilt image. Part 2 alone is enough; part 1 only tests the name without a rebuild.
 
-**3. Test from a client node,** for example a LocalStack Azure node (prompt `root@azure:~#`):
+**3. Test from a client node,** for example a lab-endpoints node (prompt `root@lab-endpoints:~#`):
 
 ```bash
 cat /etc/resolv.conf                 # nameserver 192.168.100.253
 ping -c2 dns.lab.internal
 ```
 
-> **Note:** `Name or service not known` while `/etc/resolv.conf` shows another nameserver means the client doesn't use kali-dns yet; set it up as in step 5. More names follow the same pattern, one line each, for example `host-record=azure.lab.internal,192.168.100.30`.
+> **Note:** `Name or service not known` while `/etc/resolv.conf` shows another nameserver means the client doesn't use kali-dns yet; set it up as in step 5. More names follow the same pattern, one line each, for example `host-record=lab-endpoints.lab.internal,192.168.100.30`.
 
 ## Step 8: Serve DHCP from the DNS node
 
@@ -306,7 +306,7 @@ sudo dhclient -v -r eth0 && sudo dhclient -v eth0 2>&1 | grep -E 'DHCPOFFER|DHCP
 | Range | Use |
 | --- | --- |
 | 192.168.100.1 | Gateway |
-| 192.168.100.2 – .49 | Fixed addresses (LocalStack .22, reservations) |
+| 192.168.100.2 – .49 | Fixed addresses (lab-endpoints .22, reservations) |
 | 192.168.100.50 – .199 | DHCP pool |
 | 192.168.100.253 | DNS/DHCP node (`dns.lab.internal`) |
 
@@ -343,14 +343,14 @@ ping -c2 "$(hostname).lab.internal"    # its own name, registered by DHCP
 
 ### Reserve fixed addresses
 
-Servers such as LocalStack keep the same address by MAC reservation. Take the MAC from the leases (step 9) or `ip link` on the node, and replace the example below with it:
+Servers such as lab-endpoints keep the same address by MAC reservation. Take the MAC from the leases (step 9) or `ip link` on the node, and replace the example below with it:
 
 ```bash
-echo 'dhcp-host=aa:bb:cc:dd:ee:22,localstack-aws,192.168.100.22' >> /etc/dnsmasq.d/dhcp.conf
+echo 'dhcp-host=aa:bb:cc:dd:ee:22,lab-endpoints,192.168.100.22' >> /etc/dnsmasq.d/dhcp.conf
 s6-svc -r /run/service/custom-svc-dnsmasq
 ```
 
-The node then always gets .22 and the name `localstack-aws.lab.internal`.
+The node then always gets .22 and the name `lab-endpoints.lab.internal`.
 
 ### Make it permanent
 
