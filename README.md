@@ -76,23 +76,6 @@ FlagForge is developed here in LabTime and published to Linux-Flags automaticall
    ```
 
 2. Commit and push to `main` (or add the file in GitHub's web editor). The workflow rebuilds the site **and this README's guide list** automatically.
-3. Optional local preview: `python3 tools/build_docs.py`, then `python3 -m http.server` and open http://localhost:8000.
-
-A guide written in the Claude editor moves over with **Copy as Markdown**: paste it into a new file, move the `# Title` line into the front matter, and add the other fields.
-
-When a guide covers a new subject, also add it to the repo's **About** description and **Topics** (⚙️ next to About), so the repo shows up in GitHub searches for that subject.
-
-## Layout
-
-| Path | What it is |
-| --- | --- |
-| `index.html` | The whole site: welcome page (`#`), library (`#library`), guide view, editor. One self-contained page. |
-| `content/*.md` | One guide per file. |
-| `content/docs.json` | Generated from `content/*.md`; the site reads it when it runs outside claude.ai. |
-| `tools/build_docs.py` | Builds `content/docs.json` and the guide list above. |
-| `scripts/` | Scripts the guides use, e.g. `fix-localstack-images.sh`. |
-| `assets/` | LabTime icon (SVG, 512px PNG) and logo: `labtime-logo.svg` (dark text, light backgrounds) and `labtime-logo-dark.svg` (white text, dark backgrounds); `labtime-social-preview.png` (1280×640, the repo's link preview image). |
-| `labtime-1.png` | Illustration in the site's green band. |
 
 ## Publishing
 
