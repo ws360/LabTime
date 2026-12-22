@@ -1,33 +1,101 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 24 272 196" width="272" height="196">
-  <!-- CloudCave banner art: the Primary lockup's cave as simple line art, like the other overview banners.
+  <!-- CloudCave banner art: the Primary lockup mark (cave + cloud) as one colour.
        Used as a CSS mask, so only the shape matters: the banner paints it in its text colour, faded.
-       The cloud and the network under it are drawn in blue in cloudcave-cloud-outline-mask.svg. -->
+       A soft glow surrounds the cloud inside the cave mouth.
+       The cave stands on a wide strip of rocky ground: gritty soil, packed earth, cracks, boulders, stones and grass,
+       fading out to the left and downward and running off the banner's right edge. -->
   <defs>
+    <mask id="rock-cuts" maskUnits="userSpaceOnUse" x="-40" y="24" width="272" height="196">
+      <rect x="-40" y="24" width="272" height="196" fill="#fff"/>
+      <!-- ridge and facet lines, cut out of the rock -->
+      <path d="M84 40 L92 72 M140 36 L132 68 M48 100 L40 140 M160 70 L166 128" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+      <path d="M34 120 L52 98 L66 66 L86 46 L102 36 L122 50 L139 42 L156 72 L170 108" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    </mask>
+    <mask id="cloud-cuts" maskUnits="userSpaceOnUse" x="-40" y="24" width="272" height="196">
+      <rect x="-40" y="24" width="272" height="196" fill="#fff"/>
+      <!-- highlights on the cloud's upper bumps, cut out -->
+      <path d="M82.5 138 C83.5 134 86.5 131.5 90.5 131 M96 125.5 C99 122 103.5 120.5 108 121" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round"/>
+    </mask>
+
+    <!-- glow around the cloud: a soft halo filling the cave mouth, brightest behind the cloud -->
+    <radialGradient id="cloud-glow" gradientUnits="userSpaceOnUse" cx="100" cy="142" r="44">
+      <stop offset="0" stop-color="#000" stop-opacity="0.55"/><stop offset="0.55" stop-color="#000" stop-opacity="0.22"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="cloud-halo" filterUnits="userSpaceOnUse" x="40" y="90" width="120" height="100"><feGaussianBlur stdDeviation="4.5"/></filter>
+    <clipPath id="mouth"><path d="M58 182 C58 122 76 88 100 88 C124 88 142 122 142 182 Z"/></clipPath>
+    <!-- ground: fades out to the left (the right runs off the banner) and downward -->
     <linearGradient id="g-h" gradientUnits="userSpaceOnUse" x1="-40" y1="0" x2="232" y2="0">
-      <stop offset="0" stop-color="#000"/><stop offset="0.14" stop-color="#fff"/><stop offset="0.88" stop-color="#fff"/><stop offset="1" stop-color="#999"/>
+      <stop offset="0" stop-color="#000"/><stop offset="0.13" stop-color="#fff"/><stop offset="0.9" stop-color="#fff"/><stop offset="1" stop-color="#999"/>
+    </linearGradient>
+    <linearGradient id="g-v" gradientUnits="userSpaceOnUse" x1="0" y1="183" x2="0" y2="219">
+      <stop offset="0" stop-color="#fff"/><stop offset="0.35" stop-color="#ddd"/><stop offset="1" stop-color="#000"/>
     </linearGradient>
     <mask id="g-fade-h" maskUnits="userSpaceOnUse" x="-40" y="24" width="272" height="196">
       <rect x="-40" y="24" width="272" height="196" fill="url(#g-h)"/>
     </mask>
+    <mask id="g-fade-v" maskUnits="userSpaceOnUse" x="-40" y="24" width="272" height="196">
+      <rect x="-40" y="24" width="272" height="196" fill="url(#g-v)"/>
+      <!-- hairline cracks in the earth -->
+      <path d="M-9.6 191.2 L-3.5 190.7 L2.7 190.3 L8.8 189.7 L15.0 189.0 M198.7 193.7 L206.7 193.9 L214.7 193.1 L222.7 193.5 L230.7 194.2 M192.9 191.2 L196.5 191.9 L200.1 192.1 L203.7 192.1 L207.3 191.7 M72.5 197.8 L76.6 198.2 L80.8 199.0 L84.9 198.3 L89.0 197.5 M86.3 202.6 L91.9 202.2 L97.5 202.2 L103.1 202.4 L108.6 202.7 M121.0 195.7 L128.8 196.5 L136.7 196.2 L144.5 195.7 L152.3 195.3 M15.7 201.1 L22.6 200.5 L29.4 201.3 L36.3 202.1 L43.2 202.6 M-26.7 197.0 L-18.9 196.9 L-11.2 196.2 L-3.4 196.4 L4.4 196.3 M86.4 202.5 L92.5 202.8 L98.6 202.1 L104.6 201.6 L110.7 201.2" fill="none" stroke="#000" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- pebbles set in the soil -->
+      <ellipse cx="173.8" cy="195.2" rx="0.91" ry="0.57" transform="rotate(-9 173.8 195.2)"/><ellipse cx="178.6" cy="200.3" rx="0.99" ry="0.73" transform="rotate(-25 178.6 200.3)"/><ellipse cx="-3.6" cy="195.1" rx="1.21" ry="0.72" transform="rotate(29 -3.6 195.1)"/><ellipse cx="127.4" cy="185.5" rx="2.41" ry="1.33" transform="rotate(9 127.4 185.5)"/><ellipse cx="185.3" cy="188.0" rx="1.32" ry="0.87" transform="rotate(-18 185.3 188.0)"/><ellipse cx="199.4" cy="194.4" rx="1.84" ry="0.87" transform="rotate(27 199.4 194.4)"/><ellipse cx="156.2" cy="195.0" rx="2.06" ry="0.98" transform="rotate(-20 156.2 195.0)"/><ellipse cx="226.2" cy="186.1" rx="1.74" ry="1.03" transform="rotate(9 226.2 186.1)"/><ellipse cx="127.8" cy="197.7" rx="1.20" ry="0.88" transform="rotate(-21 127.8 197.7)"/><ellipse cx="111.5" cy="185.9" rx="2.18" ry="1.46" transform="rotate(-24 111.5 185.9)"/><ellipse cx="163.4" cy="188.4" rx="2.57" ry="1.31" transform="rotate(22 163.4 188.4)"/><ellipse cx="-22.8" cy="189.9" rx="1.55" ry="1.05" transform="rotate(-10 -22.8 189.9)"/><ellipse cx="110.4" cy="202.6" rx="0.50" ry="0.34" transform="rotate(24 110.4 202.6)"/><ellipse cx="140.9" cy="202.2" rx="1.27" ry="0.89" transform="rotate(23 140.9 202.2)"/><ellipse cx="3.7" cy="188.6" rx="1.57" ry="1.12" transform="rotate(17 3.7 188.6)"/><ellipse cx="127.0" cy="201.4" rx="0.65" ry="0.32" transform="rotate(7 127.0 201.4)"/><ellipse cx="1.0" cy="186.8" rx="1.93" ry="1.18" transform="rotate(-1 1.0 186.8)"/><ellipse cx="170.3" cy="203.6" rx="0.50" ry="0.25" transform="rotate(-27 170.3 203.6)"/><ellipse cx="-4.8" cy="194.8" rx="0.56" ry="0.40" transform="rotate(-26 -4.8 194.8)"/><ellipse cx="54.0" cy="205.5" rx="1.42" ry="0.72" transform="rotate(-13 54.0 205.5)"/><ellipse cx="101.1" cy="202.1" rx="1.25" ry="0.66" transform="rotate(1 101.1 202.1)"/><ellipse cx="196.0" cy="204.5" rx="1.95" ry="1.40" transform="rotate(-18 196.0 204.5)"/><ellipse cx="85.5" cy="194.0" rx="1.32" ry="0.72" transform="rotate(10 85.5 194.0)"/><ellipse cx="80.5" cy="189.9" rx="1.14" ry="0.55" transform="rotate(17 80.5 189.9)"/><ellipse cx="212.4" cy="198.7" rx="1.02" ry="0.53" transform="rotate(-22 212.4 198.7)"/><ellipse cx="90.7" cy="200.8" rx="0.56" ry="0.40" transform="rotate(-20 90.7 200.8)"/><ellipse cx="142.3" cy="190.1" rx="1.98" ry="1.48" transform="rotate(-6 142.3 190.1)"/><ellipse cx="78.7" cy="192.8" rx="0.69" ry="0.39" transform="rotate(-10 78.7 192.8)"/><ellipse cx="88.3" cy="199.9" rx="1.05" ry="0.63" transform="rotate(-12 88.3 199.9)"/><ellipse cx="217.9" cy="187.8" rx="2.43" ry="1.26" transform="rotate(23 217.9 187.8)"/><ellipse cx="-8.3" cy="191.1" rx="2.40" ry="1.21" transform="rotate(15 -8.3 191.1)"/><ellipse cx="181.5" cy="202.9" rx="1.54" ry="1.13" transform="rotate(-6 181.5 202.9)"/><ellipse cx="108.4" cy="196.1" rx="1.23" ry="0.67" transform="rotate(-13 108.4 196.1)"/><ellipse cx="176.3" cy="189.3" rx="2.38" ry="1.26" transform="rotate(-29 176.3 189.3)"/>
+    </mask>
+    <!-- gritty soil: fine grains over horizontal streaks, so the ground reads as packed earth and rock -->
+    <filter id="grit" filterUnits="userSpaceOnUse" x="-40" y="176" width="272" height="44">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05 0.42" numOctaves="3" seed="5" result="streak"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="12" result="grain"/>
+      <feComposite in="streak" in2="grain" operator="arithmetic" k1="0" k2="0.65" k3="0.55" k4="-0.12" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.6 0 0 0 -0.55" result="a"/>
+      <feComposite in="SourceGraphic" in2="a" operator="in"/>
+    </filter>
+    <mask id="stone-cuts" maskUnits="userSpaceOnUse" x="-40" y="24" width="272" height="196">
+      <rect x="-40" y="24" width="272" height="196" fill="#fff"/>
+      <!-- light catching the tops of the boulders -->
+      <path d="M-22.6 180.6 C-20.4 179.7 -17.8 179.7 -15.8 180.5 M204 179.6 C206.2 178.6 209 178.6 211.4 179.7" fill="none" stroke="#000" stroke-width="0.8" stroke-linecap="round"/>
+    </mask>
   </defs>
-  <g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
-    <!-- the rock's outline -->
-    <path stroke-width="3.2" d="M8 182 L28 124 L48 100 L62 66 L84 40 L102 30 L122 44 L140 36 L160 70 L176 108 L192 182"/>
-    <!-- the cave mouth -->
-    <path stroke-width="3.2" d="M58 182 C58 122 76 88 100 88 C124 88 142 122 142 182"/>
-    <!-- ridge and facet lines -->
-    <path stroke-width="2" d="M84 40 L92 72 M140 36 L132 68 M48 100 L40 140 M160 70 L166 128"/>
-    <path stroke-width="1.4" opacity="0.6" d="M36 118 L52 98 L66 68 L86 48 L102 38"/>
-    <!-- stalactites hanging from the mouth -->
-    <path stroke-width="2.2" d="M81.5 92.6 L88 110 L94.6 89.8 M105.4 88.6 L110 102 L115.6 89.8"/>
-    <!-- the ground: its surface, a few broken layers, pebbles, boulders and grass, fading out at the ends -->
-    <g mask="url(#g-fade-h)">
-      <path stroke-width="2.6" d="M-40.0 187.54 L-37.0 185.63 L-34.0 186.38 L-31.0 185.37 L-28.0 185.50 L-25.0 185.92 L-22.0 185.02 L-19.0 186.18 L-16.0 184.54 L-13.0 185.30 L-10.0 183.92 L-7.0 183.63 L-4.0 183.50 L-1.0 182.36 L2.0 183.49 L5.0 182.13 L8.0 183.40 L11.0 182.20 L191.0 183.26 L194.0 182.52 L197.0 184.21 L200.0 183.10 L203.0 184.00 L206.0 183.60 L209.0 183.41 L212.0 184.40 L215.0 183.60 L218.0 185.49 L221.0 184.79 L224.0 186.23 L227.0 186.16 L230.0 186.16 L232.0 187.13"/>
-      <path stroke-width="1.3" stroke-dasharray="30 9 16 12 42 8" opacity="0.7" d="M-34 192.2 C-4 191 28 193 64 191.8 C100 190.6 136 192.8 172 191.6 C198 190.8 218 192 232 191.4"/>
-      <path stroke-width="1.1" stroke-dasharray="20 10 36 9 14 12" opacity="0.5" d="M-24 199.4 C12 198.2 52 200.4 94 199 C134 197.8 176 200 214 198.6 C222 198.4 228 198.6 232 198.5"/>
-      <g stroke-width="1" opacity="0.7"><circle cx="-22.0" cy="192.5" r="1.3"/><circle cx="8.0" cy="196.0" r="1.0"/><circle cx="40.0" cy="191.5" r="1.4"/><circle cx="74.0" cy="197.5" r="1.1"/><circle cx="118.0" cy="192.0" r="1.2"/><circle cx="152.0" cy="197.0" r="1.4"/><circle cx="186.0" cy="192.5" r="1.0"/><circle cx="214.0" cy="196.5" r="1.3"/><circle cx="-6.0" cy="200.5" r="0.9"/><circle cx="100.0" cy="201.5" r="1.0"/><circle cx="170.0" cy="202.0" r="0.9"/></g>
-      <path stroke-width="1.8" d="M-27.4 186 C-27.6 182.6 -24.8 179.6 -20.2 179 C-15.6 178.6 -11.6 180.4 -10.4 184.4 M198.8 184.4 C199 180.4 202.6 177.6 207.4 177.6 C212.2 177.6 216 180.2 216.8 185 M-5 184.4 C-5 182.6 -3 181.2 -0.4 181.3 C2.2 181.4 3.6 182.8 3.6 183.6"/>
-      <path stroke-width="1" d="M-37 187.4 L-38 182.6 M-35.4 187.2 L-34.8 181.6 M-33.8 187.2 L-32.2 183.2 M-8 185 L-9 181.4 M-6.6 184.8 L-5.8 180.8 M210.4 185 L209.6 181 M211.8 185.2 L212.6 180.2 M213.2 185.4 L214.8 181.8 M227.6 186.6 L227 183 M229 186.8 L230.2 182.6"/>
+
+  <g fill="#000">
+    <!-- rock, with the cave mouth open -->
+    <path fill-rule="evenodd" mask="url(#rock-cuts)" d="M8 182 L28 124 L48 100 L62 66 L84 40 L102 30 L122 44 L140 36 L160 70 L176 108 L192 182 Z M58 182 C58 122 76 88 100 88 C124 88 142 122 142 182 Z"/>
+    <!-- stalactites -->
+    <path d="M81 93 L88 110 L95 89 Z M105 88 L110 102 L116 90 Z"/>
+    <!-- glow around the cloud, inside the cave mouth -->
+    <g clip-path="url(#mouth)">
+      <circle cx="100" cy="142" r="44" fill="url(#cloud-glow)"/>
+      <path filter="url(#cloud-halo)" opacity="0.7" transform="translate(100 140) scale(0.96) translate(-100 -140)" d="M75 158 C68 158 64 153 65 147 C66 141 71 137 77 137 C78 129 84 123 92 124 C96 115 105 112 112 115 C119 118 122 124 122 130 C128 128 134 132 135 139 C138 141 139 146 138 151 C137 155 134 158 130 158 Z"/>
     </g>
+    <!-- cloud -->
+    <g mask="url(#cloud-cuts)"><path transform="translate(100 140) scale(0.88) translate(-100 -140)" d="M75 158 C68 158 64 153 65 147 C66 141 71 137 77 137 C78 129 84 123 92 124 C96 115 105 112 112 115 C119 118 122 124 122 130 C128 128 134 132 135 139 C138 141 139 146 138 151 C137 155 134 158 130 158 Z"/></g>
+    <!-- the network under the cloud is drawn in blue in cloudcave-cloud-outline-mask.svg -->
+
+    <!-- ground -->
+    <g mask="url(#g-fade-h)">
+      <g mask="url(#g-fade-v)">
+        <!-- the earth: an uneven surface, gritty all the way down -->
+        <path filter="url(#grit)" d="M-40.0 187.54 L-37.0 185.63 L-34.0 186.38 L-31.0 185.37 L-28.0 185.50 L-25.0 185.92 L-22.0 185.02 L-19.0 186.18 L-16.0 184.54 L-13.0 185.30 L-10.0 183.92 L-7.0 183.63 L-4.0 183.50 L-1.0 182.36 L2.0 183.49 L5.0 182.13 L8.0 183.40 L11.0 182.20 L191.0 183.26 L194.0 182.52 L197.0 184.21 L200.0 183.10 L203.0 184.00 L206.0 183.60 L209.0 183.41 L212.0 184.40 L215.0 183.60 L218.0 185.49 L221.0 184.79 L224.0 186.23 L227.0 186.16 L230.0 186.16 L232.0 187.13 L232 220 L-40 220 Z"/>
+        <!-- the surface itself, a little more solid than the soil under it -->
+        <path filter="url(#grit)" opacity="0.8" d="M-40.0 187.54 L-37.0 185.63 L-34.0 186.38 L-31.0 185.37 L-28.0 185.50 L-25.0 185.92 L-22.0 185.02 L-19.0 186.18 L-16.0 184.54 L-13.0 185.30 L-10.0 183.92 L-7.0 183.63 L-4.0 183.50 L-1.0 182.36 L2.0 183.49 L5.0 182.13 L8.0 183.40 L11.0 182.20 L191.0 183.26 L194.0 182.52 L197.0 184.21 L200.0 183.10 L203.0 184.00 L206.0 183.60 L209.0 183.41 L212.0 184.40 L215.0 183.60 L218.0 185.49 L221.0 184.79 L224.0 186.23 L227.0 186.16 L230.0 186.16 L232.0 187.13 L232 189.33 L-40 190.14 Z"/>
+      </g>
+      <!-- boulders and stones on the surface -->
+      <g mask="url(#stone-cuts)">
+        <path d="M-27.4 186.6 C-27.6 182.6 -24.8 179.6 -20.2 179 C-15.6 178.6 -11.6 180.4 -10.2 183.4 C-9.6 184.8 -10 185.8 -10.6 186.2 Z"/>
+        <path d="M-5 184.9 C-5 182.6 -3 181.2 -0.4 181.3 C2.2 181.4 3.6 182.8 3.6 184.3 Z"/>
+        <path d="M198.8 184.6 C199 180.4 202.6 177.6 207.4 177.6 C212.2 177.6 216 180.2 216.8 184.8 C216.9 185.4 216.6 185.8 216.2 185.9 Z"/>
+        <path d="M219.2 186.2 C219.4 184.4 220.8 183.4 222.6 183.5 C224.6 183.6 225.8 184.9 225.6 186.4 Z"/>
+      </g>
+      <!-- small stones along the surface -->
+      <ellipse cx="-23.8" cy="184.9" rx="1.30" ry="0.79" transform="rotate(-22 -23.8 184.9)"/><ellipse cx="195.3" cy="181.9" rx="0.91" ry="0.61" transform="rotate(-22 195.3 181.9)"/><ellipse cx="-13.1" cy="184.8" rx="1.12" ry="0.88" transform="rotate(-23 -13.1 184.8)"/><ellipse cx="-0.2" cy="182.8" rx="1.34" ry="0.90" transform="rotate(9 -0.2 182.8)"/><ellipse cx="-33.5" cy="186.3" rx="1.31" ry="0.68" transform="rotate(-22 -33.5 186.3)"/><ellipse cx="218.5" cy="185.3" rx="1.21" ry="0.94" transform="rotate(-7 218.5 185.3)"/><ellipse cx="-27.1" cy="186.5" rx="0.99" ry="0.64" transform="rotate(-8 -27.1 186.5)"/><ellipse cx="-18.3" cy="185.2" rx="1.14" ry="0.83" transform="rotate(-17 -18.3 185.2)"/><ellipse cx="-16.5" cy="183.9" rx="1.34" ry="1.03" transform="rotate(-9 -16.5 183.9)"/><ellipse cx="215.4" cy="183.9" rx="0.72" ry="0.42" transform="rotate(10 215.4 183.9)"/><ellipse cx="220.3" cy="183.8" rx="1.89" ry="1.41" transform="rotate(-11 220.3 183.8)"/><ellipse cx="-21.0" cy="184.4" rx="1.06" ry="0.73" transform="rotate(-0 -21.0 184.4)"/><ellipse cx="-28.4" cy="184.6" rx="1.79" ry="1.16" transform="rotate(-17 -28.4 184.6)"/><ellipse cx="-20.3" cy="184.2" rx="1.72" ry="1.01" transform="rotate(-4 -20.3 184.2)"/><ellipse cx="-22.2" cy="184.4" rx="0.83" ry="0.47" transform="rotate(-13 -22.2 184.4)"/><ellipse cx="215.2" cy="183.5" rx="0.79" ry="0.52" transform="rotate(5 215.2 183.5)"/><ellipse cx="-24.0" cy="185.0" rx="1.73" ry="1.36" transform="rotate(9 -24.0 185.0)"/><ellipse cx="208.3" cy="183.4" rx="1.42" ry="0.74" transform="rotate(-22 208.3 183.4)"/><ellipse cx="199.8" cy="182.6" rx="0.73" ry="0.49" transform="rotate(2 199.8 182.6)"/><ellipse cx="3.8" cy="181.9" rx="1.40" ry="0.76" transform="rotate(-12 3.8 181.9)"/><ellipse cx="-22.7" cy="183.9" rx="1.23" ry="0.98" transform="rotate(-1 -22.7 183.9)"/><ellipse cx="199.2" cy="182.6" rx="1.22" ry="0.86" transform="rotate(1 199.2 182.6)"/><ellipse cx="228.3" cy="184.4" rx="1.31" ry="0.66" transform="rotate(1 228.3 184.4)"/><ellipse cx="225.1" cy="185.5" rx="1.78" ry="1.08" transform="rotate(-14 225.1 185.5)"/><ellipse cx="-14.2" cy="183.7" rx="1.62" ry="1.18" transform="rotate(-15 -14.2 183.7)"/><ellipse cx="-27.5" cy="186.0" rx="1.24" ry="0.89" transform="rotate(24 -27.5 186.0)"/>
+      <!-- rubble at the cave mouth -->
+      <ellipse cx="64.4" cy="180.9" rx="2.2" ry="1.3"/>
+      <ellipse cx="69.6" cy="181.3" rx="1.2" ry="0.8"/>
+      <ellipse cx="135.4" cy="180.8" rx="2" ry="1.2"/>
+      <ellipse cx="130.6" cy="181.4" rx="1.1" ry="0.7"/>
+      <!-- sparse grass -->
+      <path d="M-37 187.4 L-38 182.6 M-35.4 187.2 L-34.8 181.6 M-33.8 187.2 L-32.2 183.2 M-8 185 L-9 181.4 M-6.6 184.8 L-5.8 180.8 M-5.2 184.8 L-3.6 182 M210.4 185 L209.6 181 M211.8 185.2 L212.6 180.2 M213.2 185.4 L214.8 181.8 M227.6 186.6 L227 183 M229 186.8 L230.2 182.6" fill="none" stroke="#000" stroke-width="0.9" stroke-linecap="round"/>
+    </g>
+
+    <!-- cave floor -->
+    <line x1="60" y1="182" x2="140" y2="182" stroke="#000" stroke-width="3.4" stroke-linecap="round"/>
   </g>
 </svg>
