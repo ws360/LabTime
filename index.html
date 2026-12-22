@@ -409,6 +409,8 @@ body.compact .wl .wl-search,body.compact .wl .wl-try,body.compact .wl .fx{displa
 .ovband .w-text.room{max-width:calc(100% - 392px + clamp(20px,4vw,64px))}   /* keep the text clear of the bigger art */
 .ovband .w-art i{height:var(--h,min(250px,66%))}
 .ovband .w-art img.w-logo{display:block;height:var(--h,min(250px,66%));aspect-ratio:var(--ar,1/1);width:auto;filter:drop-shadow(0 10px 28px rgba(0,0,0,.35))}   /* a full-colour logo, not faded line art */
+.w-stack{display:grid;grid-template-rows:100%;height:100%}   /* art with a glow layer: both layers in one cell, exactly on top of each other */
+.w-stack>i{grid-area:1/1;align-self:center}
 .eyebrow .wm{text-transform:none;letter-spacing:-.04em;white-space:nowrap}   /* the platform name in its logo lettering */
 .eyebrow .wm-a{font-weight:500;color:#4CC2FF}
 .eyebrow .wm-b{font-weight:800;color:var(--band-ink)}
@@ -464,8 +466,9 @@ const ANVIL_HD = {src: 'anvil-1-enhanced.png', ar: '710/640'};
 // A platform's name set in its logo's lettering (JetBrains Mono: first part medium in the accent, second extra-bold).
 const WORDMARK = {'CloudCave': ['Cloud', 'Cave']};
 const wordmark = s => (w => w ? `<span class="wm"><span class="wm-a">${esc(w[0])}</span><span class="wm-b">${esc(w[1])}</span></span>` : esc(s))(WORDMARK[s]);
-const OV_ART = {'cloudcave-overview': {src: 'assets/cloudcave-logo-mask.svg', ar: '272/196', h: 'min(265px, 72%)', o: '.10', r: '-8px'}, 'dforge-overview': {src: 'forge-smith-workshop-v3.png', ar: '656/760', h: 'min(400px, 88%)', onLine: true}, 'eve-ng-overview': {src: 'eve-ng-logo.png', ar: '2271/919', h: 'min(167px, 59%)', o: '.10', r: '24px', link: {href: 'https://www.eve-ng.net', text: 'www.eve-ng.net'}}};
+const OV_ART = {'cloudcave-overview': {src: 'assets/cloudcave-logo-mask.svg', ar: '272/196', h: 'min(265px, 72%)', o: '.10', r: '-8px', glow: {src: 'assets/cloudcave-glow-mask.svg', color: '#4CC2FF', o: '.6'}}, 'dforge-overview': {src: 'forge-smith-workshop-v3.png', ar: '656/760', h: 'min(400px, 88%)', onLine: true}, 'eve-ng-overview': {src: 'eve-ng-logo.png', ar: '2271/919', h: 'min(167px, 59%)', o: '.10', r: '24px', link: {href: 'https://www.eve-ng.net', text: 'www.eve-ng.net'}}};
 // img: show the art as itself, in full colour (a logo), not as faded line art in the text colour.
+// glow: a second layer laid exactly over the art, painted in its own colour (the light around CloudCave's cloud).
 // o: the art's opacity (default .15; a solid logo reads heavier than line art). r: its distance from the band's right edge.
 // link: a faint clickable link centred just under the art (the art stays where it would be without it).
 // Sized to the banner (no fixed header height): anchored at the top, a little taller than the banner, so the tail runs off its bottom edge.
@@ -890,7 +893,7 @@ function ovHead(d, actions) {
           ${ready && last ? `<a class="btn ghost" href="#doc-${esc(last.id)}"><span>Latest: ${esc(last.title)}</span></a>` : ''}${actions}</div>
         <div class="stats">${stat(list.length, pl(list.length, noun[0], noun[1]), `href="#ov-list" data-jump="ov-list" title="Jump to the ${noun[1]}"`)}${stat(own.length, pl(own.length, 'page', 'pages'), `href="#ov-list" data-jump="ov-list" title="Every page in ${esc(sec)}"`)}${stat(ncat.length, pl(ncat.length, 'category', 'categories'), `href="#library" data-gocat="${esc(ncat.length === 1 ? ncat[0] : 'All')}" title="Open in the library"`)}
           <div class="when"><b>${ready && last ? esc(fmt(last.updated)) : '—'}</b><span>last updated</span></div></div></div>
-      ${art ? `<div class="w-art${art.onLine ? ' on-line' : ''}"${art.link ? '' : ' aria-hidden="true"'}${art.r ? ` style="right:${esc(art.r)}"` : ''}>${art.link ? `<span class="w-art-box"${art.h ? ` style="--h:${esc(art.h)}"` : ''}>` : ''}${art.img ? `<img class="w-logo" src="${esc(art.src)}" alt="" style="--ar:${esc(art.ar)}${art.h ? ';--h:' + esc(art.h) : ''}">` : `<i${art.link ? ' aria-hidden="true"' : ''} style="--m:url('${esc(art.src)}');--ar:${esc(art.ar)}${art.h ? ';--h:' + esc(art.h) : ''}${art.o ? ';opacity:' + esc(art.o) : ''}"></i>`}${art.link ? `<a class="w-art-link" href="${esc(art.link.href)}" target="_blank" rel="noopener noreferrer">${esc(art.link.text)}</a></span>` : ''}</div>` : ''}
+      ${art ? `<div class="w-art${art.onLine ? ' on-line' : ''}"${art.link ? '' : ' aria-hidden="true"'}${art.r ? ` style="right:${esc(art.r)}"` : ''}>${art.link ? `<span class="w-art-box"${art.h ? ` style="--h:${esc(art.h)}"` : ''}>` : ''}${art.img ? `<img class="w-logo" src="${esc(art.src)}" alt="" style="--ar:${esc(art.ar)}${art.h ? ';--h:' + esc(art.h) : ''}">` : `${art.glow ? '<span class="w-stack">' : ''}<i${art.link ? ' aria-hidden="true"' : ''} style="--m:url('${esc(art.src)}');--ar:${esc(art.ar)}${art.h ? ';--h:' + esc(art.h) : ''}${art.o ? ';opacity:' + esc(art.o) : ''}"></i>${art.glow ? `<i class="w-glow" style="--m:url('${esc(art.glow.src)}');--ar:${esc(art.ar)}${art.h ? ';--h:' + esc(art.h) : ''};background:${esc(art.glow.color)};opacity:${esc(art.glow.o)}"></i></span>` : ''}`}${art.link ? `<a class="w-art-link" href="${esc(art.link.href)}" target="_blank" rel="noopener noreferrer">${esc(art.link.text)}</a></span>` : ''}</div>` : ''}
     </div></header>`;
 }
 
