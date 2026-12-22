@@ -67,11 +67,7 @@
     </g>
     <!-- cloud -->
     <g mask="url(#cloud-cuts)"><path transform="translate(100 140) scale(0.88) translate(-100 -140)" d="M75 158 C68 158 64 153 65 147 C66 141 71 137 77 137 C78 129 84 123 92 124 C96 115 105 112 112 115 C119 118 122 124 122 130 C128 128 134 132 135 139 C138 141 139 146 138 151 C137 155 134 158 130 158 Z"/></g>
-    <!-- network traces and nodes -->
-    <path d="M90 156 V170 H76 M110 156 V172 H126 M100 156 V176" fill="none" stroke="#000" stroke-width="2.4" stroke-linejoin="round"/>
-    <circle cx="76" cy="170" r="3.2"/>
-    <circle cx="126" cy="172" r="3.2"/>
-    <circle cx="100" cy="176" r="3.2"/>
+    <!-- the network under the cloud is drawn in blue in cloudcave-cloud-outline-mask.svg -->
 
     <!-- ground -->
     <g mask="url(#g-fade-h)">
