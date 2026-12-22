@@ -7,7 +7,7 @@ tags: [localstack, azure, az-cli, lstk, dnsmasq, docker, sysbox, eve-ng-pro]
 summary: Drive a LocalStack for Azure node in EVE-NG Pro with the Azure CLI from Windows, WSL and lab nodes: lab DNS, lstk setup, and storage with Docker-in-Docker.
 about: LocalStack
 created: 2026-11-30T07:00:00Z
-updated: 2026-12-20T06:40:00Z
+updated: 2026-12-22T01:40:00Z
 ---
 
 ## Overview
@@ -414,8 +414,8 @@ az group list                   # []
 
 On Linux, find the folder with `find ~ -path '*lstk*' -name clouds.config`, then `export AZURE_CONFIG_DIR=<that folder>`. `AZURE_CONFIG_DIR` applies only to the window it is set in; without it, `az` talks to real Azure.
 
-- **`lstk az <command>`** (tested, fails: bug open with LocalStack): runs `az` with lstk’s own settings folder. Plain `az` keeps talking to real Azure.
-- `**lstk az start-interception**` (fails the same way: bug open with LocalStack): makes plain `az` talk to LocalStack in every terminal, so existing scripts run unmodified. Run `lstk az stop-interception` before you work in a real subscription.
+- **`lstk az <command>`** (tested, fails: lstk bug confirmed by LocalStack, fix pending): runs `az` with lstk’s own settings folder. Plain `az` keeps talking to real Azure.
+- `**lstk az start-interception**` (fails the same way: lstk bug confirmed by LocalStack, fix pending): makes plain `az` talk to LocalStack in every terminal, so existing scripts run unmodified. Run `lstk az stop-interception` before you work in a real subscription.
 
 ### Troubleshooting step 5 <img src="assets/badge-verified.svg" alt="Verified" height="20" style="height:clamp(18px,0.9em,23px);width:auto;vertical-align:middle">
 
@@ -423,7 +423,7 @@ On Linux, find the folder with `find ~ -path '*lstk*' -name clouds.config`, then
 
 **Symptom:** `could not resolve *.localhost.localstack.cloud to 127.0.0.1 — Azure setup requires DNS resolution because the Azure emulator serves endpoints under *.localhost.localstack.cloud; configure DNS or set LOCALSTACK_HOST`. Your DNS correctly sends those names to the EVE node, but lstk expects 127.0.0.1. Set `LOCALSTACK_HOST=localhost.localstack.cloud:4566` as above.
 
-**Symptom:** `could not register 'LocalStack' cloud: az [cloud register …]: exit status 1: 'C:\Program' is not recognized as an internal or external command, operable program or batch file.` On Windows, lstk can’t start `az.cmd` from a folder with spaces when an argument holds quote marks. Give the Azure CLI folder a path without spaces with a directory junction, and put it first in PATH:
+**Symptom:** `could not register 'LocalStack' cloud: az [cloud register …]: exit status 1: 'C:\Program' is not recognized as an internal or external command, operable program or batch file.` On Windows, lstk can’t start `az.cmd` from a folder with spaces when an argument holds quote marks. LocalStack tracks this as lstk#560; installing the Azure CLI in a folder without spaces also works. Give the Azure CLI folder a path without spaces with a directory junction, and put it first in PATH:
 
 ```powershell
 New-Item -ItemType Junction -Path C:\AzCLI -Target "C:\Program Files\Microsoft SDKs\Azure\CLI2"
@@ -440,7 +440,7 @@ $m = $m.Replace('C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin', 'C:\AzCLI\wbi
 [Environment]::SetEnvironmentVariable('Path', $m, 'Machine')
 ```
 
-**Symptom:** `Error: could not determine the emulator type running at https://localhost.localstack.cloud:4566 from its health response` from `lstk status` or `lstk az`. The emulator reports `"edition": "azure-alpha"` on its health page, and lstk doesn’t recognise that edition. Check it with `curl.exe -s https://localhost.localstack.cloud:4566/_localstack/health`. The integration from `lstk setup azure` still works: use plain `az` with `AZURE_CONFIG_DIR` as above.
+**Symptom:** `Error: could not determine the emulator type running at https://localhost.localstack.cloud:4566 from its health response` from `lstk status` or `lstk az`. LocalStack has confirmed this is an lstk bug: with `LSTK_ENDPOINT_URL` set, lstk identifies the emulator from `/_localstack/health`, and recent Azure builds report a version and `Microsoft.*` services that lstk doesn’t recognise. A fix is pending; until it ships, `lstk status` and `lstk az` don’t work through `LSTK_ENDPOINT_URL`. Check the health page with `curl.exe -s https://localhost.localstack.cloud:4566/_localstack/health`. The integration from `lstk setup azure` still works: use plain `az` with `AZURE_CONFIG_DIR` as above.
 
 **Symptom:** `lstk az requires the Azure emulator, but the endpoint at https://localhost.localstack.cloud:4566 is a LocalStack AWS Emulator`, and the health page lists AWS services (`s3`, `sqs`) with `"edition": "pro"`. The node is running an image that starts the AWS emulator, typically after `dc pull localstack/localstack-azure:latest` replaced the image the node was built from. Re-tag the previous image on the EVE host, then stop, **Wipe** and start the node:
 
@@ -455,7 +455,7 @@ To stop a pull from replacing your node image again, save the image you build un
 
 This creates a resource group, a virtual network with a subnet, a network security group and a storage account:
 
-**Tested, not working:** the `lstk az` commands in this step fail with `could not determine the emulator type`, and a bug ticket is open with LocalStack. Use plain `az`, under “If lstk az refuses the emulator” below.
+**Tested, not working:** the `lstk az` commands in this step fail with `could not determine the emulator type`. LocalStack has confirmed it is an lstk bug, and a fix is pending. Use plain `az`, under “If lstk az refuses the emulator” below.
 
 ```bash
 lstk az group create -n rg-lab -l eastus
@@ -748,7 +748,7 @@ Run `az storage account create` again. It should end with `"provisioningState": 
 - **No Docker on the node.** The EVE node has no Docker socket, so services that run containers (Functions, Web Apps, Container Instances) probably won't work. Networking, storage and Resource Manager do.
 - **State doesn't last.** Only Blob, Queue and Table Storage data survive an emulator restart, and wiping the EVE node clears everything. Keep your build commands in scripts and re-run them.
 - **Security settings aren't enforced.** The emulator stores settings like NSG rules but doesn't block traffic with them. Use it to practise building, not to test whether a rule works.
-- **Tested on the Windows path.** Verified end to end from the external Windows machine: DNS through the EVE Docker DNS node (Option A), `lstk setup azure`, plain `az` with `AZURE_CONFIG_DIR`, the step 6 build, and storage on the Docker-in-Docker node, including a blob container. Untested: Option B (`ip host` on the router), the WSL, Ubuntu and Kali clients, running a second emulator, the Ubuntu VM alternative, and the fallback without Sysbox. lstk az was tested and fails against the azure-alpha edition; a bug ticket is open with LocalStack.
+- **Tested on the Windows path.** Verified end to end from the external Windows machine: DNS through the EVE Docker DNS node (Option A), `lstk setup azure`, plain `az` with `AZURE_CONFIG_DIR`, the step 6 build, and storage on the Docker-in-Docker node, including a blob container. Untested: Option B (`ip host` on the router), the WSL, Ubuntu and Kali clients, running a second emulator, the Ubuntu VM alternative, and the fallback without Sysbox. lstk az and lstk status were tested and fail when LSTK_ENDPOINT_URL is set; LocalStack has confirmed this is an lstk bug, and a fix is pending.
 - **One emulator per name.** The `address=` line sends every `*.localhost.localstack.cloud` name to one IP, so only one LocalStack node, AWS or Azure, can use the default names. Reach other nodes by their own DHCP names, such as `http://ip-165-105-0-31.lab.internal:4566`, or give each one a domain of its own with `LOCALSTACK_HOST`. Reserve the emulator’s address by MAC in DHCP (`dhcp-host=`) so the `address=` line stays right after a restart.
 
 ### Troubleshooting
@@ -857,6 +857,7 @@ aws --endpoint-url http://ls2.lab.internal:4566 s3 ls     # the same with the AW
 - [LocalStack for Azure: Quickstart](https://docs.localstack.cloud/azure/getting-started/quickstart/): `lstk az` interception and prefixed commands
 - [lstk: Automation & CI](https://docs.localstack.cloud/azure/developer-tools/running-localstack/lstk/automation/): `--endpoint-url`, `LSTK_ENDPOINT_URL`, the `azure.` subdomain rule
 - [lstk: Cloud & IaC commands](https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/cloud-and-iac-commands/): how `lstk az` isolates its config and what interception changes
+- [localstack/lstk#560](https://github.com/localstack/lstk/issues/560): on Windows, `az.cmd` under a path with spaces breaks `az cloud register`
 - [lstk: FAQ & Troubleshooting](https://docs.localstack.cloud/azure/developer-tools/running-localstack/lstk/faq-and-troubleshooting/): DNS, persistence, `setup azure` errors
 - [lstk installation](https://docs.localstack.cloud/aws/tooling/lstk/): npm package and binaries
 - [InfoQ: LocalStack for Azure enters public preview](https://infoq.com/news/2026/10/localstack-azure-preview): security settings stored but not enforced
