@@ -1,6 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 24 272 196" width="272" height="196">
-  <!-- CloudCave banner art, cloud outline layer: a crisp line around the cloud, so its shape reads inside the glow.
+  <!-- CloudCave banner art, cloud outline layer: a crisp line around the cloud, so its shape reads inside the glow,
+       and the same outline around the network under it (its lines and end points).
        Same frame as cloudcave-logo-mask.svg and laid exactly over it, on top of the glow. Used as a CSS mask:
        the banner paints it in the logo's blue (#4CC2FF), like the cloud's outline in the logo. -->
   <path fill="none" stroke="#000" stroke-width="1.6" stroke-linejoin="round" transform="translate(100 140) scale(0.88) translate(-100 -140)" d="M75 158 C68 158 64 153 65 147 C66 141 71 137 77 137 C78 129 84 123 92 124 C96 115 105 112 112 115 C119 118 122 124 122 130 C128 128 134 132 135 139 C138 141 139 146 138 151 C137 155 134 158 130 158 Z"/>
+  <!-- the network under the cloud, outlined the same way: a line traced around the edge of its lines and end points -->
+  <defs>
+    <mask id="net-inside" maskUnits="userSpaceOnUse" x="-40" y="24" width="272" height="196">
+      <rect x="-40" y="24" width="272" height="196" fill="#fff"/>
+      <path d="M90 154 V170 H76 M110 154 V172 H126 M100 154 V176" fill="none" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/>
+      <circle cx="76" cy="170" r="2.6"/><circle cx="126" cy="172" r="2.6"/><circle cx="100" cy="176" r="2.6"/>
+    </mask>
+  </defs>
+  <g mask="url(#net-inside)">
+    <path d="M90 155.6 V170 H76 M110 155.6 V172 H126 M100 155.6 V176" fill="none" stroke="#000" stroke-width="4.4" stroke-linejoin="round"/>
+    <circle cx="76" cy="170" r="4"/><circle cx="126" cy="172" r="4"/><circle cx="100" cy="176" r="4"/>
+  </g>
 </svg>
