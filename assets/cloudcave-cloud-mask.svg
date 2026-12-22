@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 24 272 196" width="272" height="196">
+  <!-- CloudCave banner art, cloud layer: just the cloud, so it can stand out brighter than the faded cave.
+       Same frame as cloudcave-logo-mask.svg and laid exactly over it, on top of the glow. Used as a CSS mask. -->
+  <defs>
+    <mask id="cloud-cuts" maskUnits="userSpaceOnUse" x="-40" y="24" width="272" height="196">
+      <rect x="-40" y="24" width="272" height="196" fill="#fff"/>
+      <!-- highlights on the cloud's upper bumps, cut out -->
+      <path d="M82.5 138 C83.5 134 86.5 131.5 90.5 131 M96 125.5 C99 122 103.5 120.5 108 121" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <g mask="url(#cloud-cuts)">
+    <path fill="#000" transform="translate(100 140) scale(0.88) translate(-100 -140)" d="M75 158 C68 158 64 153 65 147 C66 141 71 137 77 137 C78 129 84 123 92 124 C96 115 105 112 112 115 C119 118 122 124 122 130 C128 128 134 132 135 139 C138 141 139 146 138 151 C137 155 134 158 130 158 Z"/>
+  </g>
+</svg>
