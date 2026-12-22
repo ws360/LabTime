@@ -1,7 +1,7 @@
 ---
-title: Deploying LocalStack in EVE-NG Pro
-section: eve-ng
-category: eve-ng
+title: LocalStack for Azure on EVE-NG Pro
+section: CloudCave
+category: CloudCave
 logo: localstack-1.png
 tags: [localstack, azure, az-cli, lstk, dnsmasq, docker, sysbox, eve-ng-pro]
 summary: Drive a LocalStack for Azure node in EVE-NG Pro with the Azure CLI from Windows, WSL and lab nodes: lab DNS, lstk setup, and storage with Docker-in-Docker.

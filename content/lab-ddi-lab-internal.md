@@ -13,7 +13,7 @@ Every address in the lab subnet gets a DNS name under lab.internal automatically
 
 > **Note:** `lab.internal` and the 192.168.100.0/24 addresses throughout are placeholders: replace them with your lab's own domain and subnet in every file and command.
 
-> **Note:** Supporting article for [Deploying LocalStack in EVE-NG Pro](#doc-azure-localstack-eve-ng): this is the DNS server that guide's clients and lab-endpoints rely on.
+> **Note:** Supporting article for [LocalStack for Azure on EVE-NG Pro](#doc-azure-localstack-eve-ng): this is the DNS server that guide's clients and lab-endpoints rely on.
 
 ## How it works
 

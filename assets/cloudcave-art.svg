@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+  <!-- CloudCave banner art: a cloud inside a cave mouth. Used as a mask, so only the shape matters. -->
+  <!-- cave mouth: an uneven rock arch -->
+  <path stroke-width="14" d="M40 420 C 52 330, 70 250, 112 186 C 150 128, 196 86, 254 64 C 300 46, 346 42, 392 54 C 452 70, 504 108, 542 162 C 578 214, 596 278, 602 340 L 606 420"/>
+  <!-- rock strata on the arch -->
+  <path stroke-width="8" d="M86 300 C 96 262, 110 236, 128 214"/>
+  <path stroke-width="8" d="M552 236 C 566 262, 574 290, 578 318"/>
+  <path stroke-width="8" d="M300 74 C 326 70, 350 70, 374 76"/>
+  <!-- stalactites hanging from the roof -->
+  <path stroke-width="9" d="M196 112 L 208 152 L 220 104"/>
+  <path stroke-width="9" d="M262 80 L 272 112 L 284 76"/>
+  <path stroke-width="9" d="M436 82 L 448 122 L 462 92"/>
+  <path stroke-width="9" d="M496 122 L 504 150 L 516 134"/>
+  <!-- cloud -->
+  <path stroke-width="14" d="M206 322 C 172 322, 150 300, 150 272 C 150 244, 174 222, 204 224 C 210 184, 244 156, 286 156 C 322 156, 352 176, 364 206 C 374 200, 386 196, 400 196 C 438 196, 468 224, 470 260 C 496 264, 514 284, 514 290 C 514 310, 494 322, 470 322 Z"/>
+  <!-- server slots inside the cloud -->
+  <rect stroke-width="9" x="262" y="238" width="132" height="22" rx="6"/>
+  <rect stroke-width="9" x="262" y="274" width="132" height="22" rx="6"/>
+  <circle cx="282" cy="249" r="4" fill="#000" stroke="none"/>
+  <circle cx="282" cy="285" r="4" fill="#000" stroke="none"/>
+  <!-- ground line -->
+  <path stroke-width="10" d="M18 420 H 622"/>
+  <path stroke-width="8" d="M150 388 H 222 M 420 388 H 500"/>
+</svg>

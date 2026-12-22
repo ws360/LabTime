@@ -28,6 +28,15 @@ FlagForge is developed here in LabTime and published to Linux-Flags automaticall
 ## Guides
 
 <!-- guides:start -->
+### CloudCave
+
+[Overview](content/cloudcave-overview.md) · [Read on the site](https://ws360.github.io/LabTime/#doc-cloudcave-overview)
+
+**CloudCave**
+
+- [LocalStack for Azure on EVE-NG Pro](content/azure-localstack-eve-ng.md) — Drive a LocalStack for Azure node in EVE-NG Pro with the Azure CLI from Windows, WSL and lab nodes: lab DNS, lstk setup, and storage with Docker-in-Docker. · [Read on the site](https://ws360.github.io/LabTime/#doc-azure-localstack-eve-ng)  
+  `localstack` `azure` `az-cli` `lstk` `dnsmasq` `docker` `sysbox` `eve-ng-pro`
+
 ### d'Forge
 
 [Overview](content/dforge-overview.md) · [Read on the site](https://ws360.github.io/LabTime/#doc-dforge-overview)
@@ -46,8 +55,6 @@ FlagForge is developed here in LabTime and published to Linux-Flags automaticall
 
 **eve-ng**
 
-- [Deploying LocalStack in EVE-NG Pro](content/azure-localstack-eve-ng.md) — Drive a LocalStack for Azure node in EVE-NG Pro with the Azure CLI from Windows, WSL and lab nodes: lab DNS, lstk setup, and storage with Docker-in-Docker. · [Read on the site](https://ws360.github.io/LabTime/#doc-azure-localstack-eve-ng)  
-  `localstack` `azure` `az-cli` `lstk` `dnsmasq` `docker` `sysbox` `eve-ng-pro`
 - [Lab DDI: DHCP, DNS and IP management for lab nodes (lab.internal)](content/lab-ddi-lab-internal.md) — A dnsmasq Docker node for the EVE-NG Pro lab: automatic lab.internal names for every address, DHCP with hostname registration and MAC reservations, and the ddi command. · [Read on the site](https://ws360.github.io/LabTime/#doc-lab-ddi-lab-internal)  
   `dnsmasq` `dhcp` `dns` `ddi` `kali` `docker` `s6` `eve-ng-pro`
 - [Kali instance recovery : apt key, libc and dnsmasq fix](content/kali-instance-recovery.md) — Recover a 2020-era Kali VM on EVE-NG Pro: fix the apt signing key, a libc upgrade that broke sudo and Perl, and get dnsmasq running. · [Read on the site](https://ws360.github.io/LabTime/#doc-kali-instance-recovery)  
