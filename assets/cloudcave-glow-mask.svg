@@ -3,10 +3,10 @@
        Same frame as cloudcave-logo-mask.svg and laid exactly over it. Used as a CSS mask:
        the banner paints it in the logo's blue (#4CC2FF). The cloud itself is left out, so it stays white. -->
   <defs>
-    <radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="100" cy="142" r="46">
+    <radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="100" cy="142" r="30">
       <stop offset="0" stop-color="#000" stop-opacity="0.9"/><stop offset="0.45" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
     </radialGradient>
-    <filter id="halo" filterUnits="userSpaceOnUse" x="40" y="90" width="120" height="100"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="halo" filterUnits="userSpaceOnUse" x="40" y="90" width="120" height="100"><feGaussianBlur stdDeviation="3"/></filter>
     <clipPath id="mouth"><path d="M58 182 C58 122 76 88 100 88 C124 88 142 122 142 182 Z"/></clipPath>
     <mask id="no-cloud" maskUnits="userSpaceOnUse" x="-40" y="24" width="272" height="196">
       <rect x="-40" y="24" width="272" height="196" fill="#fff"/>
@@ -15,10 +15,10 @@
   </defs>
   <g clip-path="url(#mouth)" mask="url(#no-cloud)">
     <!-- light filling the cave mouth, brightest behind the cloud -->
-    <circle cx="100" cy="142" r="46" fill="url(#glow)"/>
+    <circle cx="100" cy="142" r="30" fill="url(#glow)"/>
     <!-- a soft halo hugging the cloud's outline -->
     <path filter="url(#halo)" fill="#000" transform="translate(100 140) scale(1.02) translate(-100 -140)" d="M75 158 C68 158 64 153 65 147 C66 141 71 137 77 137 C78 129 84 123 92 124 C96 115 105 112 112 115 C119 118 122 124 122 130 C128 128 134 132 135 139 C138 141 139 146 138 151 C137 155 134 158 130 158 Z"/>
   </g>
   <!-- light on the cave floor -->
-  <ellipse cx="100" cy="182" rx="40" ry="3.2" fill="#000" opacity="0.5" filter="url(#halo)"/>
+  <ellipse cx="100" cy="182" rx="26" ry="2.4" fill="#000" opacity="0.5" filter="url(#halo)"/>
 </svg>
