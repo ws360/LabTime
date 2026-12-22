@@ -325,7 +325,7 @@ body.compact .stats .when b{font-size:14px}
 .wl-try button{min-height:34px;padding:4px 12px;border-radius:999px;border:1px solid #3a3f7a;background:none;color:#e6e7ee;font:13px "JetBrains Mono",monospace}
 .wl-try button:hover{border-color:#bdc3ff;color:#fff}
 .fx{flex:1 1 400px;max-width:560px;border-radius:16px;background:#101115;border:1px solid #2f323b;color:#e6e7ee;overflow:hidden;display:flex;flex-direction:column}
-.fx-slide{min-height:500px;display:flex;flex-direction:column}
+.fx-slide{display:flex;flex-direction:column}   /* min-height set by sizeFx(): the tallest slide, so rotating never jumps */
 .fx-slide:not([hidden]){animation:fxIn .5s ease}
 @keyframes fxIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .fx-top{display:flex;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid #2f323b;font:12px "JetBrains Mono",monospace;color:#999cad}
@@ -339,7 +339,9 @@ body.compact .stats .when b{font-size:14px}
 .fx-meta{margin:4px 0 12px;font-size:13px;color:#999cad}
 .fx ol{margin:0 0 14px;padding:0;list-style:none;counter-reset:fx;font-size:13px;color:#c9cbe0}
 .fx ol li{counter-increment:fx;display:flex;gap:10px;padding:1px 0}
+.fx ol li span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}   /* one line per step keeps every slide the same height */
 .fx ol li::before{content:counter(fx);flex:0 0 16px;font-family:"JetBrains Mono",monospace;color:#6d7196}
+.fx-more{margin:-8px 0 14px 26px;font-size:12px;color:#8f93b8}
 .fx-sum{margin:0 0 14px;font-size:14px;color:#c9cbe0}
 .fx-go{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#bdc3ff;text-decoration:none}
 .fx-go:hover{color:#fff}
@@ -670,9 +672,22 @@ function guideFacts(g) {
     const nu = lines.map(l => l.match(/^##\s+\d+[.)]\s+(.+)/)).filter(Boolean).map(m => m[1].trim());
     if (nu.length) { steps = nu; label = pages.length > 1 ? shortTitle(p) : 'Steps'; }
   });
-  return { errors: errs.slice(0, 3), steps: steps.slice(0, 7), label };
+  // Step headings can end in inline HTML (the Verified / Unverified badges): keep only their text.
+  steps = steps.map(t => t.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim()).filter(Boolean);
+  // Three steps keep the card short; the rest are counted in a "more" line.
+  return { errors: errs.slice(0, 3), steps: steps.slice(0, 3), more: Math.max(0, steps.length - 3), label };
 }
 let rotTimer = 0;
+// Give every slide of the welcome card the height of the tallest one, so the card fits its contents and doesn't jump.
+function sizeFx() {
+  const ss = [...app.querySelectorAll('.fx-slide')];
+  if (!ss.length) return;
+  ss.forEach(s => { s.style.minHeight = ''; });
+  if (matchMedia('(max-width:600px)').matches) return;
+  const h = Math.max(...ss.map(s => { const was = s.hidden; s.hidden = false; const r = s.offsetHeight; s.hidden = was; return r; }));
+  ss.forEach(s => { s.style.minHeight = h + 'px'; });
+}
+addEventListener('resize', () => { if (view === 'welcome') sizeFx(); });
 function renderWelcome() {
   view = 'welcome';
   clearInterval(rotTimer);
@@ -692,7 +707,7 @@ function renderWelcome() {
       ${f.errors.length ? `<div class="fx-err">${f.errors.map(e => `<div><b>ERROR</b><span>${esc(clip(e, 96))}</span></div>`).join('')}</div>` : ''}
       <div class="fx-body"><p class="fx-lbl">${f.errors.length ? 'Fixed in' : 'Guide'}</p>
         <h3>${esc(g.title)}</h3><p class="fx-meta">${esc(g.section)} · ${esc(fmt(g.updated))}</p>
-        ${!f.errors.length && f.steps.length && g.summary ? `<p class="fx-sum">${esc(g.summary)}</p>` : ''}${f.steps.length ? `<p class="fx-sl">${esc(f.label)}</p><ol>${f.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : `<p class="fx-sum">${esc(g.summary)}</p>`}
+        ${!f.errors.length && f.steps.length && g.summary ? `<p class="fx-sum">${esc(g.summary)}</p>` : ''}${f.steps.length ? `<p class="fx-sl">${esc(f.label)}</p><ol>${f.steps.map(s => `<li title="${esc(s)}"><span>${esc(s)}</span></li>`).join('')}</ol>${f.more ? `<p class="fx-more">+ ${f.more} more ${f.more === 1 ? 'step' : 'steps'} in the guide</p>` : ''}` : `<p class="fx-sum">${esc(g.summary)}</p>`}
         <a class="fx-go" href="#doc-${esc(g.id)}">${f.errors.length ? 'Open the runbook' : 'Open the guide'} ${WICON.right}</a></div></div>`;
   const card = slides.length ? `<div class="fx" aria-roledescription="carousel" aria-label="Errors and the guides that fix them">
       ${slides.map(slideHTML).join('')}
@@ -777,6 +792,7 @@ function renderWelcome() {
 
   // Rotate the card every 7 s; a dot click, hover or keyboard focus stops it. Reduced motion: no rotation.
   const fx = app.querySelector('.fx');
+  sizeFx();
   if (fx && slides.length > 1) {
     let cur = 0;
     const show = n => {
