@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="CloudCave logo: a cloud glowing inside a cave mouth">
+  <!-- CloudCave logo mark, from the Primary lockup on the CloudCave logo canvas. Accent #4CC2FF. -->
+  <defs>
+    <linearGradient id="cc-rock" gradientUnits="userSpaceOnUse" x1="0" y1="30" x2="0" y2="182"><stop offset="0" stop-color="#4E586C"/><stop offset="1" stop-color="#1C2029"/></linearGradient>
+    <radialGradient id="cc-glow" gradientUnits="userSpaceOnUse" cx="100" cy="150" r="64"><stop offset="0" stop-color="#4CC2FF" stop-opacity="0.7"/><stop offset="1" stop-color="#4CC2FF" stop-opacity="0"/></radialGradient>
+    <linearGradient id="cc-cloud" gradientUnits="userSpaceOnUse" x1="0" y1="112" x2="0" y2="158"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.6" stop-color="#EAF8FF"/><stop offset="1" stop-color="#B4E6FF"/></linearGradient>
+    <filter id="cc-cblur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4"/></filter>
+    <path id="cc-cloud-shape" d="M75 158 C68 158 64 153 65 147 C66 141 71 137 77 137 C78 129 84 123 92 124 C96 115 105 112 112 115 C119 118 122 124 122 130 C128 128 134 132 135 139 C138 141 139 146 138 151 C137 155 134 158 130 158 Z"/>
+    <clipPath id="cc-cclip"><use href="#cc-cloud-shape" transform="translate(100 140) scale(0.88) translate(-100 -140)"/></clipPath>
+  </defs>
+  <!-- cave mouth: dark interior with a blue glow -->
+  <path d="M58 182 C58 122 76 88 100 88 C124 88 142 122 142 182 Z" fill="#06080C"/>
+  <path d="M58 182 C58 122 76 88 100 88 C124 88 142 122 142 182 Z" fill="url(#cc-glow)"/>
+  <!-- rock -->
+  <path fill-rule="evenodd" fill="url(#cc-rock)" d="M8 182 L28 124 L48 100 L62 66 L84 40 L102 30 L122 44 L140 36 L160 70 L176 108 L192 182 Z M58 182 C58 122 76 88 100 88 C124 88 142 122 142 182 Z"/>
+  <path d="M28 124 L48 100 L62 66 L84 40 L102 30 L122 44 L140 36 L160 70 L176 108" fill="none" stroke="#8592AD" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.7"/>
+  <path d="M84 40 L92 72 M140 36 L132 68 M48 100 L40 140 M160 70 L166 128" fill="none" stroke="#2B313E" stroke-width="2" stroke-linecap="round"/>
+  <!-- stalactites -->
+  <path d="M81 93 L88 110 L95 89 Z M105 88 L110 102 L116 90 Z" fill="url(#cc-rock)"/>
+  <!-- cloud: glow, body, base shadow, highlights, outline -->
+  <g transform="translate(100 140) scale(0.88) translate(-100 -140)">
+    <use href="#cc-cloud-shape" fill="#4CC2FF" opacity="0.65" filter="url(#cc-cblur)"/>
+    <use href="#cc-cloud-shape" fill="url(#cc-cloud)"/>
+  </g>
+  <g clip-path="url(#cc-cclip)">
+    <ellipse cx="102" cy="160" rx="40" ry="9" fill="#7CC6EE" opacity="0.5"/>
+    <path d="M82.5 138 C83.5 134 86.5 131.5 90.5 131 M96 125.5 C99 122 103.5 120.5 108 121" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+  <use href="#cc-cloud-shape" transform="translate(100 140) scale(0.88) translate(-100 -140)" fill="none" stroke="#4CC2FF" stroke-width="0.9" opacity="0.6"/>
+  <!-- network traces to the cave floor -->
+  <path d="M90 156 V170 H76 M110 156 V172 H126 M100 156 V176" fill="none" stroke="#4CC2FF" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="76" cy="170" r="2.8" fill="#4CC2FF"/>
+  <circle cx="126" cy="172" r="2.8" fill="#4CC2FF"/>
+  <circle cx="100" cy="176" r="2.8" fill="#4CC2FF"/>
+  <line x1="60" y1="182" x2="140" y2="182" stroke="#4CC2FF" stroke-width="3" stroke-linecap="round"/>
+</svg>

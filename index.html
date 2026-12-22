@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%233347ff%22/%3E%3Cpath%20d%3D%22M22.5%2011.5h19%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.6%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22/%3E%3Cpath%20d%3D%22M27%2012v13.2L14.6%2046.4c-1.6%202.8.4%206.1%203.6%206.1h27.6c3.2%200%205.2-3.3%203.6-6.1L37%2025.2V12%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.6%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2242%22%20r%3D%227.6%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M32%2037.6V42l3.3%202.2%22%20stroke%3D%22%233347ff%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2242%22%20r%3D%221.3%22%20fill%3D%22%233347ff%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;800&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm, clinical lab manual — facts, commands, fixes.
    IDEA: an engineer's runbook binder: one green index tab, ruled pages, code you can lift straight off the page.
@@ -408,6 +408,10 @@ body.compact .wl .wl-search,body.compact .wl .wl-try,body.compact .wl .fx{displa
 .ovband .w-art.on-line{right:16px}
 .ovband .w-text.room{max-width:calc(100% - 392px + clamp(20px,4vw,64px))}   /* keep the text clear of the bigger art */
 .ovband .w-art i{height:var(--h,min(250px,66%))}
+.ovband .w-art img.w-logo{display:block;height:var(--h,min(250px,66%));aspect-ratio:var(--ar,1/1);width:auto;filter:drop-shadow(0 10px 28px rgba(0,0,0,.35))}   /* a full-colour logo, not faded line art */
+.eyebrow .wm{text-transform:none;letter-spacing:-.04em;white-space:nowrap}   /* the platform name in its logo lettering */
+.eyebrow .wm-a{font-weight:500;color:#4CC2FF}
+.eyebrow .wm-b{font-weight:800;color:var(--band-ink)}
 .w-art-box{position:relative;display:block;height:var(--h,min(250px,66%))}   /* holds the art at its own size, with the link under it */
 .ovband .w-art .w-art-box i{height:100%}
 .w-art-link{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:auto;font:500 15px/1.2 "JetBrains Mono",monospace;letter-spacing:.08em;color:var(--band-ink);opacity:.4;text-decoration:none}   /* faint, like the art above it */
@@ -457,7 +461,11 @@ const CAT_LOGO = {};
 const ANVIL = {src: 'anvil-1.png', ar: '487/480'};
 const FF_ART = {src: 'filetransfer2-matrix-v4.png', ar: '640/630', h: '190px', capX: '50%', cap: ['lɪnʊks', 'FlagForge:~#']};
 const ANVIL_HD = {src: 'anvil-1-enhanced.png', ar: '710/640'};
-const OV_ART = {'cloudcave-overview': {src: 'assets/cloudcave-art.svg', ar: '640/440', h: 'min(195px, 60%)'}, 'dforge-overview': {src: 'forge-smith-workshop-v3.png', ar: '656/760', h: 'min(400px, 88%)', onLine: true}, 'eve-ng-overview': {src: 'eve-ng-logo.png', ar: '2271/919', h: 'min(167px, 59%)', o: '.10', r: '24px', link: {href: 'https://www.eve-ng.net', text: 'www.eve-ng.net'}}};
+// A platform's name set in its logo's lettering (JetBrains Mono: first part medium in the accent, second extra-bold).
+const WORDMARK = {'CloudCave': ['Cloud', 'Cave']};
+const wordmark = s => (w => w ? `<span class="wm"><span class="wm-a">${esc(w[0])}</span><span class="wm-b">${esc(w[1])}</span></span>` : esc(s))(WORDMARK[s]);
+const OV_ART = {'cloudcave-overview': {src: 'assets/cloudcave-logo.svg', ar: '1/1', h: 'min(230px, 66%)', img: true}, 'dforge-overview': {src: 'forge-smith-workshop-v3.png', ar: '656/760', h: 'min(400px, 88%)', onLine: true}, 'eve-ng-overview': {src: 'eve-ng-logo.png', ar: '2271/919', h: 'min(167px, 59%)', o: '.10', r: '24px', link: {href: 'https://www.eve-ng.net', text: 'www.eve-ng.net'}}};
+// img: show the art as itself, in full colour (a logo), not as faded line art in the text colour.
 // o: the art's opacity (default .15; a solid logo reads heavier than line art). r: its distance from the band's right edge.
 // link: a faint clickable link centred just under the art (the art stays where it would be without it).
 // Sized to the banner (no fixed header height): anchored at the top, a little taller than the banner, so the tail runs off its bottom edge.
@@ -875,14 +883,14 @@ function ovHead(d, actions) {
   const crumbs = `<nav class="crumbs" aria-label="Breadcrumb"><a href="#" class="crumb-home">${ICON.home}Home</a><span>/</span><a href="#library" data-gocat="All">${esc(sec)}</a><span>/</span><span aria-current="page">Overview</span></nav>`;
   return `<header class="dochead ovband welcome"><div class="ov-in">
       <div class="w-text${art && art.onLine ? ' room' : ''}">${crumbs}
-        <p class="eyebrow">Welcome to ${esc(sec)}</p>
+        <p class="eyebrow">Welcome to ${wordmark(sec)}</p>
         <h1>${headline}</h1>
         <p class="lede">${esc(d.lede || d.summary)}</p>
         <div class="cta"><a class="btn primary" href="#ov-list" data-jump="ov-list">Browse the ${noun[1]} ${WICON.right}</a>
           ${ready && last ? `<a class="btn ghost" href="#doc-${esc(last.id)}"><span>Latest: ${esc(last.title)}</span></a>` : ''}${actions}</div>
         <div class="stats">${stat(list.length, pl(list.length, noun[0], noun[1]), `href="#ov-list" data-jump="ov-list" title="Jump to the ${noun[1]}"`)}${stat(own.length, pl(own.length, 'page', 'pages'), `href="#ov-list" data-jump="ov-list" title="Every page in ${esc(sec)}"`)}${stat(ncat.length, pl(ncat.length, 'category', 'categories'), `href="#library" data-gocat="${esc(ncat.length === 1 ? ncat[0] : 'All')}" title="Open in the library"`)}
           <div class="when"><b>${ready && last ? esc(fmt(last.updated)) : '—'}</b><span>last updated</span></div></div></div>
-      ${art ? `<div class="w-art${art.onLine ? ' on-line' : ''}"${art.link ? '' : ' aria-hidden="true"'}${art.r ? ` style="right:${esc(art.r)}"` : ''}>${art.link ? `<span class="w-art-box"${art.h ? ` style="--h:${esc(art.h)}"` : ''}>` : ''}<i${art.link ? ' aria-hidden="true"' : ''} style="--m:url('${esc(art.src)}');--ar:${esc(art.ar)}${art.h ? ';--h:' + esc(art.h) : ''}${art.o ? ';opacity:' + esc(art.o) : ''}"></i>${art.link ? `<a class="w-art-link" href="${esc(art.link.href)}" target="_blank" rel="noopener noreferrer">${esc(art.link.text)}</a></span>` : ''}</div>` : ''}
+      ${art ? `<div class="w-art${art.onLine ? ' on-line' : ''}"${art.link ? '' : ' aria-hidden="true"'}${art.r ? ` style="right:${esc(art.r)}"` : ''}>${art.link ? `<span class="w-art-box"${art.h ? ` style="--h:${esc(art.h)}"` : ''}>` : ''}${art.img ? `<img class="w-logo" src="${esc(art.src)}" alt="" style="--ar:${esc(art.ar)}${art.h ? ';--h:' + esc(art.h) : ''}">` : `<i${art.link ? ' aria-hidden="true"' : ''} style="--m:url('${esc(art.src)}');--ar:${esc(art.ar)}${art.h ? ';--h:' + esc(art.h) : ''}${art.o ? ';opacity:' + esc(art.o) : ''}"></i>`}${art.link ? `<a class="w-art-link" href="${esc(art.link.href)}" target="_blank" rel="noopener noreferrer">${esc(art.link.text)}</a></span>` : ''}</div>` : ''}
     </div></header>`;
 }
 
