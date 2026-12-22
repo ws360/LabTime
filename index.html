@@ -409,6 +409,7 @@ body.compact .wl .wl-search,body.compact .wl .wl-try,body.compact .wl .fx{displa
 .ovband .w-text.room{max-width:calc(100% - 392px + clamp(20px,4vw,64px))}   /* keep the text clear of the bigger art */
 .ovband .w-art i{height:var(--h,min(250px,66%))}
 .ovband .w-art img.w-logo{display:block;height:var(--h,min(250px,66%));aspect-ratio:var(--ar,1/1);width:auto;filter:drop-shadow(0 10px 28px rgba(0,0,0,.35))}   /* a full-colour logo, not faded line art */
+.ovband .w-art img.w-logo.soft{filter:none;-webkit-mask:radial-gradient(closest-side,#000 58%,transparent 100%);mask:radial-gradient(closest-side,#000 58%,transparent 100%)}   /* a faded photo melts into the band */
 .w-stack{display:grid;grid-template-rows:100%;height:100%}   /* art with extra layers: all in one cell, exactly on top of each other */
 .w-stack>i{grid-area:1/1;align-self:center}
 .eyebrow .wm{text-transform:none;letter-spacing:-.04em;white-space:nowrap}   /* the platform name in its logo lettering */
@@ -468,9 +469,10 @@ const WORDMARK = {'CloudCave': ['Cloud', 'Cave']};
 const wordmark = s => (w => w ? `<span class="wm"><span class="wm-a">${esc(w[0])}</span><span class="wm-b">${esc(w[1])}</span></span>` : esc(s))(WORDMARK[s]);
 // Bump ART_V whenever a banner art file changes: GitHub Pages lets browsers keep files for 10 minutes,
 // so a new ?v= makes a normal refresh fetch the new art instead of a cached copy.
-const ART_V = '2026-12-22.3';
-const OV_ART = {'cloudcave-overview': {src: 'assets/cloudcave-logo-mask.svg?v=' + ART_V, ar: '272/196', h: 'min(265px, 72%)', o: '.10', r: '-8px', layers: [{src: 'assets/cloudcave-glow-mask.svg?v=' + ART_V, color: '#4CC2FF', o: '.05'}, {src: 'assets/cloudcave-cloud-outline-mask.svg?v=' + ART_V, color: '#4CC2FF', o: '.15'}]}, 'dforge-overview': {src: 'forge-smith-workshop-v3.png', ar: '656/760', h: 'min(400px, 88%)', onLine: true}, 'eve-ng-overview': {src: 'eve-ng-logo.png', ar: '2271/919', h: 'min(167px, 59%)', o: '.10', r: '24px', link: {href: 'https://www.eve-ng.net', text: 'www.eve-ng.net'}}};
-// img: show the art as itself, in full colour (a logo), not as faded line art in the text colour.
+const ART_V = '2026-12-22.5';
+const OV_ART = {'cloudcave-overview': {src: 'assets/cloudcave-photo.jpg?v=' + ART_V, ar: '1/1', h: 'min(265px, 72%)', o: '.3', r: '24px', img: true, soft: true}, 'dforge-overview': {src: 'forge-smith-workshop-v3.png', ar: '656/760', h: 'min(400px, 88%)', onLine: true}, 'eve-ng-overview': {src: 'eve-ng-logo.png', ar: '2271/919', h: 'min(167px, 59%)', o: '.10', r: '24px', link: {href: 'https://www.eve-ng.net', text: 'www.eve-ng.net'}}};
+// img: show the art as itself (a logo or photo), not as line art in the text colour; with o it fades.
+// soft: a photo's edges fade into the band instead of ending at a hard square.
 // layers: more layers laid exactly over the art, bottom to top, each in its own colour and opacity
 //   (CloudCave: the blue glow around the cloud, then the cloud's blue outline and the blue network under it).
 // o: the art's opacity (default .15; a solid logo reads heavier than line art). r: its distance from the band's right edge.
@@ -897,7 +899,7 @@ function ovHead(d, actions) {
           ${ready && last ? `<a class="btn ghost" href="#doc-${esc(last.id)}"><span>Latest: ${esc(last.title)}</span></a>` : ''}${actions}</div>
         <div class="stats">${stat(list.length, pl(list.length, noun[0], noun[1]), `href="#ov-list" data-jump="ov-list" title="Jump to the ${noun[1]}"`)}${stat(own.length, pl(own.length, 'page', 'pages'), `href="#ov-list" data-jump="ov-list" title="Every page in ${esc(sec)}"`)}${stat(ncat.length, pl(ncat.length, 'category', 'categories'), `href="#library" data-gocat="${esc(ncat.length === 1 ? ncat[0] : 'All')}" title="Open in the library"`)}
           <div class="when"><b>${ready && last ? esc(fmt(last.updated)) : '—'}</b><span>last updated</span></div></div></div>
-      ${art ? `<div class="w-art${art.onLine ? ' on-line' : ''}"${art.link ? '' : ' aria-hidden="true"'}${art.r ? ` style="right:${esc(art.r)}"` : ''}>${art.link ? `<span class="w-art-box"${art.h ? ` style="--h:${esc(art.h)}"` : ''}>` : ''}${art.img ? `<img class="w-logo" src="${esc(art.src)}" alt="" style="--ar:${esc(art.ar)}${art.h ? ';--h:' + esc(art.h) : ''}">` : `${art.layers ? '<span class="w-stack">' : ''}<i${art.link ? ' aria-hidden="true"' : ''} style="--m:url('${esc(art.src)}');--ar:${esc(art.ar)}${art.h ? ';--h:' + esc(art.h) : ''}${art.o ? ';opacity:' + esc(art.o) : ''}"></i>${art.layers ? art.layers.map(l => `<i style="--m:url('${esc(l.src)}');--ar:${esc(art.ar)}${art.h ? ';--h:' + esc(art.h) : ''};background:${esc(l.color)};opacity:${esc(l.o)}"></i>`).join('') + '</span>' : ''}`}${art.link ? `<a class="w-art-link" href="${esc(art.link.href)}" target="_blank" rel="noopener noreferrer">${esc(art.link.text)}</a></span>` : ''}</div>` : ''}
+      ${art ? `<div class="w-art${art.onLine ? ' on-line' : ''}"${art.link ? '' : ' aria-hidden="true"'}${art.r ? ` style="right:${esc(art.r)}"` : ''}>${art.link ? `<span class="w-art-box"${art.h ? ` style="--h:${esc(art.h)}"` : ''}>` : ''}${art.img ? `<img class="w-logo${art.soft ? ' soft' : ''}" src="${esc(art.src)}" alt="" style="--ar:${esc(art.ar)}${art.h ? ';--h:' + esc(art.h) : ''}${art.o ? ';opacity:' + esc(art.o) : ''}">` : `${art.layers ? '<span class="w-stack">' : ''}<i${art.link ? ' aria-hidden="true"' : ''} style="--m:url('${esc(art.src)}');--ar:${esc(art.ar)}${art.h ? ';--h:' + esc(art.h) : ''}${art.o ? ';opacity:' + esc(art.o) : ''}"></i>${art.layers ? art.layers.map(l => `<i style="--m:url('${esc(l.src)}');--ar:${esc(art.ar)}${art.h ? ';--h:' + esc(art.h) : ''};background:${esc(l.color)};opacity:${esc(l.o)}"></i>`).join('') + '</span>' : ''}`}${art.link ? `<a class="w-art-link" href="${esc(art.link.href)}" target="_blank" rel="noopener noreferrer">${esc(art.link.text)}</a></span>` : ''}</div>` : ''}
     </div></header>`;
 }
 
