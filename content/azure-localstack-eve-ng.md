@@ -7,7 +7,7 @@ tags: [localstack, azure, az-cli, lstk, dnsmasq, docker, sysbox, eve-ng-pro]
 summary: Drive a LocalStack for Azure node in EVE-NG Pro with the Azure CLI from Windows, WSL and lab nodes: lab DNS, lstk setup, and storage with Docker-in-Docker.
 about: LocalStack
 created: 2026-11-30T07:00:00Z
-updated: 2026-12-22T01:40:00Z
+updated: 2026-12-23T19:55:00Z
 ---
 
 ## Overview
@@ -252,6 +252,8 @@ On Windows, use `curl.exe`. A JSON reply with no certificate error means the cli
 ### Windows gets 127.0.0.1 from the lab DNS server <img src="assets/badge-verified.svg" alt="Verified" height="20" style="height:clamp(18px,0.9em,23px);width:auto;vertical-align:middle">
 
 **Symptom:** `nslookup azure.localhost.localstack.cloud. <DNS_IP>` or `Resolve-DnsName azure.localhost.localstack.cloud` returns `127.0.0.1`, but the DNS server’s log shows no query from the Windows machine.
+
+**Symptom:** plain `az` (for example `az group list -o table`) stops with `HTTPSConnectionPool(host='azure.localhost.localstack.cloud', port=4566): Max retries exceeded with url: /00000000-0000-0000-0000-000000000000/v2.0/.well-known/openid-configuration` and `[WinError 10061] No connection could be made because the target machine actively refused it`, while `Resolve-DnsName azure.localhost.localstack.cloud` returns `127.0.0.1` with the NRPT rule for `.localhost.localstack.cloud` still in place. Same cause: the answer comes from public DNS, so `az` connects to the Windows machine itself. The DNS protection feature can switch itself back on after an antivirus update, so this can appear in a setup that was working.
 
 Security software on Windows is catching DNS queries and answering them itself. Antivirus suites call this a DNS protection or Real Site feature: a Windows Filtering Platform callout takes every outgoing DNS packet and resolves it through the vendor’s own servers, so the lab DNS server never sees it. Confirm it with Windows’ packet capture, in an administrator PowerShell:
 
