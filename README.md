@@ -12,7 +12,7 @@ Runbooks and fixes from an EVE-NG Pro home lab: what broke, why, and the exact c
 
 **[Browse the guides on the site](https://labtime.workstation360.net/)** · [Add a guide](#add-a-guide)
 
-**A Workstation360 project** · [LabTime](https://labtime.workstation360.net/) · [Linux-Flags](https://ws360.github.io/Linux-Flags/) · [Technology Lifecycle](https://ws360.github.io/Technology-Lifecycle/)
+**A Workstation360 project** · [LabTime](https://labtime.workstation360.net/) · [Linux-Flags](https://linux-flags.workstation360.net/) · [Technology Lifecycle](https://technology-lifecycle.workstation360.net/)
 
 ## The Workstation360 family
 
@@ -21,8 +21,8 @@ LabTime, Linux-Flags and Technology Lifecycle are all built and maintained by **
 | Project | What it is | Site | Repo |
 |---|---|---|---|
 | **LabTime** | Workstation360's lab documentation hub: hands-on Linux and cloud lab guides (lɪnʊksCave, cloudCave), with lɪnʊksForge and Microsoft Azure Lifecycle Manager built in. | [labtime.workstation360.net](https://labtime.workstation360.net/) | [ws360/LabTime](https://github.com/ws360/LabTime) |
-| **Linux-Flags** | lɪnʊksForge on its own: the rsync, tar, cp & scp command builder as a standalone app. | [ws360.github.io/Linux-Flags](https://ws360.github.io/Linux-Flags/) | [ws360/Linux-Flags](https://github.com/ws360/Linux-Flags) |
-| **Technology Lifecycle** | Microsoft Azure Lifecycle Manager on its own: which Azure services are retiring, when support ends and what to move to. | [ws360.github.io/Technology-Lifecycle](https://ws360.github.io/Technology-Lifecycle/) | [ws360/Technology-Lifecycle](https://github.com/ws360/Technology-Lifecycle) |
+| **Linux-Flags** | lɪnʊksForge on its own: the rsync, tar, cp & scp command builder as a standalone app. | [linux-flags.workstation360.net](https://linux-flags.workstation360.net/) | [ws360/Linux-Flags](https://github.com/ws360/Linux-Flags) |
+| **Technology Lifecycle** | Microsoft Azure Lifecycle Manager on its own: which Azure services are retiring, when support ends and what to move to. | [technology-lifecycle.workstation360.net](https://technology-lifecycle.workstation360.net/) | [ws360/Technology-Lifecycle](https://github.com/ws360/Technology-Lifecycle) |
 
 Both apps are developed here in LabTime. lɪnʊksForge is published to Linux-Flags and Microsoft Azure Lifecycle Manager to Technology Lifecycle automatically (see [Publishing](#publishing)).
 
@@ -115,4 +115,4 @@ Code is under the [MIT License](LICENSES/MIT.txt). Guides are under [CC BY-NC 4.
 
 ---
 
-© Workstation360 (WS360) · [LabTime](https://labtime.workstation360.net/) · [Linux-Flags](https://ws360.github.io/Linux-Flags/) · [Technology Lifecycle](https://ws360.github.io/Technology-Lifecycle/)
+© Workstation360 (WS360) · [LabTime](https://labtime.workstation360.net/) · [Linux-Flags](https://linux-flags.workstation360.net/) · [Technology Lifecycle](https://technology-lifecycle.workstation360.net/)
