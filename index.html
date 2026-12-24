@@ -538,6 +538,8 @@ function guides() {
   });
   return out;
 }
+// Apps are the pages with an embedded tool (front matter: embed). Each belongs to a guide, so it is counted there too.
+const appPages = () => docs.filter(d => d.embed);
 const byUpdated = (a, b) => (b.updated || '').localeCompare(a.updated || '');
 
 function go(h) { if (location.hash.slice(1) === h) route(); else location.hash = h; }
@@ -712,6 +714,7 @@ function renderWelcome() {
   const docs = guides();
   document.title = 'Welcome · LabTime Docs';
   const cs = cats(), latest = [...docs].sort(byUpdated), last = latest[0];
+  const apps = appPages(), appsHome = apps.length ? overviewOf(apps[0].section) : null;
   const ready = loaded && !loadErr;
   const stat = (n, label, attrs) => `<a ${attrs}><b>${ready ? n : '—'}</b><span>${label}</span></a>`;
   const pl = (n, one, many) => n === 1 ? one : many;
@@ -758,7 +761,7 @@ function renderWelcome() {
         </div>
         ${card}
       </div>
-      <div class="stats">${stat(docs.length, pl(docs.length, 'guide', 'guides'), 'href="#library" title="Browse all guides"')}${stat(sections().length, pl(sections().length, 'platform', 'platforms'), 'href="#library" data-gocat="All" title="Guides grouped by platform"')}${stat(cs.length, pl(cs.length, 'category', 'categories'), 'href="#library" data-gocat="All" title="Open the library"')}
+      <div class="stats">${stat(docs.length, pl(docs.length, 'guide', 'guides'), 'href="#library" title="Browse all guides"')}${stat(apps.length, pl(apps.length, 'app', 'apps'), `href="#${appsHome ? 'doc-' + esc(appsHome.id) : 'library'}" title="Browse the apps"`)}${stat(sections().length, pl(sections().length, 'platform', 'platforms'), 'href="#library" data-gocat="All" title="Guides grouped by platform"')}${stat(cs.length, pl(cs.length, 'category', 'categories'), 'href="#library" data-gocat="All" title="Open the library"')}
         <div class="when"><b>${ready && last ? esc(fmt(last.updated)) : '—'}</b><span>last updated</span></div></div>
     </div></section>
 
