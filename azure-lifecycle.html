@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Azure Lifecycle Manager</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%2300463c%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e6f5c8%22%20stroke-width%3D%223.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M27%2046H18a10%2010%200%200%201-1.5-19.9A15%2015%200%200%201%2045%2022.5a10%2010%200%200%201%207%204%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2241%22%20r%3D%2211.5%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M42%2034v7l5%203%22%20fill%3D%22none%22%20stroke%3D%22%23ff6f59%22%20stroke-width%3D%223.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%230078d4%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23deecf9%22%20stroke-width%3D%223.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M27%2046H18a10%2010%200%200%201-1.5-19.9A15%2015%200%200%201%2045%2022.5a10%2010%200%200%201%207%204%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2241%22%20r%3D%2211.5%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M42%2034v7l5%203%22%20fill%3D%22none%22%20stroke%3D%22%23ff6f59%22%20stroke-width%3D%223.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* Shares FlagForge's look: deep green field, lime-white ink, coral for trouble.
-   Laptop: green panel left (sticky), service list right. Phone: panel, then list. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1613);--ink:light-dark(#0f1a17,#e8f0ec);--mut:light-dark(#4a5a55,#a3b6ae);--line:light-dark(#dde5e1,#23332e);--soft:light-dark(#f3f7f5,#12211d);--sel:light-dark(#e6f5c8,#173a2f);--selb:light-dark(#00463c,#8fd3b4);--g:light-dark(#00463c,#003a32);--deep:light-dark(#00332c,#00241f);--lime:#e6f5c8;--coral:#ff6f59;--amber:#ffc857;--pale:#cfe3da;--bad:light-dark(#b3261e,#ff9d8d);--soon:light-dark(#8a5300,#ffc857);--ok:light-dark(#00664f,#8fd3b4);--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+/* FlagForge's layout in Microsoft blue: #0078d4 accent on a deeper #005a9e field, amber and coral for trouble.
+   Laptop: blue panel left (sticky), service list right. Phone: panel, then list. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b121b);--ink:light-dark(#0f1824,#e8eef5);--mut:light-dark(#48566a,#a3b3c4);--line:light-dark(#dce4ec,#22303f);--soft:light-dark(#f3f7fb,#111d2a);--sel:light-dark(#deecf9,#123a5c);--selb:light-dark(#0078d4,#6cb8f6);--g:light-dark(#005a9e,#004578);--deep:light-dark(#003e70,#002b4e);--ice:#deecf9;--coral:#ff6f59;--amber:#ffc857;--pale:#cfe3f5;--bad:light-dark(#b3261e,#ff9d8d);--soon:light-dark(#8a5300,#ffc857);--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -26,7 +26,7 @@ h1{font:700 clamp(28px,3.6vw,42px)/1.05 "Inter Tight",Inter,sans-serif;letter-sp
 .top h1{display:flex;align-items:center;gap:.32em}
 .top h1 .logo{flex:none;width:1.2em;height:1.2em;display:block}
 .top p{margin:10px 0 0;color:var(--pale);max-width:54ch}
-.top .tag{display:inline-block;margin:10px 0 0;font:500 15px var(--mono);color:var(--lime);background:rgba(255,255,255,.1);padding:3px 10px;border-radius:6px}
+.top .tag{display:inline-block;margin:10px 0 0;font:500 15px var(--mono);color:var(--ice);background:rgba(255,255,255,.1);padding:3px 10px;border-radius:6px}
 .top .tag .at{font:700 1em/1 "Inter Tight",Inter,sans-serif;color:var(--coral);margin:0 1px}
 .top.stuck{padding-top:12px;padding-bottom:10px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
 .top.stuck h1{font-size:26px}
@@ -35,10 +35,10 @@ h1{font:700 clamp(28px,3.6vw,42px)/1.05 "Inter Tight",Inter,sans-serif;letter-sp
 @media(max-width:899px){.top{position:static}}
 .ctl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
 .seg{display:inline-flex;background:rgba(255,255,255,.1);border-radius:10px;padding:4px}
-.seg button{border:0;background:none;cursor:pointer;min-height:40px;padding:0 18px;border-radius:7px;font-weight:600;font-size:15px;color:#dbeee5}
-.seg button[aria-pressed=true]{background:var(--lime);color:#00463c}
-.seg button:focus-visible,.btn:focus-visible,.tile:focus-visible,.due:focus-visible,.build a:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
-.chk{font-weight:600;font-size:15px;color:#dbeee5}
+.seg button{border:0;background:none;cursor:pointer;min-height:40px;padding:0 18px;border-radius:7px;font-weight:600;font-size:15px;color:#dcebf8}
+.seg button[aria-pressed=true]{background:var(--ice);color:#004578}
+.seg button:focus-visible,.btn:focus-visible,.tile:focus-visible,.due:focus-visible,.build a:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+.chk{font-weight:600;font-size:15px;color:#dcebf8}
 main{max-width:1760px;margin:auto;padding:24px max(3vw,16px) 96px;display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
 .build{background:var(--g);color:#fff;border-radius:14px;padding:clamp(16px,2.4vw,26px)}
 @media(min-width:900px){main{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}.build{position:sticky;top:calc(var(--hh,0px) + 16px);max-height:calc(100vh - var(--hh,0px) - 32px);overflow:auto}}
@@ -47,36 +47,36 @@ h2{font:700 20px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 10px;letter-spaci
 /* Numbers: each one is a link to its list */
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 @media(max-width:420px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.tile{display:block;background:rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;color:#fff;text-decoration:none}
-.tile:hover{background:rgba(255,255,255,.16)}
-.tile b{display:block;font:700 30px/1.1 "Inter Tight",Inter,sans-serif;color:var(--lime);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:rgba(230,245,200,.4)}
+.tile{display:block;background:rgba(0,20,45,.32);border-radius:10px;padding:12px 14px;color:#fff;text-decoration:none}
+.tile:hover{background:rgba(0,20,45,.5)}
+.tile b{display:block;font:700 30px/1.1 "Inter Tight",Inter,sans-serif;color:var(--ice);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:rgba(222,236,249,.4)}
 .tile:hover b{text-decoration-color:currentColor}
 .tile span{display:block;margin-top:6px;font-size:14px;color:var(--pale)}
 .tile.dep b,.tile.crit b{color:var(--amber)}.tile.eol b{color:#ff9d8d}
-.tile[aria-current=true]{background:var(--lime);color:#00463c}
-.tile[aria-current=true] b,.tile[aria-current=true] span{color:#00463c;text-decoration-color:#00463c}
+.tile[aria-current=true]{background:var(--ice);color:#004578}
+.tile[aria-current=true] b,.tile[aria-current=true] span{color:#004578;text-decoration-color:#004578}
 .card{background:var(--deep);border-radius:10px;padding:18px}
 .card h3{font:600 clamp(18px,1.8vw,22px)/1.3 "Inter Tight",Inter,sans-serif;margin:0;color:#fff;overflow-wrap:anywhere}
 .card .sub{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:8px 0 0;font-size:14px;color:var(--pale)}
-.card .desc{margin:12px 0 0;color:#e2efe9;font-size:15px}
-.left{font:600 clamp(17px,1.8vw,21px)/1.4 var(--mono);color:var(--lime);margin:12px 0 0}
+.card .desc{margin:12px 0 0;color:#e3eef8;font-size:15px}
+.left{font:600 clamp(17px,1.8vw,21px)/1.4 var(--mono);color:var(--ice);margin:12px 0 0}
 .left.bad{color:#ff9d8d}.left.soon{color:var(--amber)}
 .bd{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);border-top:1px solid rgba(255,255,255,.15);margin-top:14px;font-size:15px}
 .bd dt,.bd dd{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.15);margin:0}
 .bd dt{color:var(--pale);padding-right:12px}
 .bd dd{color:#fff;overflow-wrap:anywhere}
-.card ol{margin:14px 0 0;padding-left:1.3em;font-size:15px;color:#e2efe9}
+.card ol{margin:14px 0 0;padding-left:1.3em;font-size:15px;color:#e3eef8}
 .card li{padding:2px 0}
 .bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;margin-top:16px}
 .cap{font-size:13px;color:var(--pale);margin:0}
-.btn{display:inline-flex;align-items:center;border:0;cursor:pointer;min-height:40px;padding:0 18px;border-radius:8px;background:var(--lime);color:#00463c;font-weight:600;font-size:15px;text-decoration:none}
+.btn{display:inline-flex;align-items:center;border:0;cursor:pointer;min-height:40px;padding:0 18px;border-radius:8px;background:var(--ice);color:#004578;font-weight:600;font-size:15px;text-decoration:none}
 .btn:hover{background:#fff}
-.st{display:inline-block;font-size:13px;font-weight:600;line-height:1.5;padding:1px 10px;border-radius:99px;white-space:nowrap;background:var(--pale);color:#00463c}
+.st{display:inline-block;font-size:13px;font-weight:600;line-height:1.5;padding:1px 10px;border-radius:99px;white-space:nowrap;background:var(--pale);color:#004578}
 .st.pre{background:#d9ccff;color:#2b1a66}.st.dep{background:var(--amber);color:#3a2600}.st.eol{background:var(--coral);color:#2a0b05}
 .due{display:grid;grid-template-columns:7.2em minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;width:100%;padding:9px 0;border:0;border-top:1px solid rgba(255,255,255,.15);background:none;color:#fff;text-align:start;cursor:pointer;font-size:15px}
 .due:hover{background:rgba(255,255,255,.06)}
 .due time{font:500 13.5px var(--mono);color:var(--pale)}
-.due em{font:600 13.5px var(--mono);font-style:normal;color:var(--lime)}
+.due em{font:600 13.5px var(--mono);font-style:normal;color:var(--ice)}
 .due em.soon{color:var(--amber)}
 .risk{display:grid;grid-template-columns:5em minmax(0,1fr) 2.6em;gap:8px 12px;align-items:center;font-size:15px}
 .risk i{height:10px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
@@ -121,7 +121,7 @@ h2{font:700 20px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 10px;letter-spaci
 </head>
 <body>
 <header class="top"><div class="in">
-  <div><h1><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="14.5" fill="#00463c" stroke="#e6f5c8" stroke-opacity=".28" stroke-width="2"/><g fill="none" stroke="#e6f5c8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M27 46H18a10 10 0 0 1-1.5-19.9A15 15 0 0 1 45 22.5a10 10 0 0 1 7 4"/><circle cx="42" cy="41" r="11.5"/></g><path d="M42 34v7l5 3" fill="none" stroke="#ff6f59" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Azure Lifecycle Manager</h1><div class="tag">azure<span class="at">@</span>Lifecycle:~#</div><p>Which Azure services are current, which are retiring, when support ends and what to move to.</p></div>
+  <div><h1><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="14.5" fill="#0078d4" stroke="#deecf9" stroke-opacity=".28" stroke-width="2"/><g fill="none" stroke="#deecf9" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M27 46H18a10 10 0 0 1-1.5-19.9A15 15 0 0 1 45 22.5a10 10 0 0 1 7 4"/><circle cx="42" cy="41" r="11.5"/></g><path d="M42 34v7l5 3" fill="none" stroke="#ff6f59" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Azure Lifecycle Manager</h1><div class="tag">azure<span class="at">@</span>Lifecycle:~#</div><p>Which Azure services are current, which are retiring, when support ends and what to move to.</p></div>
   <div class="ctl">
     <div class="seg" role="group" aria-label="View"><button data-view="list">All services</button><button data-view="dates">By end date</button></div>
     <div class="chk" id="chk"></div>
@@ -187,7 +187,7 @@ function due(){
   $("due").innerHTML=next.slice(0,6).map(s=>`<button class="due" data-pick="${esc(s.name)}"><time datetime="${s.eolDate}">${fmt(s.eolDate)}</time><span>${esc(s.name)}</span><em class="${tone(s)}">${num(s.days)} days</em></button>`).join("")||'<p class="cap">Nothing in the list has a future end date.</p>';
 }
 function risk(){
-  const C=["#ff6f59","#ffc857","#e6f5c8","#8fd3b4"];
+  const C=["#ff6f59","#ffc857","#deecf9","#8ec8f6"];
   $("risk").innerHTML=RISKS.map((r,i)=>{const n=S.filter(s=>s.risk===i).length;return`<span>${r}</span><i style="--w:${n/S.length*100}%;--c:${C[i]}"></i><b>${n}</b>`}).join("");
 }
 function filtered(){
