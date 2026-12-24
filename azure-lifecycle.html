@@ -113,9 +113,31 @@ h2{font:700 20px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 10px;letter-spaci
 .end.bad{color:var(--bad)}.end.soon{color:var(--soon)}
 .rt{text-align:right}
 @media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.rt,.end{text-align:start}}
-/* Timeline: full width, with the numbers in one strip above it */
-@media(min-width:900px){main.tl{grid-template-columns:minmax(0,1fr)}main.tl .build{position:static;max-height:none;overflow:visible}main.tl .tiles{grid-template-columns:repeat(6,minmax(0,1fr))}}
-main.tl .build .sec{display:none}
+/* Dashboard and Timeline: full width, with the numbers in one strip on top */
+@media(min-width:900px){main.full{grid-template-columns:minmax(0,1fr)}main.full .build{position:static;max-height:none;overflow:visible}main.full .tiles{grid-template-columns:repeat(6,minmax(0,1fr))}}
+main.full .build .sec{display:none}
+#dash{display:grid;gap:24px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.box{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.box h2{margin:0;padding:14px 18px;border-bottom:1px solid var(--line);font-size:18px}
+.box.w{grid-column:1/-1}
+.box button:focus-visible,.box a:focus-visible{outline:2px solid var(--selb);outline-offset:-2px}
+.dl{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:2px 18px;align-items:center;width:100%;padding:11px 18px;border:0;border-top:1px solid var(--line);background:none;color:inherit;text-align:start;cursor:pointer}
+.dl:first-child{border-top:0}
+.dl:hover{background:var(--soft)}
+.dl time{font:500 13.5px var(--mono);color:var(--mut)}
+.dl b{display:block;font-weight:600}
+.dl small{font-size:14px;color:var(--mut)}
+.dl em{font:600 14px var(--mono);white-space:nowrap;color:var(--mut)}
+.dl em.soon{color:var(--soon)}
+.bars{padding:10px 8px}
+.bl{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.4em;gap:12px;align-items:center;width:100%;min-height:34px;padding:4px 10px;border:0;border-radius:8px;background:none;color:inherit;text-align:start;text-decoration:none;font-size:15px;cursor:pointer}
+.bl:hover{background:var(--soft)}
+.bl i{height:10px;border-radius:99px;background:light-dark(#e6ecf2,#22303f);overflow:hidden}
+.bl i::before{content:"";display:block;height:100%;width:var(--w);background:var(--c,var(--selb));border-radius:99px}
+.bl b{text-align:right;font-weight:600;color:var(--selb);text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
+.box .cap{margin:0;padding:12px 18px;border-top:1px solid var(--line);color:var(--mut)}
+@media(max-width:899px){#dash{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.dl{grid-template-columns:minmax(0,1fr) auto}.dl time{grid-column:1/-1}.seg button{padding:0 11px;font-size:14px}}
 /* One bordered card: title and key, a shaded band of years, then a row per service. No grid lines. */
 #axis{background:var(--bg);border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;overflow:hidden}
 main.tl .phead{padding-bottom:0}
@@ -161,7 +183,7 @@ i.on{background:linear-gradient(90deg,light-dark(#0078d4,#4da6ff),transparent);o
 <header class="top"><div class="in">
   <div><h1><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="14.5" fill="#0078d4" stroke="#deecf9" stroke-opacity=".28" stroke-width="2"/><g fill="none" stroke="#deecf9" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M27 46H18a10 10 0 0 1-1.5-19.9A15 15 0 0 1 45 22.5a10 10 0 0 1 7 4"/><circle cx="42" cy="41" r="11.5"/></g><path d="M42 34v7l5 3" fill="none" stroke="#ff6f59" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Azure Lifecycle Manager</h1><div class="tag">azure<span class="at">@</span>Lifecycle:~#</div><p>Which Azure services are current, which are retiring, when support ends and what to move to.</p></div>
   <div class="ctl">
-    <div class="seg" role="group" aria-label="View"><button data-view="list">All services</button><button data-view="dates">By end date</button><button data-view="timeline">Timeline</button></div>
+    <div class="seg" role="group" aria-label="View"><button data-view="dashboard">Dashboard</button><button data-view="list">All services</button><button data-view="dates">By end date</button><button data-view="timeline">Timeline</button></div>
     <div class="chk" id="chk"></div>
   </div>
 </div></header>
@@ -171,6 +193,11 @@ i.on{background:linear-gradient(90deg,light-dark(#0078d4,#4da6ff),transparent);o
     <div class="sec" id="picked"><h2>Selected service</h2><div class="card" id="card" aria-live="polite"></div></div>
     <div class="sec"><h2>Next deadlines</h2><div id="due"></div></div>
     <div class="sec"><h2>Risk</h2><div class="risk" id="risk"></div><p class="cap">Critical: support has ended, or ends within a year. High: retiring later, or no end date given. Medium: still supported, but a replacement is listed.</p></div>
+  </section>
+  <section id="dash" aria-label="Dashboard" hidden>
+    <div class="box w"><h2>Next deadlines</h2><div id="d-due"></div></div>
+    <div class="box"><h2>Services by Category</h2><div class="bars" id="d-cat"></div></div>
+    <div class="box"><h2>Risk Distribution</h2><div class="bars" id="d-risk"></div><p class="cap">Critical: support has ended, or ends within a year. High: retiring later, or no end date given. Medium: still supported, but a replacement is listed. Low: everything else.</p></div>
   </section>
   <section class="pick" id="pick" aria-label="Services">
     <div class="phead" id="phead">
@@ -202,20 +229,22 @@ const S=D.services.map(s=>{
 });
 const LABEL={GA:"Generally available",Preview:"Preview",Deprecated:"Retiring","End of Life":"Support ended"};
 const CLS={GA:"",Preview:"pre",Deprecated:"dep","End of Life":"eol"};
-const SHOW={all:["All services",()=>true],ga:["Generally available",s=>s.status==="GA"],preview:["In preview",s=>s.status==="Preview"],deprecated:["Retiring",s=>s.status==="Deprecated"],eol:["Support ended",s=>s.status==="End of Life"],critical:["Critical risk",s=>s.risk===0]};
+const SHOW={all:["All services",()=>true],ga:["Generally available",s=>s.status==="GA"],preview:["In preview",s=>s.status==="Preview"],deprecated:["Retiring",s=>s.status==="Deprecated"],eol:["Support ended",s=>s.status==="End of Life"],critical:["Critical risk",s=>s.risk===0],high:["High risk",s=>s.risk===1],medium:["Medium risk",s=>s.risk===2],low:["Low risk",s=>s.risk===3]};
+const TILES=["all","ga","preview","deprecated","eol","critical"];
 const TILE={deprecated:"dep",eol:"eol",critical:"crit"};
 const next=S.filter(s=>s.days!==null&&s.days>=0).sort((a,b)=>a.days-b.days);
-let show="all",cat="All",view="list",sel=(next[0]||S[0]).name;
+let show="all",cat="All",view="dashboard",sel=(next[0]||S[0]).name;
 
 const badge=s=>`<span class="st ${CLS[s.status]}">${LABEL[s.status]}</span>`;
 const tone=s=>s.status==="End of Life"?"bad":s.days!==null&&s.days<365?"soon":"";
 const left=s=>s.days===null?(s.status==="Deprecated"?"No end date given":s.status==="End of Life"?"Support ended":"No end date"):s.days<0?"Ended "+num(-s.days)+(s.days===-1?" day":" days")+" ago":s.days===0?"Ends today":num(s.days)+(s.days===1?" day":" days")+" left";
 
-const VIEWS=["list","dates","timeline"];
-/* Addresses: "#eol" is a list, "#timeline" a view, "#timeline/eol" both. */
-const addr=(v,k)=>"#"+(v==="list"?k:k==="all"?v:v+"/"+k);
+const VIEWS=["dashboard","list","dates","timeline"];
+/* Addresses: "#eol" is a list, "#timeline" a view, "#timeline/eol" both. The page opens on the dashboard,
+   whose numbers lead to the list. */
+const addr=(v,k)=>"#"+(v==="list"||v==="dashboard"?k:k==="all"?v:v+"/"+k);
 function tiles(){
-  $("tiles").innerHTML=Object.entries(SHOW).map(([k,[label,f]])=>`<a class="tile ${TILE[k]||""}" href="${addr(view,k)}"${k===show?' aria-current="true"':""}><b>${S.filter(f).length}</b><span>${label}</span></a>`).join("");
+  $("tiles").innerHTML=TILES.map(k=>[k,SHOW[k]]).map(([k,[label,f]])=>`<a class="tile ${TILE[k]||""}" href="${addr(view,k)}"${k===show&&view!=="dashboard"?' aria-current="true"':""}><b>${S.filter(f).length}</b><span>${label}</span></a>`).join("");
 }
 function card(){$("card").innerHTML=cardHTML()}
 function cardHTML(){
@@ -232,6 +261,19 @@ function due(){
 function risk(){
   const C=["#ff6f59","#ffc857","#deecf9","#8ec8f6"];
   $("risk").innerHTML=RISKS.map((r,i)=>{const n=S.filter(s=>s.risk===i).length;return`<span>${r}</span><i style="--w:${n/S.length*100}%;--c:${C[i]}"></i><b>${n}</b>`}).join("");
+}
+const DOT=["light-dark(#dc2626,#ff7b72)","light-dark(#ea580c,#ff9a5c)","light-dark(#d99a00,#ffc857)","light-dark(#16a34a,#5fd38a)"];
+function dash(){
+  $("d-due").innerHTML=next.slice(0,6).map(s=>`<button class="dl" data-open="${esc(s.name)}"><time datetime="${s.eolDate}">${fmt(s.eolDate)}</time><span><b>${esc(s.name)}</b><small>${s.replacement?"Move to "+esc(s.replacement):esc(s.category)}</small></span><em class="${tone(s)}">${left(s)}</em></button>`).join("")||'<p class="cap">Nothing in the list has a future end date.</p>';
+  const n={};S.forEach(s=>n[s.category]=(n[s.category]||0)+1);
+  const C=Object.entries(n).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])),max=C[0][1];
+  $("d-cat").innerHTML=C.map(([c,k])=>`<button class="bl" data-gocat="${esc(c)}" title="Show ${esc(c)} services"><span>${esc(c)}</span><i style="--w:${k/max*100}%"></i><b>${k}</b></button>`).join("");
+  $("d-risk").innerHTML=RISKS.map((r,i)=>{const k=S.filter(s=>s.risk===i).length;return`<a class="bl" href="#${r.toLowerCase()}" title="Show ${r.toLowerCase()} risk services"><span>${r}</span><i style="--w:${k/S.length*100}%;--c:${DOT[i]}"></i><b>${k}</b></a>`}).join("");
+}
+/* From the dashboard to the full list, already filtered or with a service open. */
+function goList(c,name){
+  history.pushState(null,"","#all");view="list";show="all";cat=c;$("q").value="";all();
+  if(name){pick(name);if(wide())scrollTo(0,0)}else toList();
 }
 function filtered(){
   const q=$("q").value.trim().toLowerCase(),end=s=>s.eolDate||"9999",name=(a,b)=>a.name.localeCompare(b.name);
@@ -300,6 +342,9 @@ function all(){
   document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));
   $("sort").hidden=view==="dates";
   $("main").classList.toggle("tl",view==="timeline");
+  $("main").classList.toggle("full",view==="timeline"||view==="dashboard");
+  $("dash").hidden=view!=="dashboard";$("pick").hidden=view==="dashboard";
+  dispatchEvent(new Event("sectionschange"));   /* LabTime's "On this page" menu listens for this */
   $("axis").hidden=view!=="timeline";
 }
 const wide=()=>matchMedia("(min-width:900px)").matches;
@@ -313,9 +358,10 @@ function pick(name){
 function toList(){const y=$("pick").getBoundingClientRect().top+scrollY-hh();if(wide()?scrollY>y:true)scrollTo({top:Math.max(0,y),behavior:wide()?"auto":calm})}
 /* Each number links to an address (#eol), so Back and bookmarks work. */
 function route(jump){
-  const [a,b]=location.hash.slice(1).split("/"),v=VIEWS.includes(a)?a:"list",k=Object.hasOwn(SHOW,b??a)?b??a:"all";
+  const [a,b]=location.hash.slice(1).split("/"),v=VIEWS.includes(a)?a:SHOW[a]?"list":"dashboard",k=Object.hasOwn(SHOW,b??a)?b??a:"all";
   if(jump&&k!==show){cat="All";$("q").value=""}   /* a number clears the filters; changing view keeps them */
-  view=v;show=k;all();if(jump)toList();
+  view=v;show=k;all();
+  if(jump)view==="dashboard"?scrollTo(0,0):toList();
 }
 addEventListener("hashchange",()=>route(true));
 $("tiles").addEventListener("click",e=>{const a=e.target.closest("a");if(a&&a.hash===location.hash&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();route(true)}});
@@ -329,9 +375,11 @@ function csv(){
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;const d=b.dataset;
   if(d.pick)pick(d.pick);
-  else if(d.view){const h=addr(d.view,show);if(location.hash!==h)location.hash=h;route(true)}
+  else if(d.view){const h=d.view==="dashboard"?"#dashboard":addr(d.view,show);if(location.hash!==h)location.hash=h;route(true)}
   else if(d.tl)openRow(b)
   else if(d.cat){cat=d.cat;all();toList()}
+  else if(d.open)goList("All",d.open);
+  else if(d.gocat)goList(d.gocat);
   else if("back" in d)toList();
   else if("csv" in d)csv();
   else if("clear" in d){cat="All";$("q").value="";if(show!=="all")location.hash=addr(view,"all");else all()}
@@ -340,7 +388,7 @@ $("q").addEventListener("input",()=>{cats();list()});
 $("sort").addEventListener("change",list);
 
 $("chk").textContent="Checked with Microsoft "+fmt(D.lastChecked);
-card();due();risk();route(false);
+card();due();risk();dash();route(false);
 
 /* The banner shrinks as you scroll, and search stays under it (same as FlagForge). Shrinking it moves the page up by
    about 130px, so it starts well past that point. On small screens the banner simply scrolls away. */

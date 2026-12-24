@@ -939,17 +939,21 @@ function renderDoc(id) {
   toc.querySelectorAll('ol button').forEach((b, i) => { b.textContent = hs[i].textContent; });
   toc.parentElement.hidden = hs.length < 1;
   embedItems = [];
-  app.querySelectorAll('.embed iframe').forEach(f => f.addEventListener('load', () => { syncEmbedTheme(); embedToc(f); }));
+  app.querySelectorAll('.embed iframe').forEach(f => f.addEventListener('load', () => { syncEmbedTheme(); embedToc(f); try { f.contentWindow.addEventListener('sectionschange', () => embedToc(f)); } catch (e) {} }));
   spy();
   alignOvArt();
 }
 
 // "On this page" for an embedded tool: one entry per <h2> inside the tool, scrolling the tool itself.
-let embedItems = [];
+// A tool with tabs fires `sectionschange` on its window when its visible sections change; the menu is rebuilt then.
+let embedItems = [], embedOff = null;
 function embedToc(f) {
   let doc; try { doc = f.contentDocument; } catch (e) { return; }
   if (!doc || !doc.body) return;
-  embedItems = [...doc.querySelectorAll('main h2')].map(h => ({ el: h, label: ((h.firstChild && h.firstChild.nodeType === 3 ? h.firstChild.textContent : h.textContent) || '').trim() })).filter(x => x.label);
+  if (embedOff) embedOff.abort();
+  embedOff = new AbortController();
+  app.querySelectorAll('.toc [data-fto]').forEach(b => b.parentElement.remove());
+  embedItems = [...doc.querySelectorAll('main h2')].filter(h => h.getClientRects().length).map(h => ({ el: h, label: ((h.firstChild && h.firstChild.nodeType === 3 ? h.firstChild.textContent : h.textContent) || '').trim() })).filter(x => x.label);
   const toc = app.querySelector('.toc'); if (!toc || !embedItems.length) return;
   const ol = toc.querySelector('ol');
   embedItems.forEach((x, i) => { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.dataset.fto = i; b.textContent = x.label; li.appendChild(b); ol.appendChild(li); });
@@ -963,7 +967,7 @@ function embedToc(f) {
   };
   let fr = 0; const onScroll = () => { if (!fr) fr = requestAnimationFrame(() => { fr = 0; mark(); }); };
   // The tool's own scrolling panels (e.g. FlagForge's command panel on wide screens) count too.
-  [win, ...doc.querySelectorAll('main > *')].forEach(t => t.addEventListener('scroll', onScroll, {passive: true}));
+  [win, ...doc.querySelectorAll('main > *')].forEach(t => t.addEventListener('scroll', onScroll, {passive: true, signal: embedOff.signal}));
   mark();
 }
 
