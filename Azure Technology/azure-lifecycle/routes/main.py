@@ -7,15 +7,16 @@ from flask import Blueprint, jsonify, render_template, Response
 from models import SERVICES
 
 main_bp = Blueprint("main", __name__)
-TODAY = date.today()
 
 
 def _enrich(service_dict: dict) -> dict:
-    """Add computed fields: daysUntilEol, risk, riskOrder."""
+    """Add computed fields: daysUntilEol, risk, riskOrder. Marks a service End of Life once its date passes."""
     eol = service_dict.get("eolDate")
     if eol:
         eol_date = date.fromisoformat(eol)
-        service_dict["daysUntilEol"] = (eol_date - TODAY).days
+        service_dict["daysUntilEol"] = (eol_date - date.today()).days
+        if service_dict["daysUntilEol"] < 0:
+            service_dict["status"] = "End of Life"
     else:
         service_dict["daysUntilEol"] = None
 
@@ -60,7 +61,7 @@ def api_export():
     writer.writerow([
         "Service Name", "Description", "Category", "Status",
         "GA Date", "End of Support", "Days to EOL",
-        "Risk Level", "Replacement",
+        "Risk Level", "Replacement", "Source", "Checked On",
     ])
     for s in services:
         writer.writerow([
@@ -68,6 +69,7 @@ def api_export():
             s["gaDate"] or "", s["eolDate"] or "",
             s["daysUntilEol"] if s["daysUntilEol"] is not None else "",
             s["risk"], s["replacement"] or "",
+            s["sourceUrl"] or "", s["checkedOn"] or "",
         ])
     return Response(
         output.getvalue(),

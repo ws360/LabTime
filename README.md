@@ -2,7 +2,7 @@
 
 A small Flask web app that tracks Azure services through their lifecycle: which are generally available, deprecated or at end of life, when support ends, and what to move to.
 
-> **Check dates with Microsoft before acting on them.** The service list is entered by hand in `models/services.py`. It does not update itself from Azure.
+> **Check dates with Microsoft before acting on them.** The service list is entered by hand in `models/services.py`. It does not update itself from Azure. Every deprecated and end-of-life entry was checked on December 23, 2026, mostly against Microsoft pages. Most services listed as generally available, and all preview and launch dates, have **not** been checked.
 
 ## What it does
 
@@ -44,15 +44,23 @@ cd "$HOME\Documents\GitHub\azure-lifecycle\Azure Technology\azure-lifecycle"
 | Medium | Generally available, but a replacement is listed |
 | Low | Everything else |
 
-Days remaining are counted from the date the app was started, so restart it to refresh them.
+Days remaining are counted from today each time the page loads.
 
 ## Update the service list
 
 Edit `Azure Technology/azure-lifecycle/models/services.py`, then restart the app. Each service has a name, category, description, status, dates, replacement, migration notes and steps. Dates use `YYYY-MM-DD`.
 
-**Status is not automatic.** When a support date passes, change that service's status to `End of Life` yourself, or it keeps showing as `Deprecated` with negative days remaining.
+When you check a date, set `source_url` to the Microsoft page and `checked_on` to the day you checked. Both appear in the service's detail panel and the CSV export.
+
+A service switches to `End of Life` on its own the day after its support date passes. Other status changes are up to you.
 
 You can also change a status in the app, but that is not saved. It resets when you reload the page.
+
+To check your edits, run this from the `azure-lifecycle` app folder:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover tests
+```
 
 ## Settings
 
@@ -77,4 +85,5 @@ All under `Azure Technology/azure-lifecycle/`:
 | `config.py` | Settings |
 | `models/services.py` | The service list |
 | `routes/main.py` | Page, `/api/services` and `/api/export` |
+| `tests/` | Checks for dates, statuses and duplicate names |
 | `templates/`, `static/` | Page layout, styles and scripts |
