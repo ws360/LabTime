@@ -7,7 +7,7 @@ category: d'Forge
 tags: [azure, lifecycle, retirement, end-of-support, migration]
 summary: Find an Azure service, see when its support ends and what to move to, step by step.
 created: 2026-12-24T06:00:00Z
-updated: 2026-12-24T06:00:00Z
+updated: 2026-12-24T06:30:00Z
 ---
 
 ## 1. Start with a number
@@ -25,6 +25,8 @@ Click any service. **Selected service** shows its status, days left, replacement
 ## 4. Plan by date
 
 Switch to **By end date** at the top to group services by the year their support ends. Services that have already ended come last. **Next deadlines** shows the six closest dates.
+
+Switch to **Timeline** to see each service as a bar across the years: preview, available, retiring and the day support ends. The line marks today. Click a service for its details. Services with no dates on record aren't shown.
 
 ## 5. Export the list
 
