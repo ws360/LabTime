@@ -3,7 +3,7 @@ name: Check Microsoft for Azure updates
 # Keeps Microsoft Azure Lifecycle Manager current: reads Microsoft's Azure Updates feed,
 # updates azure-lifecycle/services.json and azure-lifecycle.html on main, and
 # republishes the site. It also starts sync-lifecycle.yml, which copies the app to
-# ws360/LifeCycle. This workflow itself needs no secret.
+# ws360/Technology-Lifecycle. This workflow itself needs no secret.
 
 on:
   schedule:
