@@ -100,7 +100,7 @@ def parse(path: Path) -> dict:
 
 
 README = ROOT / "README.md"
-SITE_URL = "https://ws360.github.io/LabTime/"
+SITE_URL = "https://labtime.workstation360.net/"
 START, END = "<!-- guides:start -->", "<!-- guides:end -->"
 
 

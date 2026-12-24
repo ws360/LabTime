@@ -10,9 +10,9 @@
 
 Runbooks and fixes from an EVE-NG Pro home lab: what broke, why, and the exact commands that fixed it. Every guide is tested on real hardware, with the error messages written out so you can search for them.
 
-**[Browse the guides on the site](https://ws360.github.io/LabTime/)** · [Add a guide](#add-a-guide)
+**[Browse the guides on the site](https://labtime.workstation360.net/)** · [Add a guide](#add-a-guide)
 
-**A Workstation360 project** · [LabTime](https://ws360.github.io/LabTime/) · [Linux-Flags](https://ws360.github.io/Linux-Flags/) · [Technology Lifecycle](https://ws360.github.io/Technology-Lifecycle/)
+**A Workstation360 project** · [LabTime](https://labtime.workstation360.net/) · [Linux-Flags](https://ws360.github.io/Linux-Flags/) · [Technology Lifecycle](https://ws360.github.io/Technology-Lifecycle/)
 
 ## The Workstation360 family
 
@@ -20,7 +20,7 @@ LabTime, Linux-Flags and Technology Lifecycle are all built and maintained by **
 
 | Project | What it is | Site | Repo |
 |---|---|---|---|
-| **LabTime** | Workstation360's lab documentation hub: hands-on Linux and cloud lab guides (lɪnʊksCave, cloudCave), with lɪnʊksForge and Microsoft Azure Lifecycle Manager built in. | [ws360.github.io/LabTime](https://ws360.github.io/LabTime/) | [ws360/LabTime](https://github.com/ws360/LabTime) |
+| **LabTime** | Workstation360's lab documentation hub: hands-on Linux and cloud lab guides (lɪnʊksCave, cloudCave), with lɪnʊksForge and Microsoft Azure Lifecycle Manager built in. | [labtime.workstation360.net](https://labtime.workstation360.net/) | [ws360/LabTime](https://github.com/ws360/LabTime) |
 | **Linux-Flags** | lɪnʊksForge on its own: the rsync, tar, cp & scp command builder as a standalone app. | [ws360.github.io/Linux-Flags](https://ws360.github.io/Linux-Flags/) | [ws360/Linux-Flags](https://github.com/ws360/Linux-Flags) |
 | **Technology Lifecycle** | Microsoft Azure Lifecycle Manager on its own: which Azure services are retiring, when support ends and what to move to. | [ws360.github.io/Technology-Lifecycle](https://ws360.github.io/Technology-Lifecycle/) | [ws360/Technology-Lifecycle](https://github.com/ws360/Technology-Lifecycle) |
 
@@ -31,41 +31,41 @@ Both apps are developed here in LabTime. lɪnʊksForge is published to Linux-Fla
 <!-- guides:start -->
 ### CloudCave
 
-[Overview](content/cloudcave-overview.md) · [Read on the site](https://ws360.github.io/LabTime/#doc-cloudcave-overview)
+[Overview](content/cloudcave-overview.md) · [Read on the site](https://labtime.workstation360.net/#doc-cloudcave-overview)
 
 **CloudCave**
 
-- [LocalStack for Azure on EVE-NG Pro](content/azure-localstack-eve-ng.md) — Drive a LocalStack for Azure node in EVE-NG Pro with the Azure CLI from Windows, WSL and lab nodes: lab DNS, lstk setup, and storage with Docker-in-Docker. · [Read on the site](https://ws360.github.io/LabTime/#doc-azure-localstack-eve-ng)  
+- [LocalStack for Azure on EVE-NG Pro](content/azure-localstack-eve-ng.md) — Drive a LocalStack for Azure node in EVE-NG Pro with the Azure CLI from Windows, WSL and lab nodes: lab DNS, lstk setup, and storage with Docker-in-Docker. · [Read on the site](https://labtime.workstation360.net/#doc-azure-localstack-eve-ng)  
   `localstack` `azure` `az-cli` `lstk` `dnsmasq` `docker` `sysbox` `eve-ng-pro`
 
 ### d'Forge
 
-[Overview](content/dforge-overview.md) · [Read on the site](https://ws360.github.io/LabTime/#doc-dforge-overview)
+[Overview](content/dforge-overview.md) · [Read on the site](https://labtime.workstation360.net/#doc-dforge-overview)
 
 **d'Forge**
 
-- [Microsoft Azure Lifecycle Manager: service status and retirement dates](content/azure-lifecycle-overview.md) — What Microsoft Azure Lifecycle Manager is: a searchable list of Azure services showing which are current, which are retiring and what to move to. · [Read on the site](https://ws360.github.io/LabTime/#doc-azure-lifecycle)  
+- [Microsoft Azure Lifecycle Manager: service status and retirement dates](content/azure-lifecycle-overview.md) — What Microsoft Azure Lifecycle Manager is: a searchable list of Azure services showing which are current, which are retiring and what to move to. · [Read on the site](https://labtime.workstation360.net/#doc-azure-lifecycle)  
   `azure` `lifecycle` `retirement` `end-of-support` `migration`
-  - [Overview](content/azure-lifecycle-overview.md) · [Read on the site](https://ws360.github.io/LabTime/#doc-azure-lifecycle-overview)
-  - [How to use it](content/azure-lifecycle-how-to-use.md) · [Read on the site](https://ws360.github.io/LabTime/#doc-azure-lifecycle-how-to-use)
-  - [Interactive app](content/azure-lifecycle-app.md) · [Read on the site](https://ws360.github.io/LabTime/#doc-azure-lifecycle-app)
-- [Linux-Flags: rsync, tar, cp & scp command builder](content/flagforge-overview.md) — What lɪnʊksForge is: an rsync, tar, cp and scp command builder that explains every flag as you pick it. · [Read on the site](https://ws360.github.io/LabTime/#doc-linux-flags)  
+  - [Overview](content/azure-lifecycle-overview.md) · [Read on the site](https://labtime.workstation360.net/#doc-azure-lifecycle-overview)
+  - [How to use it](content/azure-lifecycle-how-to-use.md) · [Read on the site](https://labtime.workstation360.net/#doc-azure-lifecycle-how-to-use)
+  - [Interactive app](content/azure-lifecycle-app.md) · [Read on the site](https://labtime.workstation360.net/#doc-azure-lifecycle-app)
+- [Linux-Flags: rsync, tar, cp & scp command builder](content/flagforge-overview.md) — What lɪnʊksForge is: an rsync, tar, cp and scp command builder that explains every flag as you pick it. · [Read on the site](https://labtime.workstation360.net/#doc-linux-flags)  
   `rsync` `tar` `cp` `scp` `ssh` `backup` `restore` `cli`
-  - [Overview](content/flagforge-overview.md) · [Read on the site](https://ws360.github.io/LabTime/#doc-flagforge-overview)
-  - [How to use it](content/flagforge-how-to-use.md) · [Read on the site](https://ws360.github.io/LabTime/#doc-flagforge-how-to-use)
-  - [Interactive app](content/flagforge-app.md) · [Read on the site](https://ws360.github.io/LabTime/#doc-flagforge-app)
+  - [Overview](content/flagforge-overview.md) · [Read on the site](https://labtime.workstation360.net/#doc-flagforge-overview)
+  - [How to use it](content/flagforge-how-to-use.md) · [Read on the site](https://labtime.workstation360.net/#doc-flagforge-how-to-use)
+  - [Interactive app](content/flagforge-app.md) · [Read on the site](https://labtime.workstation360.net/#doc-flagforge-app)
 
 ### eve-ng
 
-[Overview](content/eve-ng-overview.md) · [Read on the site](https://ws360.github.io/LabTime/#doc-eve-ng-overview)
+[Overview](content/eve-ng-overview.md) · [Read on the site](https://labtime.workstation360.net/#doc-eve-ng-overview)
 
 **eve-ng**
 
-- [Lab DDI: DHCP, DNS and IP management for lab nodes (lab.internal)](content/lab-ddi-lab-internal.md) — A dnsmasq Docker node for the EVE-NG Pro lab: automatic lab.internal names for every address, DHCP with hostname registration and MAC reservations, and the ddi command. · [Read on the site](https://ws360.github.io/LabTime/#doc-lab-ddi-lab-internal)  
+- [Lab DDI: DHCP, DNS and IP management for lab nodes (lab.internal)](content/lab-ddi-lab-internal.md) — A dnsmasq Docker node for the EVE-NG Pro lab: automatic lab.internal names for every address, DHCP with hostname registration and MAC reservations, and the ddi command. · [Read on the site](https://labtime.workstation360.net/#doc-lab-ddi-lab-internal)  
   `dnsmasq` `dhcp` `dns` `ddi` `kali` `docker` `s6` `eve-ng-pro`
-- [Kali instance recovery : apt key, libc and dnsmasq fix](content/kali-instance-recovery.md) — Recover a 2020-era Kali VM on EVE-NG Pro: fix the apt signing key, a libc upgrade that broke sudo and Perl, and get dnsmasq running. · [Read on the site](https://ws360.github.io/LabTime/#doc-kali-instance-recovery)  
+- [Kali instance recovery : apt key, libc and dnsmasq fix](content/kali-instance-recovery.md) — Recover a 2020-era Kali VM on EVE-NG Pro: fix the apt signing key, a libc upgrade that broke sudo and Perl, and get dnsmasq running. · [Read on the site](https://labtime.workstation360.net/#doc-kali-instance-recovery)  
   `kali` `apt` `libc` `dnsmasq` `qemu` `eve-ng-pro`
-- [Running LocalStack on EVE-NG Pro (Docker nodes)](content/localstack-on-eve-ng-pro.md) — Fix "Failed to start node (12)" and license exit code 55 so LocalStack images run as EVE-NG Pro Docker nodes. · [Read on the site](https://ws360.github.io/LabTime/#doc-localstack-on-eve-ng-pro)  
+- [Running LocalStack on EVE-NG Pro (Docker nodes)](content/localstack-on-eve-ng-pro.md) — Fix "Failed to start node (12)" and license exit code 55 so LocalStack images run as EVE-NG Pro Docker nodes. · [Read on the site](https://labtime.workstation360.net/#doc-localstack-on-eve-ng-pro)  
   `localstack` `docker` `eve-ng-pro` `aws` `azure` `snowflake`
 <!-- guides:end -->
 
@@ -95,7 +95,7 @@ Both apps are developed here in LabTime. lɪnʊksForge is published to Linux-Fla
 
 `.github/workflows/pages.yml` runs on every push to `main`: it rebuilds `docs.json` and this README's guide list (committing them back if they changed), then deploys the site to GitHub Pages.
 
-One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**. The site publishes at `https://ws360.github.io/LabTime/`.
+One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**. The site publishes at `https://labtime.workstation360.net/`.
 
 `.github/workflows/sync-flagforge.yml` runs when `flagforge.html` or `content/flagforge-*.md` changes on `main`: it copies lɪnʊksForge to [Linux-Flags](https://github.com/ws360/Linux-Flags) (`index.html` and `docs/`). Edit lɪnʊksForge here, not in Linux-Flags. It needs the `LINUX_FLAGS_TOKEN` secret: a fine-grained token for ws360/Linux-Flags with **Contents: Read and write**.
 
@@ -115,4 +115,4 @@ Code is under the [MIT License](LICENSES/MIT.txt). Guides are under [CC BY-NC 4.
 
 ---
 
-© Workstation360 (WS360) · [LabTime](https://ws360.github.io/LabTime/) · [Linux-Flags](https://ws360.github.io/Linux-Flags/) · [Technology Lifecycle](https://ws360.github.io/Technology-Lifecycle/)
+© Workstation360 (WS360) · [LabTime](https://labtime.workstation360.net/) · [Linux-Flags](https://ws360.github.io/Linux-Flags/) · [Technology Lifecycle](https://ws360.github.io/Technology-Lifecycle/)
