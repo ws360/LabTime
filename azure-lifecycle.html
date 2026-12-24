@@ -161,6 +161,8 @@ main.tl .list{border:1px solid var(--line);border-top:0;border-radius:0 0 12px 1
 .lt::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 .lt.a{color:light-dark(#0067b8,#6cb8f6)}.lt.p{color:light-dark(#6d3fd4,#b9a3f5)}.lt.r{color:light-dark(#b84300,#ff9a5c)}.lt.e{color:light-dark(#c81e1e,#ff8a80)}
 .track{position:relative}
+.track small{display:flex;align-items:center;height:100%;padding:0 14px;font-size:13.5px;color:var(--mut)}
+main.tl .yr{padding:20px 18px 10px}main.tl .yr:first-child{border-top:0}main.tl .yr+.tr{border-top:1px solid var(--line)}
 .track i{position:absolute;top:50%;height:22px;margin-top:-11px;min-width:4px;border-radius:4px;display:block}
 i.pre{background:light-dark(#a476f0,#a98af0)}i.ga{background:light-dark(#0078d4,#4da6ff)}i.dep{background:#ea580c}i.end{background:#dc2626}
 i.unk{background:linear-gradient(90deg,transparent,light-dark(#0078d4,#4da6ff))}
@@ -302,11 +304,10 @@ function list(){
   let L=filtered(),html;
   if(view==="timeline")return timeline(L);
   if(view==="dates"){
-    L=L.filter(s=>s.eolDate);
-    const past=L.filter(s=>s.days<0).reverse(),years={};
-    L.filter(s=>s.days>=0).forEach(s=>(years[s.eolDate.slice(0,4)]??=[]).push(s));
+    const past=L.filter(s=>s.days!==null&&s.days<0).reverse(),years={};
+    L.filter(s=>s.days!==null&&s.days>=0).forEach(s=>(years[s.eolDate.slice(0,4)]??=[]).push(s));
     const group=(t,a)=>a.length?`<h3 class="yr">${t}<small>${a.length}</small></h3>${a.map(row).join("")}`:"";
-    html=Object.keys(years).sort().map(y=>group("Ends in "+y,years[y])).join("")+group("Already ended, latest first",past);
+    html=Object.keys(years).sort().map(y=>group("Ends in "+y,years[y])).join("")+group("Already ended, latest first",past)+group("No end date",L.filter(s=>s.days===null));   /* last, so the list always matches the number on the tile */
   }else html=L.map(row).join("");
   $("list").innerHTML=html||'<p class="none">No services match. Clear the search or choose another category.</p>';
   $("rc").textContent=(show==="all"?"":SHOW[show][0]+": ")+L.length+" of "+S.length;
@@ -331,11 +332,13 @@ function bars(s){
   if(e!==null)h+=`<i class="end" style="left:${e.toFixed(2)}%;width:${Math.min(100-e,25/N).toFixed(2)}%"></i>`;   /* three months wide, only to mark the end */
   return h+`<i class="now" style="left:${T.toFixed(2)}%"></i>`;
 }
-const when=s=>s.eolDate?(s.days<0?"Ended ":"Ends ")+fmt(s.eolDate):s.status==="Deprecated"?"Retiring, no end date given":s.gaDate?"Since "+s.gaDate.slice(0,4):"Preview since "+s.previewDate.slice(0,4);
-function timeline(all){
-  const L=all.filter(dated),miss=all.length-L.length;
-  $("list").innerHTML=(L.map(s=>`<button class="tr" data-tl="${esc(s.name)}" aria-expanded="false" title="${esc(LABEL[s.status]+". "+when(s))}" aria-label="${esc(s.name+". "+LABEL[s.status]+". "+when(s))}"><span class="tn"><span class="lt ${MARK[s.status][0]}" title="${LABEL[s.status]}">${MARK[s.status][1]}</span><span>${esc(s.name)}</span></span><span class="track" aria-hidden="true">${bars(s)}</span></button>`).join("")||'<p class="none">No services with dates match. Clear the search or choose another category.</p>')
-    +`<p class="foot">${miss?miss+(miss===1?" service has":" services have")+" no dates on record, so "+(miss===1?"it isn't":"they aren't")+" shown. ":""}Most launch and preview dates haven't been checked with Microsoft.</p>`;
+const when=s=>s.eolDate?(s.days<0?"Ended ":"Ends ")+fmt(s.eolDate):s.status==="Deprecated"?"Retiring, no end date given":s.gaDate?"Since "+s.gaDate.slice(0,4):s.previewDate?"Preview since "+s.previewDate.slice(0,4):"No dates on record";
+const trow=s=>`<button class="tr" data-tl="${esc(s.name)}" aria-expanded="false" title="${esc(LABEL[s.status]+". "+when(s))}" aria-label="${esc(s.name+". "+LABEL[s.status]+". "+when(s))}"><span class="tn"><span class="lt ${MARK[s.status][0]}" title="${LABEL[s.status]}">${MARK[s.status][1]}</span><span>${esc(s.name)}</span></span><span class="track" aria-hidden="true">${dated(s)?bars(s):"<small>"+LABEL[s.status]+"</small>"}</span></button>`;
+/* Services with no dates have no bar, so they're listed under the ones that do. */
+function timeline(L){
+  const D=L.filter(dated),U=L.filter(s=>!dated(s));
+  $("list").innerHTML=(L.length?D.map(trow).join("")+(U.length?`<h3 class="yr">No dates on record<small>${U.length}</small></h3>${U.map(trow).join("")}`:""):'<p class="none">No services match. Clear the search or choose another category.</p>')
+    +`<p class="foot">Most launch and preview dates haven't been checked with Microsoft.</p>`;
   $("rc").textContent=(show==="all"?"":SHOW[show][0]+": ")+L.length+" of "+S.length;
 }
 function openRow(b){
@@ -385,7 +388,7 @@ $("tiles").addEventListener("click",e=>{const a=e.target.closest("a");if(a&&a.ha
 
 function csv(){
   const cell=v=>{v=String(v??"");if(/^[=+\-@]/.test(v))v="'"+v;return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
-  const rows=[["Service","Category","Status","Support ends","Days left","Risk","Move to","Notes","Source","Checked on","Preview began","Launched","Retirement announced"],...(view==="dates"?filtered().filter(s=>s.eolDate):view==="timeline"?filtered().filter(dated):filtered()).map(s=>[s.name,s.category,LABEL[s.status],s.eolDate,s.days===null?"":s.days<0?"Ended":s.days,RISKS[s.risk],s.replacement,s.notes,s.sourceUrl,s.checkedOn,s.previewDate,s.gaDate,s.deprecatedDate])];
+  const rows=[["Service","Category","Status","Support ends","Days left","Risk","Move to","Notes","Source","Checked on","Preview began","Launched","Retirement announced"],...filtered().map(s=>[s.name,s.category,LABEL[s.status],s.eolDate,s.days===null?"":s.days<0?"Ended":s.days,RISKS[s.risk],s.replacement,s.notes,s.sourceUrl,s.checkedOn,s.previewDate,s.gaDate,s.deprecatedDate])];
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+rows.map(r=>r.map(cell).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));
   a.download="azure-lifecycle.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }

@@ -26,9 +26,9 @@ Click any service. **Selected service** shows its status, days left, replacement
 
 ## 4. Plan by date
 
-Switch to **By end date** at the top to group services by the year their support ends. Services that have already ended come last.
+Switch to **By end date** at the top to group services by the year their support ends. Services that have already ended come next, then services with no end date.
 
-Switch to **Timeline** to see each service as a bar across the years: preview, available, retiring and the day support ends. The line marks today. Click a service for its details. Services with no dates on record aren't shown.
+Switch to **Timeline** to see each service as a bar across the years: preview, available, retiring and the day support ends. The line marks today. Click a service for its details. Services with no dates on record are listed at the bottom, without a bar.
 
 ## 5. Export the list
 
