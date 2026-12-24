@@ -2,12 +2,12 @@
 
 A small Flask web app that tracks Azure services through their lifecycle: which are generally available, deprecated or at end of life, when support ends, and what to move to.
 
-> **Check dates with Microsoft before acting on them.** The service list is entered by hand in `models/services.py`. It does not update itself from Azure. Every deprecated and end-of-life entry was checked on December 23, 2026, mostly against Microsoft pages. Most services listed as generally available, and all preview and launch dates, have **not** been checked.
+> **Check dates with Microsoft before acting on them.** The service list is entered by hand in `models/services.py`. It does not update itself from Azure. Every deprecated and end-of-life entry, and every service added in the December 2026 expansion, was checked on December 23, 2026, mostly against Microsoft pages. Most of the original services listed as generally available, and most preview and launch dates, have **not** been checked. A blank launch date means it has not been looked up.
 
 ## What it does
 
 - **Dashboard:** totals, upcoming lifecycle events, services by category and risk distribution
-- **Service catalog:** 150 services you can search, sort and filter by category, status and risk
+- **Service catalog:** 256 services you can search, sort and filter by category, status and risk
 - **Service details:** click a row for the replacement service, migration notes and steps
 - **Timeline and alerts:** end-of-support dates in order, with the urgent ones flagged
 - **Export:** the full list as a CSV file
