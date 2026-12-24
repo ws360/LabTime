@@ -326,18 +326,21 @@ SERVICES = [
 
     Service("Azure Cache for Redis", "Database", "database",
             "Managed in-memory data store based on Redis for high-throughput, low-latency caching and messaging.",
-            "GA", "2014-05-12", None, "2013-10-01", None,
-            None, "Premium and Enterprise tiers offer clustering, persistence, and active geo-replication."),
+            "Deprecated", "2014-05-12", "2028-09-30", "2013-10-01", None,
+            "Azure Managed Redis", "Covers the Basic, Standard and Premium tiers. The Enterprise tiers retire earlier and have their own entry. New customers have been blocked since April 1, 2026.",
+            ["List caches by tier and size", "Choose a matching Azure Managed Redis size", "Migrate data and test clients", "Update connection strings before October 1, 2028"],
+            source_url="https://learn.microsoft.com/azure/azure-cache-for-redis/retirement-faq", checked_on="2026-12-23"),
 
     Service("Azure SQL Database (vCore)", "Database", "database",
             "Managed relational database with flexible vCore-based compute enabling independent scaling of compute and storage.",
             "GA", "2018-04-01", None, "2017-10-01", None,
             None, "Recommended purchasing model. Supports General Purpose, Business Critical, and Hyperscale tiers."),
 
-    Service("Azure Cosmos DB for MongoDB (vCore)", "Database", "database",
+    Service("Azure DocumentDB", "Database", "database",
             "MongoDB-compatible managed database with vCore-based provisioning for familiar MongoDB developer experience.",
             "GA", "2023-10-01", None, "2023-03-01", None,
-            None, "MongoDB-compatible with vector search support. Ideal for MongoDB migrations to Azure."),
+            None, "Microsoft renamed Azure Cosmos DB for MongoDB (vCore) to Azure DocumentDB.",
+            source_url="https://azure.microsoft.com/en-us/products/documentdb", checked_on="2026-12-23"),
 
     # ── IoT ──
     Service("Azure IoT Central", "IoT", "iot",
@@ -604,8 +607,9 @@ SERVICES = [
     # ── Networking ──
     Service("Azure Operator Nexus", "Networking", "network",
             "Hybrid cloud platform purpose-built for telecom operators to run network functions and workloads at the edge.",
-            "Preview", None, None, "2023-06-01", None,
-            None, "Preview service for telecom operators. Evaluate for 5G core workloads."),
+            "GA", None, None, "2023-06-01", None,
+            None, "Generally available since 2023.",
+            source_url="https://azure.microsoft.com/en-us/blog/?p=183540", checked_on="2026-12-23"),
 
     Service("Azure Virtual Network", "Networking", "network",
             "Foundational networking service enabling isolated cloud networks with subnets, route tables, and network security.",
@@ -729,8 +733,10 @@ SERVICES = [
 
     Service("Azure Communication Services", "Integration", "integration",
             "Cloud platform for adding voice, video, chat, SMS, and email communication capabilities to applications.",
-            "GA", "2021-03-29", None, "2020-09-22", None,
-            None, "Replacement for some Azure Media Services real-time communication scenarios."),
+            "Deprecated", "2021-03-29", "2028-09-30", "2020-09-22", "2026-09-23",
+            "Microsoft Teams integrations / partner communications providers", "Retires as a standalone offering. Some parts remain for Teams-based scenarios, with breaking changes.",
+            ["List the features you use: calling, SMS, chat, email", "Check each one in Microsoft's retirement guide", "Choose Teams integration or another provider", "Plan phone number moves early"],
+            source_url="https://learn.microsoft.com/en-us/azure/communication-services/acs-retirement-and-breaking-changes-guide", checked_on="2026-12-23"),
 
     # ── Management & Governance ──
     Service("Azure Policy", "Management", "management",
@@ -778,8 +784,9 @@ SERVICES = [
 
     Service("Azure Monitor (SCOM MI)", "Management", "management",
             "Managed instance of System Center Operations Manager in Azure for monitoring on-premises and cloud workloads.",
-            "GA", "2024-01-01", None, "2023-04-01", None,
-            None, "Cloud-managed SCOM for organizations with existing SCOM investments."),
+            "End of Life", "2024-01-01", "2026-09-30", "2023-04-01", "2025-10-03",
+            "System Center Operations Manager / Azure Monitor", "Retired. Use Operations Manager for on-premises workloads and Azure Monitor for Azure or Arc-enabled ones.",
+            source_url="https://azure.microsoft.com/updates?id=501673", checked_on="2026-12-23"),
 
     # ── Compute (Additional) ──
     Service("Azure Container Registry", "Compute", "compute",
@@ -816,8 +823,9 @@ SERVICES = [
 
     Service("Microsoft Entra Permissions Management", "Identity", "identity",
             "Cloud infrastructure entitlement management (CIEM) for discovering and remediating excessive permissions across multi-cloud.",
-            "GA", "2022-07-01", None, "2021-11-01", None,
-            None, "Covers Azure, AWS, and GCP. Use to right-size permissions and enforce least privilege."),
+            "End of Life", "2022-07-01", "2025-11-01", "2021-11-01", "2025-04-01",
+            "Partner entitlement management products, such as Delinea", "Retired. Microsoft extended the original October 1 date to November 1, 2025.",
+            source_url="https://learn.microsoft.com/en-us/entra/permissions-management/how-to-offboard-permissions-management", checked_on="2026-12-23"),
 
     Service("Microsoft Entra Private Access", "Identity", "identity",
             "Zero trust network access solution replacing legacy VPN for secure access to private apps and resources.",
@@ -848,14 +856,17 @@ SERVICES = [
 
     Service("Azure Cosmos DB for PostgreSQL", "Database", "database",
             "Distributed PostgreSQL database powered by Citus for multi-tenant apps, real-time analytics, and high-throughput workloads.",
-            "GA", "2023-10-01", None, "2022-10-01", None,
-            None, "Formerly Hyperscale (Citus). Distributed PostgreSQL with sharding and columnar storage."),
+            "Deprecated", "2023-10-01", "2029-03-31", "2022-10-01", "2026-03-30",
+            "Azure Database for PostgreSQL elastic clusters", "Elastic clusters use the same Citus extension.",
+            ["Review clusters, versions and extensions", "Create an elastic cluster", "Migrate with Microsoft's migration tool", "Test, then switch connections"],
+            source_url="https://learn.microsoft.com/azure/cosmos-db/postgresql/migrate-postgresql-elastic-cluster", checked_on="2026-12-23"),
 
     # ── Networking (Additional) ──
     Service("Azure Private 5G Core", "Networking", "network",
             "Azure service for deploying and managing private 5G and 4G LTE mobile networks at enterprise edge locations.",
-            "GA", "2022-08-01", None, "2022-03-01", None,
-            None, "Deploy private mobile networks with SIM management and integration with Azure Arc."),
+            "End of Life", "2022-08-01", "2025-09-30", "2022-03-01", None,
+            "Partner private 5G solutions, such as Nokia or Ericsson", "Retired. Microsoft points customers to partner solutions in Azure Marketplace.",
+            source_url="https://learn.microsoft.com/en-us/training/paths/deploy-5g-services", checked_on="2026-12-23"),
 
     Service("Azure Route Server", "Networking", "network",
             "Managed service enabling dynamic routing between network virtual appliances and Azure virtual networks via BGP.",
@@ -932,4 +943,678 @@ SERVICES = [
             "Cloud-native storage area network providing iSCSI access to scalable block storage for large-scale workloads.",
             "GA", "2023-10-01", None, "2022-10-01", None,
             None, "Use for large-scale block storage workloads. Supports up to 100 TiB per volume group."),
+
+    # ── Compute (added December 2026) ──
+    Service("Azure Red Hat OpenShift", "Compute", "compute",
+            "Managed OpenShift clusters, run and supported jointly by Microsoft and Red Hat.",
+            "GA", None, None, None, None,
+            None, "Choose it over AKS when teams already standardize on OpenShift.",
+            source_url="https://learn.microsoft.com/en-us/Azure/reliability/availability-service-by-category", checked_on="2026-12-23"),
+
+    Service("Azure Local", "Compute", "compute",
+            "Runs Azure virtual machines, containers and selected services on hardware in your own locations, managed through Azure Arc.",
+            "GA", None, None, None, None,
+            None, "Formerly Azure Stack HCI.",
+            source_url="https://azure.microsoft.com/en-us/products/category", checked_on="2026-12-23"),
+
+    Service("Azure Compute Fleet", "Compute", "compute",
+            "Launches a mix of Spot and standard virtual machines in one request to reach a target capacity and price.",
+            "GA", None, None, None, None,
+            None, "Some options, such as multi-region fleets, are still in preview.",
+            source_url="https://learn.microsoft.com/en-us/azure/azure-compute-fleet/overview", checked_on="2026-12-23"),
+
+    Service("Azure CycleCloud", "Compute", "compute",
+            "Sets up and scales high performance computing clusters with common job schedulers.",
+            "GA", None, None, None, None,
+            None, "",
+            source_url="https://learn.microsoft.com/en-us/azure/cyclecloud/overview", checked_on="2026-12-23"),
+
+    Service("Azure VM Image Builder", "Compute", "compute",
+            "Builds, patches and distributes custom virtual machine images from a template.",
+            "GA", None, None, None, None,
+            None, "",
+            source_url="https://learn.microsoft.com/en-us/Azure/reliability/availability-service-by-category", checked_on="2026-12-23"),
+
+    Service("Azure App Service Environment v3", "Compute", "compute",
+            "Isolated, dedicated App Service hosting inside your own virtual network.",
+            "GA", None, None, None, None,
+            None, "Versions 1 and 2 are retired. See their own entry.",
+            source_url="https://learn.microsoft.com/en-us/azure/app-service/environment/overview", checked_on="2026-12-23"),
+
+    Service("Azure Container Apps Sandboxes", "Compute", "compute",
+            "Isolated, short-lived environments for running untrusted or AI-generated code.",
+            "GA", None, None, None, None,
+            None, "",
+            source_url="https://learn.microsoft.com/en-us/azure/container-apps/sandboxes-overview", checked_on="2026-12-23"),
+
+    Service("Azure Extended Zones", "Compute", "compute",
+            "Small Azure sites in metro areas or specific jurisdictions for low latency and local data residency.",
+            "GA", None, None, None, None,
+            None, "Offers a limited set of Azure services. Check that yours is supported.",
+            source_url="https://learn.microsoft.com/en-us/azure/extended-zones/overview", checked_on="2026-12-23"),
+
+    Service("Nutanix Cloud Clusters on Azure", "Compute", "compute",
+            "Runs Nutanix clusters on dedicated Azure hardware, managed alongside on-premises Nutanix.",
+            "GA", None, None, None, None,
+            None, "",
+            source_url="https://learn.microsoft.com/en-us/azure/nutanix/about-nc2-on-azure", checked_on="2026-12-23"),
+
+    Service("Azure Functions (Linux Consumption plan)", "Compute", "compute",
+            "Pay-per-run Linux hosting plan for Azure Functions.",
+            "Deprecated", None, "2028-09-30", None, None,
+            "Azure Functions Flex Consumption plan", "Only the Linux Consumption plan retires. Azure Functions itself continues.",
+            ["List function apps on the Linux Consumption plan", "Check that your language and region support Flex Consumption", "Create and test a Flex Consumption app", "Move triggers and traffic"],
+            source_url="https://learn.microsoft.com/en-us/azure/azure-functions/consumption-plan", checked_on="2026-12-23"),
+
+    Service("Azure Virtual Desktop (Classic)", "Compute", "compute",
+            "The original version of Azure Virtual Desktop, managed outside Azure Resource Manager.",
+            "End of Life", None, "2026-09-30", None, None,
+            "Azure Virtual Desktop", "The current Azure Virtual Desktop is a separate, supported service.",
+            source_url="https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2026", checked_on="2026-12-23"),
+
+    Service("Azure App Service Environment v1 and v2", "Compute", "compute",
+            "Earlier generations of isolated App Service hosting.",
+            "End of Life", None, "2024-08-31", None, None,
+            "Azure App Service Environment v3", "Retired. Move remaining workloads to Azure App Service Environment v3.",
+            source_url="https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2024", checked_on="2026-12-23"),
+
+    Service("Azure App Service on Arc-enabled Kubernetes", "Compute", "compute",
+            "Ran App Service apps on Kubernetes clusters connected through Azure Arc.",
+            "End of Life", None, "2026-03-31", None, None,
+            "Azure Container Apps on Azure Arc", "Retired. Move remaining workloads to Azure Container Apps on Azure Arc.",
+            source_url="https://learn.microsoft.com/en-us/azure/app-service/migrate-app-service-arc", checked_on="2026-12-23"),
+
+    Service("SAP HANA on Azure Large Instances", "Compute", "compute",
+            "Dedicated bare-metal servers for SAP HANA.",
+            "End of Life", None, "2025-06-30", None, None,
+            "SAP HANA on Azure Virtual Machines", "Microsoft's lifecycle page gives June 30, 2025. Its SAP documentation gave December 31, 2025 for full decommissioning.",
+            source_url="https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2025", checked_on="2026-12-23"),
+
+    Service("Microsoft Genomics", "Compute", "compute",
+            "Cloud processing for genome sequencing data.",
+            "End of Life", None, "2025-01-06", None, None,
+            None, "Retired.",
+            source_url="https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2025", checked_on="2026-12-23"),
+
+
+    # ── Identity (added December 2026) ──
+    Service("Microsoft Entra Domain Services", "Identity", "identity",
+            "Managed domain services, such as domain join, Group Policy and LDAP, without running domain controllers.",
+            "GA", None, None, None, None,
+            None, "",
+            source_url="https://learn.microsoft.com/en-us/Azure/reliability/availability-service-by-category", checked_on="2026-12-23"),
+
+    Service("Azure Multi-Factor Authentication Server", "Identity", "identity",
+            "On-premises server for multi-factor authentication.",
+            "End of Life", None, "2024-09-30", None, None,
+            "Microsoft Entra multifactor authentication", "Retired. Move remaining workloads to Microsoft Entra multifactor authentication.",
+            source_url="https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2024", checked_on="2026-12-23"),
+
+
+    # ── AI/ML (added December 2026) ──
+    Service("AI Gateway", "AI/ML", "ai",
+            "Central control point for traffic to AI models and MCP servers, covering access, usage and policy.",
+            "GA", None, None, None, None,
+            None, "Some features are still in preview.",
+            source_url="https://learn.microsoft.com/en-us/azure/ai-gateway/overview", checked_on="2026-12-23"),
+
+    Service("Foundry Agent Service", "AI/ML", "ai",
+            "Hosts and runs AI agents built in Microsoft Foundry.",
+            "GA", None, None, None, None,
+            None, "Classic Foundry agents and their tools retire on March 31, 2027.",
+            source_url="https://azure.microsoft.com/en-us/products/category", checked_on="2026-12-23"),
+
+    Service("Microsoft Discovery", "AI/ML", "ai",
+            "AI platform for scientific research and engineering teams.",
+            "GA", None, None, None, None,
+            None, "",
+            source_url="https://learn.microsoft.com/en-us/azure/microsoft-discovery/overview-what-is-microsoft-discovery", checked_on="2026-12-23"),
+
+    Service("Azure AI Custom Vision", "AI/ML", "ai",
+            "Trains custom image classification and object detection models.",
+            "Deprecated", None, "2028-09-25", None, None,
+            "Azure Machine Learning AutoML / Microsoft Foundry models", "Calls to the service fail after the retirement date.",
+            ["List projects and the apps that call them", "Export training images and labels", "Retrain and compare accuracy on the replacement", "Switch the apps over"],
+            source_url="https://learn.microsoft.com/en-us/azure/ai-services/custom-vision-service/migration-options", checked_on="2026-12-23"),
+
+    Service("Azure AI Content Moderator", "AI/ML", "ai",
+            "Screens text and images for offensive or risky content.",
+            "Deprecated", None, "2027-03-15", None, None,
+            "Azure AI Content Safety", "Microsoft's lifecycle page shows both March 15 and March 31, 2027. The earlier date is used here.",
+            ["Find apps that call Content Moderator", "Map your categories to Content Safety", "Test thresholds on real samples", "Switch the apps over"],
+            source_url="https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2027", checked_on="2026-12-23"),
+
+    Service("Azure AI Anomaly Detector", "AI/ML", "ai",
+            "Finds unusual patterns in time series data.",
+            "End of Life", None, "2026-10-01", None, None,
+            "Microsoft Fabric / Azure Data Explorer", "Retired. Move remaining workloads to Microsoft Fabric / Azure Data Explorer.",
+            source_url="https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2026", checked_on="2026-12-23"),
+
+    Service("Azure AI Metrics Advisor", "AI/ML", "ai",
+            "Monitors business metrics and explains anomalies.",
+            "End of Life", None, "2026-10-01", None, None,
+            "Microsoft Fabric / Azure Data Explorer", "Retired. Move remaining workloads to Microsoft Fabric / Azure Data Explorer.",
+            source_url="https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2026", checked_on="2026-12-23"),
+
+    Service("Azure AI Personalizer", "AI/ML", "ai",
+            "Chooses the content to show each user through reinforcement learning.",
+            "End of Life", None, "2026-10-01", None, None,
+            None, "Retired.",
+            source_url="https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2026", checked_on="2026-12-23"),
+
+    Service("Language Understanding (LUIS)", "AI/ML", "ai",
+            "Identified intents and entities in text for bots and apps.",
+            "End of Life", None, "2025-10-01", None, None,
+            "Azure AI Language (conversational language understanding)", "Retired. Move remaining workloads to Azure AI Language (conversational language understanding).",
+            source_url="https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2025", checked_on="2026-12-23"),
+
+    Service("Azure API for FHIR", "AI/ML", "ai",
+            "First-generation managed service for healthcare data in FHIR format.",
+            "End of Life", None, "2026-09-30", None, None,
+            "Azure Health Data Services (FHIR service)", "Azure Government keeps it until October 29, 2027.",
+            source_url="https://learn.microsoft.com/en-us/azure/healthcare-apis/azure-api-for-fhir/overview", checked_on="2026-12-23"),
+
+
+    # ── Media (added December 2026) ──
+    Service("Azure Remote Rendering", "Media", "media",
+            "Rendered detailed 3D models in the cloud and streamed them to devices.",
+            "End of Life", None, "2025-09-30", None, None,
+            None, "Retired.",
+            source_url="https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2025", checked_on="2026-12-23"),
+
+    Service("Azure Spatial Anchors", "Media", "media",
+            "Shared 3D anchor points for mixed reality apps.",
+            "End of Life", None, "2024-11-20", None, None,
+            None, "Retired.",
+            source_url="https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2024", checked_on="2026-12-23"),
+
+    Service("Azure Object Anchors", "Media", "media",
+            "Aligned 3D content with physical objects for mixed reality apps.",
+            "End of Life", None, "2024-05-20", None, None,
+            None, "Retired.",
+            source_url="https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2024", checked_on="2026-12-23"),
+
+
+    # ── Database (added December 2026) ──
+    Service("Azure Managed Redis", "Database", "database",
+            "Managed in-memory data store based on Redis Enterprise.",
+            "GA", None, None, None, None,
+            None, "Microsoft's replacement for all Azure Cache for Redis tiers. Generally available since May 2025.",
+            source_url="https://learn.microsoft.com/azure/azure-cache-for-redis/cache-whats-new", checked_on="2026-12-23"),
+
+    Service("Azure HorizonDB", "Database", "database",
+            "Cloud-native, PostgreSQL-compatible database for large, demanding workloads.",
+            "GA", "2026-11-17", None, None, None,
+            None, "Generally available since Microsoft Ignite on November 17, 2026. Some Microsoft pages may still say preview.",
+            source_url="https://learn.microsoft.com/azure/horizondb/overview", checked_on="2026-12-23"),
+
+    Service("Azure Managed Instance for Apache Cassandra", "Database", "database",
+            "Runs and maintains Apache Cassandra clusters in Azure or alongside your own.",
+            "GA", None, None, None, None,
+            None, "",
+            source_url="https://learn.microsoft.com/en-us/Azure/reliability/availability-service-by-category", checked_on="2026-12-23"),
+
+    Service("SQL Server on Azure Virtual Machines", "Database", "database",
+            "Full SQL Server on a virtual machine that you control.",
+            "GA", None, None, None, None,
+            None, "Each SQL Server version has its own end-of-support date. SQL Server 2017 support ends October 12, 2027.",
+            source_url="https://learn.microsoft.com/en-us/Azure/reliability/availability-service-by-category", checked_on="2026-12-23"),
+
+    Service("Azure Database Migration Service", "Database", "database",
+            "Moves databases to Azure with little downtime.",
+            "GA", None, None, None, None,
+            None, "The classic version's SQL scenarios retired on March 15, 2026.",
+            source_url="https://learn.microsoft.com/en-us/Azure/reliability/availability-service-by-category", checked_on="2026-12-23"),
+
+    Service("Oracle Database@Azure", "Database", "database",
+            "Oracle databases on Oracle Exadata hardware inside Azure datacenters.",
+            "GA", None, None, None, None,
+            None, "Now also called Oracle AI Database@Azure.",
+            source_url="https://learn.microsoft.com/en-us/azure/oracle/oracle-db/database-overview", checked_on="2026-12-23"),
+
+    Service("Azure Workload Center for Oracle", "Database", "database",
+            "Health, configuration checks and guidance for Oracle systems running on Azure.",
+            "Preview", None, None, None, None,
+            None, "Limited preview. You have to request access.",
+            source_url="https://learn.microsoft.com/en-us/azure/oracle/overview", checked_on="2026-12-23"),
+
+    Service("Azure Cache for Redis (Enterprise tiers)", "Database", "database",
+            "Enterprise and Enterprise Flash tiers of Azure Cache for Redis.",
+            "Deprecated", None, "2027-03-31", None, None,
+            "Azure Managed Redis", "Microsoft moves remaining instances to Azure Managed Redis from April 1, 2027. Some product pages say March 30.",
+            ["List Enterprise and Enterprise Flash caches", "Choose a matching Azure Managed Redis size", "Migrate data and test clients", "Update connection strings"],
+            source_url="https://techcommunity.microsoft.com/blog/azure-managed-redis/azure-cache-for-redis-retirement-what-to-know-and-how-to-prepare/4458721", checked_on="2026-12-23"),
+
+    Service("Azure SQL Edge", "Database", "database",
+            "Small SQL database engine for IoT and edge devices.",
+            "End of Life", None, "2025-09-30", None, None,
+            "SQL Server Express / Azure SQL Managed Instance enabled by Azure Arc", "Retired. Move remaining workloads to SQL Server Express / Azure SQL Managed Instance enabled by Azure Arc.",
+            source_url="https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2025", checked_on="2026-12-23"),
+
+
+    # ── IoT (added December 2026) ──
+    Service("Azure IoT Operations", "IoT", "iot",
+            "Edge data services for connecting and processing industrial equipment data on Arc-enabled Kubernetes.",
+            "GA", None, None, None, None,
+            None, "",
+            source_url="https://learn.microsoft.com/en-us/azure/iot-operations/overview-iot-operations", checked_on="2026-12-23"),
+
+    Service("Azure IoT Hub Device Provisioning Service", "IoT", "iot",
+            "Registers devices with the right IoT hub automatically.",
+            "GA", None, None, None, None,
+            None, "",
+            source_url="https://learn.microsoft.com/en-us/azure/iot-dps/about-iot-dps", checked_on="2026-12-23"),
+
+    Service("Azure Device Update for IoT Hub", "IoT", "iot",
+            "Sends over-the-air updates to IoT devices.",
+            "GA", None, None, None, None,
+            None, "Preview API versions retire February 28, 2027. Version 2022-10-01 retires August 31, 2029.",
+            source_url="https://learn.microsoft.com/en-us/azure/iot-hub-device-update/understand-device-update", checked_on="2026-12-23"),
+
+    Service("Azure Device Registry", "IoT", "iot",
+            "Keeps one inventory of devices and assets across Azure IoT services.",
+            "GA", None, None, None, None,
+            None, "",
+            source_url="https://learn.microsoft.com/en-us/azure/iot-hub/iot-hub-device-registry-overview", checked_on="2026-12-23"),
+
+    Service("Azure Stack Edge", "IoT", "iot",
+            "Microsoft-supplied edge appliance for local computing, AI and data transfer.",
+            "GA", None, None, None, None,
+            None, "The Pro FPGA model retired on February 29, 2024.",
+            source_url="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-gpu-overview", checked_on="2026-12-23"),
+
+
+    # ── DevOps (added December 2026) ──
+    Service("Azure App Testing", "DevOps", "devops",
+            "Large-scale functional and performance testing in one service.",
+            "GA", None, None, None, None,
+            None, "Brings together Azure Load Testing and Playwright Workspaces.",
+            source_url="https://learn.microsoft.com/en-us/azure/app-testing/overview-what-is-azure-app-testing", checked_on="2026-12-23"),
+
+    Service("Azure App Configuration", "DevOps", "devops",
+            "Central place for application settings and feature flags.",
+            "GA", None, None, None, None,
+            None, "The chat completion configuration experience retires October 20, 2027.",
+            source_url="https://learn.microsoft.com/en-us/azure/azure-app-configuration/overview", checked_on="2026-12-23"),
+
+    Service("Azure Artifact Signing", "DevOps", "devops",
+            "Managed code signing for software builds.",
+            "GA", None, None, None, None,
+            None, "Formerly Trusted Signing.",
+            source_url="https://learn.microsoft.com/en-us/azure/artifact-signing/overview", checked_on="2026-12-23"),
+
+    Service("Microsoft Dev Box", "DevOps", "devops",
+            "Ready-to-code cloud workstations for developers.",
+            "Deprecated", None, "2028-09-18", None, None,
+            "Windows 365", "Azure Deployment Environments has its own, earlier date.",
+            ["Read Microsoft's Dev Box retirement guide", "List projects, pools and image definitions", "Pilot the replacement with one team", "Move developers, then delete dev boxes"],
+            source_url="https://learn.microsoft.com/en-us/azure/dev-box/dev-box-retirement-guide", checked_on="2026-12-23"),
+
+    Service("Azure Lab Services", "DevOps", "devops",
+            "Virtual machine labs for classes and training.",
+            "Deprecated", None, "2027-06-28", None, None,
+            "Azure Virtual Desktop / Windows 365 / partner lab services", "Allow a full term for testing before classes depend on the replacement.",
+            ["List lab plans and class schedules", "Compare options in Microsoft's retirement guide", "Pilot with one class", "Export images and move remaining labs"],
+            source_url="https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide", checked_on="2026-12-23"),
+
+    Service("Visual Studio App Center", "DevOps", "devops",
+            "Build, test and distribution service for mobile apps.",
+            "End of Life", None, "2025-03-31", None, None,
+            "Azure Pipelines", "Retired. Move remaining workloads to Azure Pipelines.",
+            source_url="https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2025", checked_on="2026-12-23"),
+
+
+    # ── Analytics (added December 2026) ──
+    Service("Microsoft Purview", "Analytics", "analytics",
+            "Finds, classifies and governs data across cloud and on-premises sources.",
+            "GA", None, None, None, None,
+            None, "",
+            source_url="https://learn.microsoft.com/en-us/Azure/reliability/availability-service-by-category", checked_on="2026-12-23"),
+
+    Service("Azure Data Manager for Energy", "Analytics", "analytics",
+            "Data platform for the energy industry, based on the OSDU standard.",
+            "GA", None, None, None, None,
+            None, "",
+            source_url="https://learn.microsoft.com/en-us/azure/energy-data-services/overview-microsoft-energy-data-services", checked_on="2026-12-23"),
+
+    Service("Microsoft Planetary Computer Pro", "Analytics", "analytics",
+            "Stores, manages and shares satellite and other geospatial data.",
+            "GA", None, None, None, None,
+            None, "",
+            source_url="https://learn.microsoft.com/en-us/azure/planetary-computer/microsoft-planetary-computer-pro-overview", checked_on="2026-12-23"),
+
+    Service("Azure Data Share", "Analytics", "analytics",
+            "Shares data sets with other organizations on a schedule or in place.",
+            "Deprecated", None, "2029-11-12", None, None,
+            "Microsoft Fabric external data sharing", "Check Microsoft's transition guide for the best option for each data source.",
+            ["List shares, providers and consumers", "Read the transition options", "Agree a cutover plan with your partners", "Recreate shares and stop the old ones"],
+            source_url="https://learn.microsoft.com/en-us/azure/data-share/retirement", checked_on="2026-12-23"),
+
+    Service("Azure Data Lake Analytics", "Analytics", "analytics",
+            "On-demand big data jobs written in U-SQL.",
+            "End of Life", None, "2024-02-29", None, None,
+            "Azure Synapse Analytics / Microsoft Fabric", "Retired. Move remaining workloads to Azure Synapse Analytics / Microsoft Fabric.",
+            source_url="https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2024", checked_on="2026-12-23"),
+
+    Service("Azure Service Map", "Analytics", "analytics",
+            "Mapped connections between servers and processes.",
+            "End of Life", None, "2025-09-30", None, None,
+            "Azure Monitor VM insights", "Retired. Move remaining workloads to Azure Monitor VM insights.",
+            source_url="https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2025", checked_on="2026-12-23"),
+
+    Service("Azure Data Manager for Agriculture", "Analytics", "analytics",
+            "Preview data platform for farm and field data.",
+            "End of Life", None, "2025-09-01", None, None,
+            None, "Retired while still in preview.",
+            source_url="https://learn.microsoft.com/en-us/azure/data-manager-for-agri/overview-azure-data-manager-for-agriculture", checked_on="2026-12-23"),
+
+
+    # ── Storage (added December 2026) ──
+    Service("Azure Data Box", "Storage", "storage",
+            "Microsoft-supplied devices for moving large amounts of data by shipping them.",
+            "GA", None, None, None, None,
+            None, "Data Box Heavy is retired. The older 80 TB device is being retired as newer models reach each region.",
+            source_url="https://learn.microsoft.com/en-us/azure/databox/data-box-overview", checked_on="2026-12-23"),
+
+    Service("Azure Data Box Gateway", "Storage", "storage",
+            "Virtual appliance that sends local files to Azure Storage.",
+            "GA", None, None, None, None,
+            None, "",
+            source_url="https://learn.microsoft.com/en-us/azure/databox-gateway/data-box-gateway-overview", checked_on="2026-12-23"),
+
+    Service("Azure Import/Export", "Storage", "storage",
+            "Moves data in and out of Azure on drives that you ship.",
+            "GA", None, None, None, None,
+            None, "",
+            source_url="https://learn.microsoft.com/en-us/azure/import-export/storage-import-export-service", checked_on="2026-12-23"),
+
+    Service("Azure File Sync", "Storage", "storage",
+            "Keeps Windows file servers in sync with Azure Files.",
+            "GA", None, None, None, None,
+            None, "",
+            source_url="https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-introduction", checked_on="2026-12-23"),
+
+    Service("Azure Storage Actions", "Storage", "storage",
+            "Runs automated tasks across millions of blobs without writing code.",
+            "GA", None, None, None, None,
+            None, "",
+            source_url="https://learn.microsoft.com/en-us/azure/storage-actions/overview", checked_on="2026-12-23"),
+
+    Service("Azure Storage Discovery", "Storage", "storage",
+            "Shows size, growth and settings across all your storage accounts.",
+            "GA", None, None, None, None,
+            None, "",
+            source_url="https://learn.microsoft.com/en-us/azure/storage-discovery/overview", checked_on="2026-12-23"),
+
+    Service("Azure Managed Lustre", "Storage", "storage",
+            "High-speed managed file system for AI and high performance computing.",
+            "GA", None, None, None, None,
+            None, "",
+            source_url="https://learn.microsoft.com/en-us/azure/storage/common/storage-introduction", checked_on="2026-12-23"),
+
+    Service("Azure Container Storage", "Storage", "storage",
+            "Persistent storage volumes for containers on Azure Kubernetes Service.",
+            "GA", None, None, None, None,
+            None, "",
+            source_url="https://azure.microsoft.com/en-us/products/category", checked_on="2026-12-23"),
+
+    Service("Azure Ultra Disk Storage", "Storage", "storage",
+            "Fastest managed disks, with adjustable performance.",
+            "GA", None, None, None, None,
+            None, "",
+            source_url="https://learn.microsoft.com/en-us/Azure/reliability/availability-service-by-category", checked_on="2026-12-23"),
+
+    Service("Azure HPC Cache", "Storage", "storage",
+            "File caching for high performance computing.",
+            "End of Life", None, "2025-09-30", None, None,
+            "Azure Managed Lustre / Azure NetApp Files", "Retired. Move remaining workloads to Azure Managed Lustre / Azure NetApp Files.",
+            source_url="https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2025", checked_on="2026-12-23"),
+
+    Service("Avere vFXT for Azure", "Storage", "storage",
+            "Software file cache for high performance computing.",
+            "End of Life", None, "2025-09-30", None, None,
+            "Azure Managed Lustre / Azure NetApp Files", "Retired. Move remaining workloads to Azure Managed Lustre / Azure NetApp Files.",
+            source_url="https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2025", checked_on="2026-12-23"),
+
+    Service("Azure FXT Edge Filer", "Storage", "storage",
+            "Physical file caching appliance for on-premises computing.",
+            "End of Life", None, "2026-09-30", None, None,
+            None, "Retired.",
+            source_url="https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2026", checked_on="2026-12-23"),
+
+    Service("Azure Unmanaged Disks", "Storage", "storage",
+            "Virtual machine disks stored as files in a storage account that you manage.",
+            "End of Life", None, "2026-03-31", None, None,
+            "Azure Managed Disks", "Microsoft's lifecycle page gave September 30, 2025. Its Site Recovery documentation gives March 31, 2026.",
+            source_url="https://learn.microsoft.com/en-us/azure/site-recovery/azure-to-azure-powershell", checked_on="2026-12-23"),
+
+
+    # ── Security (added December 2026) ──
+    Service("Azure Attestation", "Security", "security",
+            "Verifies that a platform and the code running in it can be trusted.",
+            "GA", None, None, None, None,
+            None, "",
+            source_url="https://learn.microsoft.com/en-us/Azure/reliability/availability-service-by-category", checked_on="2026-12-23"),
+
+    Service("Azure Cloud HSM", "Security", "security",
+            "Single-tenant hardware security modules that you administer.",
+            "GA", None, None, None, None,
+            None, "Successor to Azure Dedicated HSM.",
+            source_url="https://learn.microsoft.com/en-us/azure/dedicated-hsm/overview", checked_on="2026-12-23"),
+
+    Service("Azure Payment HSM", "Security", "security",
+            "Hardware security modules for card payment processing.",
+            "GA", None, None, None, None,
+            None, "Version 2 is in preview.",
+            source_url="https://learn.microsoft.com/en-us/azure/security/fundamentals/key-management-choose", checked_on="2026-12-23"),
+
+    Service("Azure Web Application Firewall", "Security", "security",
+            "Protects web apps from common attacks at Application Gateway or Front Door.",
+            "GA", None, None, None, None,
+            None, "On Application Gateway WAF v2, the older WAF configuration retires March 15, 2027. Use WAF policies.",
+            source_url="https://learn.microsoft.com/en-us/azure/web-application-firewall/overview", checked_on="2026-12-23"),
+
+    Service("Azure Firewall Manager", "Security", "security",
+            "Manages firewall policy and routing across many networks.",
+            "GA", None, None, None, None,
+            None, "",
+            source_url="https://learn.microsoft.com/en-us/azure/firewall-manager/overview", checked_on="2026-12-23"),
+
+    Service("Azure Enclave", "Security", "security",
+            "Sets up isolated, governed environments for sensitive workloads.",
+            "GA", None, None, None, None,
+            None, "Some features are still in preview.",
+            source_url="https://learn.microsoft.com/en-us/azure/enclave/what-azure-enclave", checked_on="2026-12-23"),
+
+    Service("Azure Firmware Analysis", "Security", "security",
+            "Checks IoT and embedded device firmware for security weaknesses.",
+            "GA", None, None, None, None,
+            None, "",
+            source_url="https://learn.microsoft.com/en-us/azure/firmware-analysis/overview-firmware-analysis", checked_on="2026-12-23"),
+
+    Service("Azure Adaptive Virtual Patching", "Security", "security",
+            "Applies temporary protection to running workloads until a real patch is installed.",
+            "Preview", None, None, None, None,
+            None, "Preview. It does not replace patching.",
+            source_url="https://learn.microsoft.com/en-us/azure/adaptive-virtual-patching/overview", checked_on="2026-12-23"),
+
+    Service("Azure Disk Encryption", "Security", "security",
+            "Encrypts virtual machine disks from inside the operating system, using BitLocker or DM-Crypt.",
+            "Deprecated", None, "2028-09-15", None, None,
+            "Encryption at host", "Affects virtual machines encrypted inside the guest. Azure Storage encryption at rest is not affected.",
+            ["Find virtual machines that use Azure Disk Encryption", "Check that their sizes support encryption at host", "Test the change on a non-production machine", "Move the rest before the retirement date"],
+            source_url="https://learn.microsoft.com/en-us/azure/site-recovery/azure-to-azure-how-to-enable-replication-ade-vms", checked_on="2026-12-23"),
+
+    Service("Azure Dedicated HSM", "Security", "security",
+            "Dedicated Thales hardware security modules in Azure.",
+            "Deprecated", None, "2028-07-31", None, None,
+            "Azure Cloud HSM / Azure Managed HSM", "No new customers are accepted.",
+            ["List HSMs and the applications that use them", "Choose Cloud HSM or Managed HSM", "Create new keys on the replacement", "Move applications and retire the old HSMs"],
+            source_url="https://learn.microsoft.com/azure/dedicated-hsm/migration-guide", checked_on="2026-12-23"),
+
+
+    # ── Networking (added December 2026) ──
+    Service("Azure Virtual Network Manager", "Networking", "network",
+            "Manages connectivity and security rules for many virtual networks at once.",
+            "GA", None, None, None, None,
+            None, "The older subscription-based pricing retires February 6, 2028.",
+            source_url="https://learn.microsoft.com/en-us/azure/virtual-network-manager/overview", checked_on="2026-12-23"),
+
+    Service("Azure DNS Private Resolver", "Networking", "network",
+            "Resolves DNS names between Azure and on-premises networks without DNS servers.",
+            "GA", None, None, None, None,
+            None, "",
+            source_url="https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview", checked_on="2026-12-23"),
+
+    Service("Azure Application Gateway for Containers", "Networking", "network",
+            "Web traffic load balancing for Kubernetes workloads.",
+            "GA", None, None, None, None,
+            None, "",
+            source_url="https://learn.microsoft.com/en-us/azure/application-gateway/for-containers/overview", checked_on="2026-12-23"),
+
+    Service("Azure Peering Service", "Networking", "network",
+            "Improves internet routing to Microsoft cloud services through partner carriers.",
+            "GA", None, None, None, None,
+            None, "",
+            source_url="https://learn.microsoft.com/en-us/azure/peering-service/about", checked_on="2026-12-23"),
+
+    Service("Azure Multicloud Interconnect", "Networking", "network",
+            "Managed private connections between Azure and other clouds.",
+            "GA", None, None, None, None,
+            None, "Generally available with Amazon Web Services. Google Cloud is in public preview.",
+            source_url="https://learn.microsoft.com/en-us/azure/multicloud-interconnect/overview", checked_on="2026-12-23"),
+
+    Service("Azure Operator Service Manager", "Networking", "network",
+            "Automates network services for telecom operators on Azure Operator Nexus.",
+            "GA", None, None, None, None,
+            None, "",
+            source_url="https://learn.microsoft.com/en-us/azure/operator-service-manager/azure-operator-service-manager-overview", checked_on="2026-12-23"),
+
+    Service("Azure Agent Grid", "Networking", "network",
+            "Network protection and identity for AI agents and the tools they use.",
+            "Preview", None, None, None, None,
+            None, "Limited preview. Do not use for production.",
+            source_url="https://learn.microsoft.com/en-us/azure/agent-grid/overview", checked_on="2026-12-23"),
+
+    Service("Azure CDN Standard from Microsoft (Classic)", "Networking", "network",
+            "Microsoft's original content delivery network.",
+            "Deprecated", None, "2027-09-30", None, None,
+            "Azure Front Door Standard / Premium", "No new domains or profiles since August 15, 2025.",
+            ["List classic CDN profiles and domains", "Use the migration tool to move to Front Door", "Check caching rules and certificates", "Update DNS records"],
+            source_url="https://learn.microsoft.com/en-us/azure/cdn/classic-cdn-retirement-faq", checked_on="2026-12-23"),
+
+    Service("NSG flow logs", "Networking", "network",
+            "Records traffic that passes through network security groups.",
+            "Deprecated", None, "2027-09-30", None, None,
+            "Virtual network flow logs", "New NSG flow logs can't be created since June 30, 2025.",
+            ["List NSG flow logs and the reports that use them", "Turn on virtual network flow logs", "Update traffic analytics and policies", "Turn off NSG flow logs"],
+            source_url="https://learn.microsoft.com/en-us/azure/network-watcher/nsg-flow-logs-overview", checked_on="2026-12-23"),
+
+    Service("Azure Public IP (Basic SKU)", "Networking", "network",
+            "Basic tier public IP addresses.",
+            "End of Life", None, "2025-09-30", None, None,
+            "Standard SKU public IP addresses", "Retired. Move remaining workloads to Standard SKU public IP addresses.",
+            source_url="https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2025", checked_on="2026-12-23"),
+
+    Service("Azure Internet Analyzer", "Networking", "network",
+            "Measured how network changes affect user performance.",
+            "End of Life", None, "2024-03-15", None, None,
+            None, "Retired.",
+            source_url="https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2024", checked_on="2026-12-23"),
+
+
+    # ── Integration (added December 2026) ──
+    Service("Azure Relay", "Integration", "integration",
+            "Exposes on-premises services to the cloud without opening firewall ports.",
+            "GA", None, None, None, None,
+            None, "",
+            source_url="https://learn.microsoft.com/en-us/azure/azure-relay/relay-what-is-it", checked_on="2026-12-23"),
+
+    Service("Azure Service Connector", "Integration", "integration",
+            "Sets up connections between compute services and databases, storage or messaging.",
+            "GA", None, None, None, None,
+            None, "",
+            source_url="https://learn.microsoft.com/en-us/azure/service-connector/overview", checked_on="2026-12-23"),
+
+    Service("Durable Task Scheduler", "Integration", "integration",
+            "Managed backend for reliable, long-running workflows and AI agents.",
+            "GA", None, None, None, None,
+            None, "",
+            source_url="https://learn.microsoft.com/en-us/azure/durable-task/scheduler/durable-task-scheduler", checked_on="2026-12-23"),
+
+    Service("Azure Connector Namespace", "Integration", "integration",
+            "Managed connections and triggers for software services, business systems and data platforms.",
+            "GA", None, None, None, None,
+            None, "Hosted MCP servers are still in preview.",
+            source_url="https://learn.microsoft.com/en-us/azure/connector-namespace/connector-namespace-overview", checked_on="2026-12-23"),
+
+    Service("Azure Business Process Tracking", "Integration", "integration",
+            "Shows business progress across the Azure resources that run a process.",
+            "GA", None, None, None, None,
+            None, "",
+            source_url="https://learn.microsoft.com/en-us/azure/business-process-tracking/overview", checked_on="2026-12-23"),
+
+    Service("Azure Integration Environments", "Integration", "integration",
+            "Groups related integration resources so that you can manage them together.",
+            "Preview", None, None, None, None,
+            None, "Preview. Features may change.",
+            source_url="https://learn.microsoft.com/en-us/azure/integration-environments/overview", checked_on="2026-12-23"),
+
+    Service("Azure Fluid Relay", "Integration", "integration",
+            "Real-time collaboration backend for apps built on Fluid Framework.",
+            "Deprecated", None, "2027-06-02", None, None,
+            "Self-hosted Fluid service", "Fluid Framework remains available as open source.",
+            ["Find apps that use Azure Fluid Relay", "Set up a self-hosted Fluid service", "Export any documents you need", "Switch clients to the new service"],
+            source_url="https://learn.microsoft.com/en-us/azure/azure-fluid-relay/overview/overview", checked_on="2026-12-23"),
+
+
+    # ── Management (added December 2026) ──
+    Service("Azure Resource Graph", "Management", "management",
+            "Fast queries across all your Azure resources and subscriptions.",
+            "GA", None, None, None, None,
+            None, "",
+            source_url="https://learn.microsoft.com/en-us/azure/governance/resource-graph/overview", checked_on="2026-12-23"),
+
+    Service("Azure Resource Mover", "Management", "management",
+            "Moves resources between Azure regions.",
+            "GA", None, None, None, None,
+            None, "",
+            source_url="https://learn.microsoft.com/en-us/azure/resource-mover/overview", checked_on="2026-12-23"),
+
+    Service("Azure Change Tracking and Inventory", "Management", "management",
+            "Records software and configuration changes on servers.",
+            "GA", None, None, None, None,
+            None, "",
+            source_url="https://learn.microsoft.com/en-us/azure/azure-change-tracking-inventory/overview-monitoring-agent", checked_on="2026-12-23"),
+
+    Service("Azure Cloud Shell", "Management", "management",
+            "Browser-based command line for managing Azure.",
+            "GA", None, None, None, None,
+            None, "",
+            source_url="https://learn.microsoft.com/en-us/azure/cloud-shell/overview", checked_on="2026-12-23"),
+
+    Service("Azure SRE Agent", "Management", "management",
+            "AI agent that investigates incidents using your logs, code and Azure resources.",
+            "GA", None, None, None, None,
+            None, "",
+            source_url="https://learn.microsoft.com/en-us/azure/sre-agent/overview", checked_on="2026-12-23"),
+
+    Service("Azure Copilot", "Management", "management",
+            "AI assistant for working with Azure in the portal.",
+            "GA", None, None, None, None,
+            None, "",
+            source_url="https://azure.microsoft.com/en-us/products/category", checked_on="2026-12-23"),
+
+    Service("Azure Edge Hardware Center", "Management", "management",
+            "Orders and tracks Azure hardware such as Azure Stack Edge.",
+            "GA", None, None, None, None,
+            None, "",
+            source_url="https://learn.microsoft.com/en-us/azure/azure-edge-hardware-center/azure-edge-hardware-center-overview", checked_on="2026-12-23"),
+
+    Service("Azure Automanage Machine Best Practices", "Management", "management",
+            "Applied recommended settings to virtual machines automatically.",
+            "Deprecated", None, "2027-09-30", None, None,
+            "Azure Policy", "New configuration profiles can't be created.",
+            ["List machines that use Automanage", "Assign the matching Azure Policy definitions", "Confirm backup, monitoring and updates still run", "Remove Automanage profiles"],
+            source_url="https://learn.microsoft.com/en-us/azure/automanage/overview-about", checked_on="2026-12-23"),
 ]
