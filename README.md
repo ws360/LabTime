@@ -99,6 +99,10 @@ One-time setup: **Settings → Pages → Build and deployment → Source: GitHub
 
 This repo is public. Never commit an auth token, password or other credential. Guides and scripts use placeholders such as `ls-YOUR-TOKEN`, and scripts take real values as command-line arguments.
 
+## License
+
+Code is under the [MIT License](LICENSES/MIT.txt). Guides are under [CC BY-NC 4.0](LICENSES/CC-BY-NC-4.0.txt): share them with credit, not commercially. Names, logos and most images are not licensed. Details: [LICENSE.md](LICENSE.md).
+
 ---
 
 © Workstation360 (WS360) · [LabTime](https://ws360.github.io/LabTime/) · [Linux-Flags](https://ws360.github.io/Linux-Flags/)
