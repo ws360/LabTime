@@ -21,6 +21,6 @@ Azure is a trademark of Microsoft. The EVE-NG, LocalStack and Kali logos and art
 
 ## How to credit a guide
 
-> "Guide title" by Workstation360, https://ws360.github.io/LabTime/, licensed under CC BY-NC 4.0. Say if you changed it.
+> "Guide title" by Workstation360, https://labtime.workstation360.net/, licensed under CC BY-NC 4.0. Say if you changed it.
 
 For commercial use of the guides, open an issue in this repository.
