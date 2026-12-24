@@ -16,14 +16,14 @@ Runbooks and fixes from an EVE-NG Pro home lab: what broke, why, and the exact c
 
 ## The Workstation360 family
 
-LabTime and Linux-Flags are both built and maintained by **Workstation360 (WS360)**. They share the same FlagForge app.
+LabTime and Linux-Flags are both built and maintained by **Workstation360 (WS360)**. They share the same lɪnʊksForge app.
 
 | Project | What it is | Site | Repo |
 |---|---|---|---|
-| **LabTime** | Workstation360's lab documentation hub: hands-on Linux and cloud lab guides (lɪnʊksCave, cloudCave), with FlagForge and Microsoft Azure Lifecycle Manager built in. | [ws360.github.io/LabTime](https://ws360.github.io/LabTime/) | [ws360/LabTime](https://github.com/ws360/LabTime) |
-| **Linux-Flags** | FlagForge on its own: the rsync, tar, cp & scp command builder as a standalone app. | [ws360.github.io/Linux-Flags](https://ws360.github.io/Linux-Flags/) | [ws360/Linux-Flags](https://github.com/ws360/Linux-Flags) |
+| **LabTime** | Workstation360's lab documentation hub: hands-on Linux and cloud lab guides (lɪnʊksCave, cloudCave), with lɪnʊksForge and Microsoft Azure Lifecycle Manager built in. | [ws360.github.io/LabTime](https://ws360.github.io/LabTime/) | [ws360/LabTime](https://github.com/ws360/LabTime) |
+| **Linux-Flags** | lɪnʊksForge on its own: the rsync, tar, cp & scp command builder as a standalone app. | [ws360.github.io/Linux-Flags](https://ws360.github.io/Linux-Flags/) | [ws360/Linux-Flags](https://github.com/ws360/Linux-Flags) |
 
-FlagForge is developed here in LabTime and published to Linux-Flags automatically (see [Publishing](#publishing)).
+lɪnʊksForge is developed here in LabTime and published to Linux-Flags automatically (see [Publishing](#publishing)).
 
 ## Guides
 
@@ -48,7 +48,7 @@ FlagForge is developed here in LabTime and published to Linux-Flags automaticall
   - [Overview](content/azure-lifecycle-overview.md) · [Read on the site](https://ws360.github.io/LabTime/#doc-azure-lifecycle-overview)
   - [How to use it](content/azure-lifecycle-how-to-use.md) · [Read on the site](https://ws360.github.io/LabTime/#doc-azure-lifecycle-how-to-use)
   - [Interactive app](content/azure-lifecycle-app.md) · [Read on the site](https://ws360.github.io/LabTime/#doc-azure-lifecycle-app)
-- [FlagForge: rsync, tar, cp & scp command builder](content/flagforge-overview.md) — What FlagForge is: an rsync, tar, cp and scp command builder that explains every flag as you pick it. · [Read on the site](https://ws360.github.io/LabTime/#doc-flagforge)  
+- [Linux-Flags: rsync, tar, cp & scp command builder](content/flagforge-overview.md) — What lɪnʊksForge is: an rsync, tar, cp and scp command builder that explains every flag as you pick it. · [Read on the site](https://ws360.github.io/LabTime/#doc-linux-flags)  
   `rsync` `tar` `cp` `scp` `ssh` `backup` `restore` `cli`
   - [Overview](content/flagforge-overview.md) · [Read on the site](https://ws360.github.io/LabTime/#doc-flagforge-overview)
   - [How to use it](content/flagforge-how-to-use.md) · [Read on the site](https://ws360.github.io/LabTime/#doc-flagforge-how-to-use)
@@ -96,7 +96,7 @@ FlagForge is developed here in LabTime and published to Linux-Flags automaticall
 
 One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**. The site publishes at `https://ws360.github.io/LabTime/`.
 
-`.github/workflows/sync-flagforge.yml` runs when `flagforge.html` or `content/flagforge-*.md` changes on `main`: it copies FlagForge to [Linux-Flags](https://github.com/ws360/Linux-Flags) (`index.html` and `docs/`). Edit FlagForge here, not in Linux-Flags. It needs the `LINUX_FLAGS_TOKEN` secret: a fine-grained token for ws360/Linux-Flags with **Contents: Read and write**.
+`.github/workflows/sync-flagforge.yml` runs when `flagforge.html` or `content/flagforge-*.md` changes on `main`: it copies lɪnʊksForge to [Linux-Flags](https://github.com/ws360/Linux-Flags) (`index.html` and `docs/`). Edit lɪnʊksForge here, not in Linux-Flags. It needs the `LINUX_FLAGS_TOKEN` secret: a fine-grained token for ws360/Linux-Flags with **Contents: Read and write**.
 
 `.github/workflows/check-azure-updates.yml` runs every Monday: it reads Microsoft's Azure Updates feed, updates [Microsoft Azure Lifecycle Manager](azure-lifecycle/README.md) and republishes the site. Notices that need a person are opened as an issue. It needs no secret.
 

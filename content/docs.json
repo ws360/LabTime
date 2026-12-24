@@ -137,7 +137,7 @@
  },
  {
   "id": "flagforge-app",
-  "title": "FlagForge — Interactive app",
+  "title": "Linux-Flags — Interactive app",
   "section": "d'Forge",
   "category": "d'Forge",
   "tags": [
@@ -150,17 +150,17 @@
    "restore",
    "cli"
   ],
-  "summary": "The FlagForge app: pick flags and paths, and copy the finished rsync, tar, cp or scp command.",
+  "summary": "The lɪnʊksForge app: pick flags and paths, and copy the finished rsync, tar, cp or scp command.",
   "created": "2026-12-02T07:30:00Z",
   "updated": "2026-12-13T04:30:00Z",
   "body": "Build a command below. **On this page** jumps to each part of the app; open it in a new tab for the side-by-side layout.\n",
   "embed": "flagforge.html",
-  "group": "FlagForge",
+  "group": "Linux-Flags",
   "order": 3
  },
  {
   "id": "flagforge-how-to-use",
-  "title": "FlagForge — How to use it",
+  "title": "Linux-Flags — How to use it",
   "section": "d'Forge",
   "category": "d'Forge",
   "tags": [
@@ -173,16 +173,16 @@
    "restore",
    "cli"
   ],
-  "summary": "Build an rsync, tar, cp or scp command in FlagForge, step by step.",
+  "summary": "Build an rsync, tar, cp or scp command in lɪnʊksForge, step by step.",
   "created": "2026-12-02T07:30:00Z",
   "updated": "2026-12-13T04:30:00Z",
-  "body": "## 1. Choose rsync, tar, cp or scp\n\nUse the switch at the top of the app. Each command keeps its own flags and paths.\n\n## 2. Pick flags\n\nPick up to ten flags from the **Flags** list. Search, or filter by category. Your picks appear under **Selected flags**; click × to remove one. tar takes one operation (`-c`, `-x`, `-t` and so on), so picking another swaps it out.\n\n## 3. Fill in the paths\n\nFill in **Source-Directory**, **Destination-Directory** and **Target File or Folder**. For rsync, tar and scp, add **REMOTE** (`user@host`) to copy to or from another machine over SSH. For scp, pick **Send to REMOTE** (from this machine to REMOTE) or **Get from REMOTE** (from REMOTE to this machine); the fields that are on REMOTE are marked. cp only copies on this machine, so it has no REMOTE field.\n\n## 4. Monitor progress (optional)\n\nTurn on **Monitor progress** for a live progress line (rsync, overall or per file), a progress bar with `pv` (tar), the `progress` tool following cp, or scp's built-in meter (turning it off adds `-q`). It doesn't use any of your ten flags.\n\n## 5. Copy the command\n\nClick **Copy**. Switch between **Short flags** and **Long flags** to change the style (scp only has short flags, so the switch is off there). Under the command, FlagForge gives the matching restore command (rsync, cp and scp) or unpack command (tar), and a command to check what's inside first.\n",
-  "group": "FlagForge",
+  "body": "## 1. Choose rsync, tar, cp or scp\n\nUse the switch at the top of the app. Each command keeps its own flags and paths.\n\n## 2. Pick flags\n\nPick up to ten flags from the **Flags** list. Search, or filter by category. Your picks appear under **Selected flags**; click × to remove one. tar takes one operation (`-c`, `-x`, `-t` and so on), so picking another swaps it out.\n\n## 3. Fill in the paths\n\nFill in **Source-Directory**, **Destination-Directory** and **Target File or Folder**. For rsync, tar and scp, add **REMOTE** (`user@host`) to copy to or from another machine over SSH. For scp, pick **Send to REMOTE** (from this machine to REMOTE) or **Get from REMOTE** (from REMOTE to this machine); the fields that are on REMOTE are marked. cp only copies on this machine, so it has no REMOTE field.\n\n## 4. Monitor progress (optional)\n\nTurn on **Monitor progress** for a live progress line (rsync, overall or per file), a progress bar with `pv` (tar), the `progress` tool following cp, or scp's built-in meter (turning it off adds `-q`). It doesn't use any of your ten flags.\n\n## 5. Copy the command\n\nClick **Copy**. Switch between **Short flags** and **Long flags** to change the style (scp only has short flags, so the switch is off there). Under the command, lɪnʊksForge gives the matching restore command (rsync, cp and scp) or unpack command (tar), and a command to check what's inside first.\n",
+  "group": "Linux-Flags",
   "order": 2
  },
  {
   "id": "flagforge-overview",
-  "title": "FlagForge — Overview",
+  "title": "Linux-Flags — Overview",
   "section": "d'Forge",
   "category": "d'Forge",
   "tags": [
@@ -195,12 +195,12 @@
    "restore",
    "cli"
   ],
-  "summary": "What FlagForge is: an rsync, tar, cp and scp command builder that explains every flag as you pick it.",
+  "summary": "What lɪnʊksForge is: an rsync, tar, cp and scp command builder that explains every flag as you pick it.",
   "created": "2026-12-02T07:30:00Z",
   "updated": "2026-12-13T04:30:00Z",
-  "body": "## What it is\n\nFlagForge builds `rsync`, `tar`, `cp` and `scp` commands one flag at a time. It covers 54 rsync flags, 52 tar flags, 29 cp flags and 21 scp flags, grouped by category and searchable, with up to ten flags per command.\n\n## What you get\n\n- The full command, ready to copy, with short or long flags.\n- A plain-English summary of what the command will do.\n- A breakdown of every flag and path in the command.\n- Warnings for risky or conflicting choices, such as `--delete` without a dry run, `cp` or `scp` overwriting files without asking, or `scp` refusing a folder without `-r`.\n- The matching restore command (rsync, cp and scp) or unpack command (tar).\n\n## Where your choices are kept\n\nYour flags and paths are saved in this browser, so the app opens where you left off.\n",
-  "group": "FlagForge",
-  "groupTitle": "FlagForge: rsync, tar, cp & scp command builder",
+  "body": "## What it is\n\nlɪnʊksForge builds `rsync`, `tar`, `cp` and `scp` commands one flag at a time. It covers 54 rsync flags, 52 tar flags, 29 cp flags and 21 scp flags, grouped by category and searchable, with up to ten flags per command.\n\n## What you get\n\n- The full command, ready to copy, with short or long flags.\n- A plain-English summary of what the command will do.\n- A breakdown of every flag and path in the command.\n- Warnings for risky or conflicting choices, such as `--delete` without a dry run, `cp` or `scp` overwriting files without asking, or `scp` refusing a folder without `-r`.\n- The matching restore command (rsync, cp and scp) or unpack command (tar).\n\n## Where your choices are kept\n\nYour flags and paths are saved in this browser, so the app opens where you left off.\n",
+  "group": "Linux-Flags",
+  "groupTitle": "Linux-Flags: rsync, tar, cp & scp command builder",
   "order": 1
  },
  {

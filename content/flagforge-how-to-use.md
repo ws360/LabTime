@@ -1,11 +1,11 @@
 ---
-title: FlagForge — How to use it
-group: FlagForge
+title: Linux-Flags — How to use it
+group: Linux-Flags
 order: 2
 section: d'Forge
 category: d'Forge
 tags: [rsync, tar, cp, scp, ssh, backup, restore, cli]
-summary: Build an rsync, tar, cp or scp command in FlagForge, step by step.
+summary: Build an rsync, tar, cp or scp command in lɪnʊksForge, step by step.
 created: 2026-12-02T07:30:00Z
 updated: 2026-12-13T04:30:00Z
 ---
@@ -28,4 +28,4 @@ Turn on **Monitor progress** for a live progress line (rsync, overall or per fil
 
 ## 5. Copy the command
 
-Click **Copy**. Switch between **Short flags** and **Long flags** to change the style (scp only has short flags, so the switch is off there). Under the command, FlagForge gives the matching restore command (rsync, cp and scp) or unpack command (tar), and a command to check what's inside first.
+Click **Copy**. Switch between **Short flags** and **Long flags** to change the style (scp only has short flags, so the switch is off there). Under the command, lɪnʊksForge gives the matching restore command (rsync, cp and scp) or unpack command (tar), and a command to check what's inside first.

@@ -6,7 +6,7 @@ Each guide can set a short label in its front matter:
     about: lab DNS/DHCP
 
 The description lists every label once, in this order: lab guides oldest first,
-then apps and tools (section d'Forge) oldest first. A group (such as FlagForge)
+then apps and tools (section d'Forge) oldest first. A group (such as Linux-Flags)
 counts once: put `about:` on any one of its pages. Overview pages are skipped.
 A guide with no `about:` falls back to its group name, or its title up to the
 first ":" or "(".

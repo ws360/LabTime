@@ -1,4 +1,4 @@
-name: Sync FlagForge to Linux-Flags
+name: Sync lɪnʊksForge to Linux-Flags
 
 # Copies FlagForge from LabTime into the ws360/Linux-Flags repo whenever
 # the app or its guides change on main. LabTime is the source of truth:
@@ -79,7 +79,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Sync FlagForge from LabTime ${GITHUB_SHA::7}" \
+          git commit -m "Sync lɪnʊksForge from LabTime ${GITHUB_SHA::7}" \
                      -m "Source: https://github.com/${GITHUB_REPOSITORY}/commit/${GITHUB_SHA}"
           git push
-          echo "### FlagForge synced to [ws360/Linux-Flags](https://github.com/ws360/Linux-Flags)" >> "$GITHUB_STEP_SUMMARY"
+          echo "### lɪnʊksForge synced to [ws360/Linux-Flags](https://github.com/ws360/Linux-Flags)" >> "$GITHUB_STEP_SUMMARY"

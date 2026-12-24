@@ -462,8 +462,8 @@ const DEFAULT_SECTION = 'eve-ng';
 const CAT_LOGO = {};
 // Faded line art on the far right of a page's header, drawn in the text colour (like the welcome banner).
 const ANVIL = {src: 'assets/anvil-1.png', ar: '487/480'};
-const FF_ART = {src: 'assets/filetransfer2-matrix-v4.png', ar: '640/630', h: '190px', capX: '50%', cap: ['lɪnʊks', 'FlagForge:~#']};
-const AZ_ART = {src: 'assets/azure-lifecycle-art.png', ar: '640/630', h: '190px', capX: '50%', cap: ['azure', 'Lifecycle:~#']};
+const FF_ART = {src: 'assets/filetransfer2-matrix-v4.png', ar: '640/630', h: '190px', capX: '50%', cap: ['lɪnʊks', "d'Forge:~#"]};
+const AZ_ART = {src: 'assets/azure-lifecycle-art.png', ar: '640/630', h: '190px', capX: '50%', cap: ['azure', "d'Forge:~#"]};
 const ANVIL_HD = {src: 'assets/anvil-1-enhanced.png', ar: '710/640'};
 // A platform's name set in its logo's lettering (JetBrains Mono: first part medium in the accent, second extra-bold).
 const WORDMARK = {'CloudCave': ['Cloud', 'Cave']};
@@ -915,6 +915,9 @@ addEventListener('resize', alignOvArt);
 try { document.fonts && document.fonts.ready.then(alignOvArt); } catch (e) {}
 function renderDoc(id) {
   view = 'doc';
+  // Old addresses of renamed guides keep working.
+  const MOVED = {flagforge: 'linux-flags'};
+  if (MOVED[id] && !docs.some(x => x.id === id)) { location.replace('#doc-' + MOVED[id]); return; }
   const d = docs.find(x => x.id === id);
   const g = !d && guides().find(x => x.pages && slugify(x.group) === id);
   if (g) { location.replace('#doc-' + g.id); return; }

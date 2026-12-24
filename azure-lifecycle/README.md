@@ -1,6 +1,6 @@
 # Microsoft Azure Lifecycle Manager
 
-`azure@Lifecycle:~#`
+`azure@d'Forge:~#`
 
 **Which Azure services are current, which are retiring, when support ends and what to move to.** A single-page web app, shown on the site at [d'Forge / Microsoft Azure Lifecycle Manager](https://ws360.github.io/LabTime/#doc-azure-lifecycle).
 
