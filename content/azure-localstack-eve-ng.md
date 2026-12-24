@@ -2,7 +2,7 @@
 title: LocalStack for Azure on EVE-NG Pro
 section: CloudCave
 category: CloudCave
-logo: localstack-1.png
+logo: assets/localstack-1.png
 tags: [localstack, azure, az-cli, lstk, dnsmasq, docker, sysbox, eve-ng-pro]
 summary: Drive a LocalStack for Azure node in EVE-NG Pro with the Azure CLI from Windows, WSL and lab nodes: lab DNS, lstk setup, and storage with Docker-in-Docker.
 about: LocalStack
@@ -18,7 +18,7 @@ The hard part is DNS, not LocalStack. The emulator serves every Azure endpoint u
 
 The fix is a DNS server that answers `*.localhost.localstack.cloud` with the node's IP. The hostnames stay the same, so LocalStack's TLS certificate still matches and HTTPS works without disabling verification.
 
-![Clients resolve LocalStack names through lab DNS, then call the node on port 4566](azure-localstack-lab-layout.png)
+![Clients resolve LocalStack names through lab DNS, then call the node on port 4566](assets/azure-localstack-lab-layout.png)
 
 Each client asks the DNS server for a LocalStack name, gets the node's IP back, then calls the emulator over HTTPS on port 4566. The node itself needs internet access for its license check at startup.
 

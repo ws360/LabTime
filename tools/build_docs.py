@@ -13,7 +13,7 @@ Front matter between --- lines sets the metadata:
                                # a group counts as one guide (address #doc-<group>, e.g. #doc-flagforge)
     group_title: FlagForge: rsync & tar command builder   # optional, on any one page: the guide's title in lists
     order: 1                   # optional: position within the group
-    logo: localstack-1.png     # optional: a .png in the repo root shown faded in the guide's header
+    logo: assets/localstack-1.png   # optional: a .png in assets/ shown faded in the guide's header
     overview: true             # optional: the platform's overview (landing) page; not counted as a guide
     list_title: Apps and tools # optional, overview pages: heading of the generated guide list (default Guides)
     headline: Apps and tools built in the lab   # optional, overview pages: big line in the green banner
@@ -76,8 +76,8 @@ def parse(path: Path) -> dict:
         doc["embed"] = embed
     logo = meta.get("logo", "")
     if logo:
-        if not re.match(r"^[a-z0-9][a-z0-9-]{0,60}\.png$", logo) or not (ROOT / logo).is_file():
-            raise SystemExit(f"{path.name}: logo must name a .png file in the repo root")
+        if not re.match(r"^assets/[a-z0-9][a-z0-9-]{0,60}\.png$", logo) or not (ROOT / logo).is_file():
+            raise SystemExit(f"{path.name}: logo must name a .png file in assets/, e.g. assets/localstack-1.png")
         doc["logo"] = logo
     if str(meta.get("overview", "")).lower() == "true":
         doc["overview"] = True
