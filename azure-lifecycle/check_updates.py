@@ -1,4 +1,4 @@
-"""Checks Microsoft's Azure Updates feed and updates the services in Azure Lifecycle Manager.
+"""Checks Microsoft's Azure Updates feed and updates the services in Microsoft Azure Lifecycle Manager.
 
     python3 azure-lifecycle/check_updates.py --dry-run    show what would change, save nothing
     python3 azure-lifecycle/check_updates.py              update services.json and the page

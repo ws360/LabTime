@@ -7,7 +7,7 @@ category: d'Forge
 tags: [azure, lifecycle, retirement, end-of-support, migration]
 summary: Find an Azure service, see when its support ends and what to move to, step by step.
 created: 2026-12-24T06:00:00Z
-updated: 2026-12-24T06:50:00Z
+updated: 2026-12-24T07:00:00Z
 ---
 
 ## 1. Start on the Dashboard

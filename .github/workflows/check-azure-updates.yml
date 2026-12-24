@@ -1,6 +1,6 @@
 name: Check Microsoft for Azure updates
 
-# Keeps Azure Lifecycle Manager current: reads Microsoft's Azure Updates feed,
+# Keeps Microsoft Azure Lifecycle Manager current: reads Microsoft's Azure Updates feed,
 # updates azure-lifecycle/services.json and azure-lifecycle.html on main, and
 # republishes the site. Needs no secret.
 
@@ -57,7 +57,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add azure-lifecycle azure-lifecycle.html
           git diff --cached --quiet && exit 0
-          git commit -m "Azure Lifecycle Manager: weekly check of Microsoft's feed"
+          git commit -m "Microsoft Azure Lifecycle Manager: weekly check of Microsoft's feed"
           git pull --rebase origin main
           git push origin HEAD:main
           gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main
