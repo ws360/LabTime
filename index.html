@@ -463,6 +463,7 @@ const CAT_LOGO = {};
 // Faded line art on the far right of a page's header, drawn in the text colour (like the welcome banner).
 const ANVIL = {src: 'assets/anvil-1.png', ar: '487/480'};
 const FF_ART = {src: 'assets/filetransfer2-matrix-v4.png', ar: '640/630', h: '190px', capX: '50%', cap: ['lɪnʊks', 'FlagForge:~#']};
+const AZ_ART = {src: 'assets/azure-lifecycle-art.png', ar: '640/630', h: '190px', capX: '50%', cap: ['azure', 'Lifecycle:~#']};
 const ANVIL_HD = {src: 'assets/anvil-1-enhanced.png', ar: '710/640'};
 // A platform's name set in its logo's lettering (JetBrains Mono: first part medium in the accent, second extra-bold).
 const WORDMARK = {'CloudCave': ['Cloud', 'Cave']};
@@ -479,7 +480,7 @@ const OV_ART = {'cloudcave-overview': {src: 'assets/cloudcave-photo.jpg?v=' + AR
 // link: a faint clickable link centred just under the art (the art stays where it would be without it).
 // Sized to the banner (no fixed header height): anchored at the top, a little taller than the banner, so the tail runs off its bottom edge.
 const KALI_ART = {src: 'assets/kali-dragon.png', ar: '720/536', h: '122%', top: true};
-const DOC_ART = {'flagforge-overview': FF_ART, 'flagforge-how-to-use': FF_ART, 'flagforge-app': FF_ART, 'kali-instance-recovery': KALI_ART};
+const DOC_ART = {'flagforge-overview': FF_ART, 'flagforge-how-to-use': FF_ART, 'flagforge-app': FF_ART, 'azure-lifecycle-overview': AZ_ART, 'azure-lifecycle-how-to-use': AZ_ART, 'kali-instance-recovery': KALI_ART};
 const LOGO_RE = /^assets\/[a-z0-9][a-z0-9-]{0,60}\.png$/;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let layout = (store => { try { const v = localStorage.getItem('labtime-layout'); return v === 'grid' ? 'grid' : 'list'; } catch (e) { return 'list'; } })();

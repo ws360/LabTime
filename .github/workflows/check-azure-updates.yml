@@ -1,0 +1,69 @@
+name: Check Microsoft for Azure updates
+
+# Keeps Azure Lifecycle Manager current: reads Microsoft's Azure Updates feed,
+# updates azure-lifecycle/services.json and azure-lifecycle.html on main, and
+# republishes the site. Needs no secret.
+
+on:
+  schedule:
+    - cron: "17 12 * * 1"   # Mondays at 12:17 UTC: 6:17 AM Central, 7:17 AM in summer
+  workflow_dispatch:         # "Run workflow" button for a manual check
+  pull_request:              # tests changes, and saves nothing
+    paths:
+      - azure-lifecycle/**
+      - azure-lifecycle.html
+      - .github/workflows/check-azure-updates.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: azure-updates-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+
+jobs:
+  test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover azure-lifecycle
+      - name: Read Microsoft's live feed without saving
+        run: python3 azure-lifecycle/check_updates.py --dry-run
+
+  update:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write   # save the updated list
+      issues: write     # open the report
+      actions: write    # start pages.yml: a push made by a workflow doesn't start it
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Check Microsoft's feed
+        run: python3 azure-lifecycle/check_updates.py --report "$RUNNER_TEMP/report.md"
+      - name: Test the result
+        run: python3 -m unittest discover azure-lifecycle
+      - name: Save and republish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add azure-lifecycle azure-lifecycle.html
+          git diff --cached --quiet && exit 0
+          git commit -m "Azure Lifecycle Manager: weekly check of Microsoft's feed"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main
+      - name: Open a report if there is something to read
+        run: |
+          [ -s "$RUNNER_TEMP/report.md" ] || exit 0
+          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+          head -c 60000 "$RUNNER_TEMP/report.md" > "$RUNNER_TEMP/issue.md"
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "Azure updates: $(date +%F)" --body-file "$RUNNER_TEMP/issue.md"
