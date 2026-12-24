@@ -4,7 +4,7 @@ from datetime import date
 
 from flask import Blueprint, jsonify, render_template, Response
 
-from models import SERVICES
+from models import SERVICES, last_checked
 
 main_bp = Blueprint("main", __name__)
 
@@ -45,7 +45,7 @@ def _get_services() -> list[dict]:
 
 @main_bp.route("/")
 def index():
-    return render_template("index.html")
+    return render_template("index.html", last_checked=last_checked())
 
 
 @main_bp.route("/api/services")
