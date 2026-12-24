@@ -78,11 +78,6 @@ h2{font:700 20px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 10px;letter-spaci
 .due time{font:500 13.5px var(--mono);color:var(--pale)}
 .due em{font:600 13.5px var(--mono);font-style:normal;color:var(--ice)}
 .due em.soon{color:var(--amber)}
-.risk{display:grid;grid-template-columns:5em minmax(0,1fr) 2.6em;gap:8px 12px;align-items:center;font-size:15px}
-.risk i{height:10px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
-.risk i::before{content:"";display:block;height:100%;width:var(--w);background:var(--c);border-radius:99px}
-.risk b{text-align:right;font-weight:600}
-.risk+.cap{margin-top:10px}
 /* Service list */
 .phead{display:flow-root;position:sticky;top:var(--hh,0px);z-index:5;background:var(--bg);padding:12px 0 2px;margin-top:-12px}
 .phead.stuck{box-shadow:0 8px 8px -8px rgba(0,0,0,.25)}
@@ -192,7 +187,6 @@ i.on{background:linear-gradient(90deg,light-dark(#0078d4,#4da6ff),transparent);o
     <div><h2>At a glance</h2><nav class="tiles" id="tiles" aria-label="Lists of services"></nav></div>
     <div class="sec" id="picked"><h2>Selected service</h2><div class="card" id="card" aria-live="polite"></div></div>
     <div class="sec"><h2>Next deadlines</h2><div id="due"></div></div>
-    <div class="sec"><h2>Risk</h2><div class="risk" id="risk"></div><p class="cap">Critical: support has ended, or ends within a year. High: retiring later, or no end date given. Medium: still supported, but a replacement is listed.</p></div>
   </section>
   <section id="dash" aria-label="Dashboard" hidden>
     <div class="box w"><h2>Next deadlines</h2><div id="d-due"></div></div>
@@ -257,10 +251,6 @@ function cardHTML(){
 }
 function due(){
   $("due").innerHTML=next.slice(0,6).map(s=>`<button class="due" data-pick="${esc(s.name)}"><time datetime="${s.eolDate}">${fmt(s.eolDate)}</time><span>${esc(s.name)}</span><em class="${tone(s)}">${num(s.days)} days</em></button>`).join("")||'<p class="cap">Nothing in the list has a future end date.</p>';
-}
-function risk(){
-  const C=["#ff6f59","#ffc857","#deecf9","#8ec8f6"];
-  $("risk").innerHTML=RISKS.map((r,i)=>{const n=S.filter(s=>s.risk===i).length;return`<span>${r}</span><i style="--w:${n/S.length*100}%;--c:${C[i]}"></i><b>${n}</b>`}).join("");
 }
 const DOT=["light-dark(#dc2626,#ff7b72)","light-dark(#ea580c,#ff9a5c)","light-dark(#d99a00,#ffc857)","light-dark(#16a34a,#5fd38a)"];
 function dash(){
@@ -388,7 +378,7 @@ $("q").addEventListener("input",()=>{cats();list()});
 $("sort").addEventListener("change",list);
 
 $("chk").textContent="Checked with Microsoft "+fmt(D.lastChecked);
-card();due();risk();dash();route(false);
+card();due();dash();route(false);
 
 /* The banner shrinks as you scroll, and search stays under it (same as FlagForge). Shrinking it moves the page up by
    about 130px, so it starts well past that point. On small screens the banner simply scrolls away. */
