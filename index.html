@@ -214,7 +214,7 @@ body.compact .edhead h1{font-size:22px}
 .hero{overflow:hidden}
 .hero .wrap{position:relative}
 .hero-art{position:absolute;right:max(4vw,16px);top:0;bottom:0;display:flex;align-items:center;pointer-events:none}
-.hero-art i{display:block;height:275px;aspect-ratio:343/320;background:var(--band-ink);opacity:.14;-webkit-mask:url(labtime-1.png) center/contain no-repeat;mask:url(labtime-1.png) center/contain no-repeat}
+.hero-art i{display:block;height:275px;aspect-ratio:343/320;background:var(--band-ink);opacity:.14;-webkit-mask:url(assets/labtime-1.png) center/contain no-repeat;mask:url(assets/labtime-1.png) center/contain no-repeat}
 body.compact .hero-art{display:none}
 @media(max-width:900px){.hero-art{display:none}}
 /* Welcome / overview (landing page at #) */
@@ -253,7 +253,7 @@ body.compact .stats .when b{font-size:14px}
 .stats .when{margin-left:auto;text-align:right;align-self:flex-end}
 .stats .when b{font-size:17px;font-weight:500}
 .w-art{position:absolute;right:max(4vw,16px);top:0;bottom:0;display:flex;align-items:center;pointer-events:none}
-.w-art i{display:block;height:min(340px,70%);aspect-ratio:var(--ar,343/320);background:var(--band-ink);opacity:.15;-webkit-mask:var(--m,url(labtime-1.png)) center/contain no-repeat;mask:var(--m,url(labtime-1.png)) center/contain no-repeat}
+.w-art i{display:block;height:min(340px,70%);aspect-ratio:var(--ar,343/320);background:var(--band-ink);opacity:.15;-webkit-mask:var(--m,url(assets/labtime-1.png)) center/contain no-repeat;mask:var(--m,url(assets/labtime-1.png)) center/contain no-repeat}
 .wsec{padding-top:clamp(44px,6vw,76px)}
 .wsec>h2{font-size:clamp(26px,3vw,34px)}
 .kicker{color:var(--accent);font-size:15px;font-weight:400;letter-spacing:.07em;margin-bottom:12px}
@@ -458,19 +458,19 @@ const ID_RE = /^[a-z0-9][a-z0-9-]{0,79}$/;
 const EMBED_RE = /^[a-z0-9][a-z0-9-]{0,60}\.html$/;
 const LIMIT = 250000;
 const DEFAULT_SECTION = 'eve-ng';
-// Guide header logo: a guide's own `logo` (front matter, a .png in the repo root), else its category's.
+// Guide header logo: a guide's own `logo` (front matter, a .png in assets/), else its category's.
 const CAT_LOGO = {};
 // Faded line art on the far right of a page's header, drawn in the text colour (like the welcome banner).
-const ANVIL = {src: 'anvil-1.png', ar: '487/480'};
-const FF_ART = {src: 'filetransfer2-matrix-v4.png', ar: '640/630', h: '190px', capX: '50%', cap: ['lɪnʊks', 'FlagForge:~#']};
-const ANVIL_HD = {src: 'anvil-1-enhanced.png', ar: '710/640'};
+const ANVIL = {src: 'assets/anvil-1.png', ar: '487/480'};
+const FF_ART = {src: 'assets/filetransfer2-matrix-v4.png', ar: '640/630', h: '190px', capX: '50%', cap: ['lɪnʊks', 'FlagForge:~#']};
+const ANVIL_HD = {src: 'assets/anvil-1-enhanced.png', ar: '710/640'};
 // A platform's name set in its logo's lettering (JetBrains Mono: first part medium in the accent, second extra-bold).
 const WORDMARK = {'CloudCave': ['Cloud', 'Cave']};
 const wordmark = s => (w => w ? `<span class="wm"><span class="wm-a">${esc(w[0])}</span><span class="wm-b">${esc(w[1])}</span></span>` : esc(s))(WORDMARK[s]);
 // Bump ART_V whenever a banner art file changes: GitHub Pages lets browsers keep files for 10 minutes,
 // so a new ?v= makes a normal refresh fetch the new art instead of a cached copy.
 const ART_V = '2026-12-22.5';
-const OV_ART = {'cloudcave-overview': {src: 'assets/cloudcave-photo.jpg?v=' + ART_V, ar: '1/1', h: 'min(318px, 86%)', o: '.3', r: '24px', img: true, soft: true}, 'dforge-overview': {src: 'forge-smith-workshop-v3.png', ar: '656/760', h: 'min(400px, 88%)', onLine: true}, 'eve-ng-overview': {src: 'eve-ng-logo.png', ar: '2271/919', h: 'min(167px, 59%)', o: '.10', r: '24px', link: {href: 'https://www.eve-ng.net', text: 'www.eve-ng.net'}}};
+const OV_ART = {'cloudcave-overview': {src: 'assets/cloudcave-photo.jpg?v=' + ART_V, ar: '1/1', h: 'min(318px, 86%)', o: '.3', r: '24px', img: true, soft: true}, 'dforge-overview': {src: 'assets/forge-smith-workshop-v3.png', ar: '656/760', h: 'min(400px, 88%)', onLine: true}, 'eve-ng-overview': {src: 'assets/eve-ng-logo.png', ar: '2271/919', h: 'min(167px, 59%)', o: '.10', r: '24px', link: {href: 'https://www.eve-ng.net', text: 'www.eve-ng.net'}}};
 // img: show the art as itself (a logo or photo), not as line art in the text colour; with o it fades.
 // soft: a photo's edges fade into the band instead of ending at a hard square.
 // layers: more layers laid exactly over the art, bottom to top, each in its own colour and opacity
@@ -478,9 +478,9 @@ const OV_ART = {'cloudcave-overview': {src: 'assets/cloudcave-photo.jpg?v=' + AR
 // o: the art's opacity (default .15; a solid logo reads heavier than line art). r: its distance from the band's right edge.
 // link: a faint clickable link centred just under the art (the art stays where it would be without it).
 // Sized to the banner (no fixed header height): anchored at the top, a little taller than the banner, so the tail runs off its bottom edge.
-const KALI_ART = {src: 'kali-dragon.png', ar: '720/536', h: '122%', top: true};
+const KALI_ART = {src: 'assets/kali-dragon.png', ar: '720/536', h: '122%', top: true};
 const DOC_ART = {'flagforge-overview': FF_ART, 'flagforge-how-to-use': FF_ART, 'flagforge-app': FF_ART, 'kali-instance-recovery': KALI_ART};
-const LOGO_RE = /^[a-z0-9][a-z0-9-]{0,60}\.png$/;
+const LOGO_RE = /^assets\/[a-z0-9][a-z0-9-]{0,60}\.png$/;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let layout = (store => { try { const v = localStorage.getItem('labtime-layout'); return v === 'grid' ? 'grid' : 'list'; } catch (e) { return 'list'; } })();
 const REPO = 'ws360/LabTime', BRANCH = 'main';
