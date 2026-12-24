@@ -12,13 +12,13 @@ Runbooks and fixes from an EVE-NG Pro home lab: what broke, why, and the exact c
 
 **[Browse the guides on the site](https://ws360.github.io/LabTime/)** · [Add a guide](#add-a-guide)
 
-**A Workstation360 product** · [LabTime](https://ws360.github.io/LabTime/) · [Linux-Flags](https://ws360.github.io/Linux-Flags/)
+**A Workstation360 project** · [LabTime](https://ws360.github.io/LabTime/) · [Linux-Flags](https://ws360.github.io/Linux-Flags/)
 
 ## The Workstation360 family
 
 LabTime and Linux-Flags are both built and maintained by **Workstation360 (WS360)**. They share the same FlagForge app.
 
-| Product | What it is | Site | Repo |
+| Project | What it is | Site | Repo |
 |---|---|---|---|
 | **LabTime** | Workstation360's lab documentation hub: hands-on Linux and cloud lab guides (lɪnʊksCave, cloudCave), with FlagForge built in. | [ws360.github.io/LabTime](https://ws360.github.io/LabTime/) | [ws360/LabTime](https://github.com/ws360/LabTime) |
 | **Linux-Flags** | FlagForge on its own: the rsync, tar, cp & scp command builder as a standalone app. | [ws360.github.io/Linux-Flags](https://ws360.github.io/Linux-Flags/) | [ws360/Linux-Flags](https://github.com/ws360/Linux-Flags) |
