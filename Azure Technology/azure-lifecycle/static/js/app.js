@@ -14,6 +14,7 @@ function init() {
   renderTable();
   renderTimeline();
   renderAlerts();
+  applyRoute();
 }
 
 function populateFilters() {
@@ -43,12 +44,12 @@ function renderDashboard() {
   const critical = services.filter(s => s.risk === 'Critical').length;
 
   document.getElementById('statsGrid').innerHTML = `
-    <div class="stat-card total"><div class="stat-label">Total Services Tracked</div><div class="stat-value">${total}</div><div class="stat-sub">Across ${new Set(services.map(s => s.category)).size} categories</div></div>
-    <div class="stat-card ga"><div class="stat-label">Generally Available</div><div class="stat-value">${ga}</div><div class="stat-sub">Active and supported</div></div>
-    <div class="stat-card preview"><div class="stat-label">In Preview</div><div class="stat-value">${preview}</div><div class="stat-sub">Not yet GA</div></div>
-    <div class="stat-card deprecated"><div class="stat-label">Deprecated</div><div class="stat-value">${deprecated}</div><div class="stat-sub">Migration recommended</div></div>
-    <div class="stat-card eol"><div class="stat-label">End of Life</div><div class="stat-value">${eol}</div><div class="stat-sub">No longer supported</div></div>
-    <div class="stat-card critical"><div class="stat-label">Critical Risk</div><div class="stat-value">${critical}</div><div class="stat-sub">Immediate action required</div></div>
+    <a class="stat-card total" href="#catalog/all"><div class="stat-label">Total Services Tracked</div><div class="stat-value">${total}</div><div class="stat-sub">Across ${new Set(services.map(s => s.category)).size} categories</div></a>
+    <a class="stat-card ga" href="#catalog/ga"><div class="stat-label">Generally Available</div><div class="stat-value">${ga}</div><div class="stat-sub">Active and supported</div></a>
+    <a class="stat-card preview" href="#catalog/preview"><div class="stat-label">In Preview</div><div class="stat-value">${preview}</div><div class="stat-sub">Not yet GA</div></a>
+    <a class="stat-card deprecated" href="#catalog/deprecated"><div class="stat-label">Deprecated</div><div class="stat-value">${deprecated}</div><div class="stat-sub">Migration recommended</div></a>
+    <a class="stat-card eol" href="#catalog/eol"><div class="stat-label">End of Life</div><div class="stat-value">${eol}</div><div class="stat-sub">No longer supported</div></a>
+    <a class="stat-card critical" href="#catalog/critical"><div class="stat-label">Critical Risk</div><div class="stat-value">${critical}</div><div class="stat-sub">Immediate action required</div></a>
   `;
   document.getElementById('alertBadge').textContent = critical;
 
@@ -344,23 +345,48 @@ function closeModal() {
 
 // ── Navigation ──
 
-function switchView(view) {
+// The address after # says what is shown: "#alerts", or "#catalog/eol" for a filtered catalog.
+// That lets the dashboard cards be real links, and makes Back and bookmarks work.
+
+const CATALOG_FILTERS = {
+  all: {},
+  ga: { status: 'GA' },
+  preview: { status: 'Preview' },
+  deprecated: { status: 'Deprecated' },
+  eol: { status: 'End of Life' },
+  critical: { risk: 'Critical' },
+};
+
+function goTo(route) {
+  if (location.hash === '#' + route) applyRoute();
+  else location.hash = route;
+}
+
+function applyRoute() {
+  const [view, filterName] = location.hash.slice(1).split('/');
+  showView(document.getElementById('view-' + view) ? view : 'dashboard');
+  if (view === 'catalog' && Object.hasOwn(CATALOG_FILTERS, filterName ?? '')) {
+    const filter = CATALOG_FILTERS[filterName];
+    document.getElementById('searchInput').value = '';
+    document.getElementById('filterCategory').value = '';
+    document.getElementById('filterStatus').value = filter.status || '';
+    document.getElementById('filterRisk').value = filter.risk || '';
+    renderTable();
+  }
+}
+
+function showView(view) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  document.getElementById('view-' + view)?.classList.add('active');
+  document.getElementById('view-' + view).classList.add('active');
   document.querySelectorAll('.nav-item[data-view]').forEach(n => n.classList.remove('active'));
   document.querySelector(`.nav-item[data-view="${view}"]`)?.classList.add('active');
 }
 
-function quickFilter(type) {
-  switchView('catalog');
-  if (type === 'eol') document.getElementById('filterStatus').value = 'End of Life';
-  else if (type === 'deprecated') document.getElementById('filterStatus').value = 'Deprecated';
-  else if (type === 'critical') {
-    document.getElementById('filterRisk').value = 'Critical';
-    document.getElementById('filterStatus').value = '';
-  }
-  filterTable();
-}
+function switchView(view) { goTo(view); }
+
+function quickFilter(type) { goTo('catalog/' + type); }
+
+window.addEventListener('hashchange', applyRoute);
 
 // ── Theme ──
 
