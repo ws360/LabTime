@@ -1,0 +1,93 @@
+name: Sync Azure Lifecycle Manager to LifeCycle
+
+# Copies Microsoft Azure Lifecycle Manager from LabTime into the ws360/LifeCycle
+# repo whenever the app or its guides change on main. LabTime is the source of
+# truth: edit the app here, not in LifeCycle (changes made there are overwritten).
+#
+#   LabTime                                  ->  LifeCycle
+#   azure-lifecycle.html                     ->  index.html
+#   content/azure-lifecycle-overview.md      ->  docs/azure-lifecycle-overview.md
+#   content/azure-lifecycle-how-to-use.md    ->  docs/azure-lifecycle-how-to-use.md
+#   content/azure-lifecycle-app.md           ->  docs/azure-lifecycle-app.md  (embed path -> ../index.html)
+#
+# The weekly check (check-azure-updates.yml) starts this workflow itself, because
+# a push made by a workflow doesn't.
+#
+# LifeCycle's README.md is its own and is never touched.
+#
+# Needs one repository secret in LabTime: LIFECYCLE_TOKEN, a fine-grained
+# personal access token limited to ws360/LifeCycle with
+# Repository permissions -> Contents: Read and write.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - azure-lifecycle.html
+      - content/azure-lifecycle-*.md
+      - .github/workflows/sync-lifecycle.yml
+  workflow_dispatch:      # "Run workflow" button, and the weekly check
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-lifecycle
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check for the LifeCycle token
+        env:
+          LIFECYCLE_TOKEN: ${{ secrets.LIFECYCLE_TOKEN }}
+        run: |
+          if [ -z "$LIFECYCLE_TOKEN" ]; then
+            echo "::error title=LIFECYCLE_TOKEN not set::Add a LIFECYCLE_TOKEN secret in LabTime (Settings > Secrets and variables > Actions): a fine-grained token for ws360/LifeCycle with Contents: Read and write."
+            exit 1
+          fi
+
+      - name: Check out LabTime
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          path: labtime
+          persist-credentials: false
+
+      - name: Check out LifeCycle
+        uses: actions/checkout@v5
+        with:
+          repository: ws360/LifeCycle
+          token: ${{ secrets.LIFECYCLE_TOKEN }}
+          path: lifecycle
+
+      - name: Copy the app and its guides
+        run: |
+          set -euo pipefail
+          src=labtime
+          dst=lifecycle
+          mkdir -p "$dst/docs"
+          cp "$src/azure-lifecycle.html" "$dst/index.html"
+          for f in overview how-to-use app; do
+            cp "$src/content/azure-lifecycle-$f.md" "$dst/docs/azure-lifecycle-$f.md"
+          done
+          sed -i 's#^embed: azure-lifecycle\.html$#embed: ../index.html#' "$dst/docs/azure-lifecycle-app.md"
+
+      - name: Commit and push to LifeCycle
+        run: |
+          set -euo pipefail
+          commit=$(git -C labtime rev-parse HEAD)
+          cd lifecycle
+          git add index.html docs/azure-lifecycle-*.md
+          if git diff --cached --quiet; then
+            echo "LifeCycle already matches LabTime; nothing to push."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sync Microsoft Azure Lifecycle Manager from LabTime ${commit::7}" \
+                     -m "Source: https://github.com/${GITHUB_REPOSITORY}/commit/${commit}"
+          git push
+          echo "### Microsoft Azure Lifecycle Manager synced to [ws360/LifeCycle](https://github.com/ws360/LifeCycle)" >> "$GITHUB_STEP_SUMMARY"
