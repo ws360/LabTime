@@ -113,6 +113,37 @@ h2{font:700 20px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 10px;letter-spaci
 .end.bad{color:var(--bad)}.end.soon{color:var(--soon)}
 .rt{text-align:right}
 @media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.rt,.end{text-align:start}}
+/* Timeline: full width, with the numbers in one strip above it */
+@media(min-width:900px){main.tl{grid-template-columns:minmax(0,1fr)}main.tl .build{position:static;max-height:none;overflow:visible}main.tl .tiles{grid-template-columns:repeat(6,minmax(0,1fr))}}
+main.tl .build .sec{display:none}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 10px;font-size:14px;color:var(--mut)}
+.key span{display:inline-flex;align-items:center;gap:7px}
+.key i{position:static;width:22px;height:10px}
+.key i.end,.key i.now{width:4px;height:14px}
+.years,.tr{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr)}   /* rem: both must be the same width, whatever their text size */
+.years{font:500 12.5px var(--mono);color:var(--mut);border-bottom:1px solid var(--line)}
+.years div{grid-column:2;position:relative;height:24px}
+.years span{position:absolute;padding-left:4px;border-left:1px solid var(--line);line-height:24px}
+.years span.cur{color:var(--selb);font-weight:600}
+.tr{width:100%;padding:0;border:0;border-top:1px solid var(--line);background:none;color:inherit;text-align:start;cursor:pointer;align-items:stretch}
+.tr:first-child{border-top:0}
+.tr:hover{background:var(--soft)}
+.tr[aria-expanded=true]{background:var(--sel)}
+.tr:focus-visible{outline:2px solid var(--selb);outline-offset:-2px}
+.tn{padding:8px 14px 8px 12px;font-weight:600;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.tn small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+.tn small.bad{color:var(--bad)}.tn small.soon{color:var(--soon)}
+.track{position:relative;min-height:44px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/var(--n)))}
+.track i,.key i{border-radius:3px;display:block}
+.track i{position:absolute;top:50%;height:16px;margin-top:-8px;min-width:3px}
+i.pre{background:light-dark(#7c5cd6,#a992f0)}i.ga{background:var(--selb)}i.dep{background:light-dark(#e59a00,#ffc857)}
+i.unk{background:linear-gradient(90deg,transparent,var(--selb))}
+i.on{background:linear-gradient(90deg,var(--selb),transparent);opacity:.45}
+.track i.end{width:4px;min-width:4px;height:26px;margin:-13px 0 0 -2px}i.end{background:var(--coral)}
+.track i.now{top:0;height:100%;width:2px;min-width:2px;margin:0 0 0 -1px;border-radius:0}i.now{background:var(--ink);opacity:.55}
+.tlcard{padding:12px 0 18px}.tlcard .card{color:#fff}.tlcard .back{display:none}
+.foot{margin:12px 0 0;font-size:14px;color:var(--mut)}
+@media(max-width:899px){main.tl .phead{position:static;box-shadow:none}.years,.tr{grid-template-columns:minmax(0,1fr)}.years div{grid-column:1}.years span:not(:nth-child(4n+1)){font-size:0;padding:0}.tn{padding-bottom:0}.track{min-height:34px}}
 .none{padding:24px 12px;color:var(--mut);border-top:1px solid var(--line);margin:0}
 .back{display:none}
 @media(max-width:899px){.back{display:inline-flex}}
@@ -123,11 +154,11 @@ h2{font:700 20px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 10px;letter-spaci
 <header class="top"><div class="in">
   <div><h1><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="14.5" fill="#0078d4" stroke="#deecf9" stroke-opacity=".28" stroke-width="2"/><g fill="none" stroke="#deecf9" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M27 46H18a10 10 0 0 1-1.5-19.9A15 15 0 0 1 45 22.5a10 10 0 0 1 7 4"/><circle cx="42" cy="41" r="11.5"/></g><path d="M42 34v7l5 3" fill="none" stroke="#ff6f59" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Azure Lifecycle Manager</h1><div class="tag">azure<span class="at">@</span>Lifecycle:~#</div><p>Which Azure services are current, which are retiring, when support ends and what to move to.</p></div>
   <div class="ctl">
-    <div class="seg" role="group" aria-label="View"><button data-view="list">All services</button><button data-view="dates">By end date</button></div>
+    <div class="seg" role="group" aria-label="View"><button data-view="list">All services</button><button data-view="dates">By end date</button><button data-view="timeline">Timeline</button></div>
     <div class="chk" id="chk"></div>
   </div>
 </div></header>
-<main>
+<main id="main">
   <section class="build" id="panel" aria-label="Summary and details">
     <div><h2>At a glance</h2><nav class="tiles" id="tiles" aria-label="Lists of services"></nav></div>
     <div class="sec" id="picked"><h2>Selected service</h2><div class="card" id="card" aria-live="polite"></div></div>
@@ -136,9 +167,10 @@ h2{font:700 20px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 10px;letter-spaci
   </section>
   <section class="pick" id="pick" aria-label="Services">
     <div class="phead" id="phead">
-      <h2>Services <small id="rc" role="status"></small></h2>
+      <h2><span id="lt">Services</span> <small id="rc" role="status"></small></h2>
       <div class="find"><input id="q" type="search" placeholder="Search services" aria-label="Search services"><select id="sort" aria-label="Sort by"><option value="risk">Highest risk first</option><option value="end">Earliest end date</option><option value="name">Name A to Z</option></select></div>
       <div class="cats" id="cats" role="group" aria-label="Category"></div>
+      <div id="axis" hidden></div>
     </div>
     <div class="list" id="list"></div>
   </section>
@@ -172,14 +204,18 @@ const badge=s=>`<span class="st ${CLS[s.status]}">${LABEL[s.status]}</span>`;
 const tone=s=>s.status==="End of Life"?"bad":s.days!==null&&s.days<365?"soon":"";
 const left=s=>s.days===null?(s.status==="Deprecated"?"No end date given":s.status==="End of Life"?"Support ended":"No end date"):s.days<0?"Ended "+num(-s.days)+(s.days===-1?" day":" days")+" ago":s.days===0?"Ends today":num(s.days)+(s.days===1?" day":" days")+" left";
 
+const VIEWS=["list","dates","timeline"];
+/* Addresses: "#eol" is a list, "#timeline" a view, "#timeline/eol" both. */
+const addr=(v,k)=>"#"+(v==="list"?k:k==="all"?v:v+"/"+k);
 function tiles(){
-  $("tiles").innerHTML=Object.entries(SHOW).map(([k,[label,f]])=>`<a class="tile ${TILE[k]||""}" href="#${k}"${k===show?' aria-current="true"':""}><b>${S.filter(f).length}</b><span>${label}</span></a>`).join("");
+  $("tiles").innerHTML=Object.entries(SHOW).map(([k,[label,f]])=>`<a class="tile ${TILE[k]||""}" href="${addr(view,k)}"${k===show?' aria-current="true"':""}><b>${S.filter(f).length}</b><span>${label}</span></a>`).join("");
 }
-function card(){
+function card(){$("card").innerHTML=cardHTML()}
+function cardHTML(){
   const s=S.find(x=>x.name===sel),r=(k,v)=>v?`<dt>${k}</dt><dd>${v}</dd>`:"";
-  $("card").innerHTML=`<h3>${esc(s.name)}</h3><div class="sub">${badge(s)}<span>${esc(s.category)}</span><span>${RISKS[s.risk]} risk</span></div>
+  return`<h3>${esc(s.name)}</h3><div class="sub">${badge(s)}<span>${esc(s.category)}</span><span>${RISKS[s.risk]} risk</span></div>
     <p class="left ${tone(s)}">${left(s)}</p><p class="desc">${esc(s.description)}</p>
-    <dl class="bd">${r("Support ends",s.eolDate&&fmt(s.eolDate))}${r("Move to",esc(s.replacement))}${r("Good to know",esc(s.notes))}${r("Retirement announced",s.deprecatedDate&&fmt(s.deprecatedDate))}${r("Launched",s.gaDate&&fmt(s.gaDate))}${r("Preview began",s.previewDate&&fmt(s.previewDate))}</dl>
+    <dl class="bd">${r("Support ends",s.eolDate&&fmt(s.eolDate))}${r("Move to",s.replacement&&esc(s.replacement[0].toUpperCase()+s.replacement.slice(1)))}${r("Good to know",esc(s.notes))}${r("Retirement announced",s.deprecatedDate&&fmt(s.deprecatedDate))}${r("Launched",s.gaDate&&fmt(s.gaDate))}${r("Preview began",s.previewDate&&fmt(s.previewDate))}</dl>
     ${s.steps?`<ol>${s.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}
     <div class="bar"><p class="cap">${s.checkedOn?"Status checked "+fmt(s.checkedOn):"Status not yet checked with Microsoft"}</p><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn back" data-back>Back to list</button>${s.sourceUrl?`<a class="btn" href="${esc(s.sourceUrl)}" target="_blank" rel="noopener">Microsoft's page</a>`:""}</span></div>`;
 }
@@ -198,6 +234,7 @@ function filtered(){
 const row=s=>`<button class="row" data-pick="${esc(s.name)}" aria-pressed="${s.name===sel}"><span class="nm">${esc(s.name)}<small>${esc(s.category)}</small></span><span class="rt">${badge(s)}</span><span class="d">${esc(s.replacement?"Move to "+s.replacement:s.description)}</span><span class="end ${tone(s)}">${s.eolDate?left(s):""}</span></button>`;
 function list(){
   let L=filtered(),html;
+  if(view==="timeline")return timeline(L);
   if(view==="dates"){
     L=L.filter(s=>s.eolDate);
     const past=L.filter(s=>s.days<0).reverse(),years={};
@@ -208,6 +245,42 @@ function list(){
   $("list").innerHTML=html||'<p class="none">No services match. Clear the search or choose another category.</p>';
   $("rc").textContent=(show==="all"?"":SHOW[show][0]+": ")+L.length+" of "+S.length;
 }
+/* ---- Service Lifecycle Timeline ---- */
+const dated=s=>s.previewDate||s.gaDate||s.eolDate;
+const yearsIn=S.flatMap(s=>[s.previewDate,s.gaDate,s.eolDate]).filter(Boolean).map(d=>+d.slice(0,4)).concat(now.getFullYear());
+const Y0=Math.min(...yearsIn),Y1=Math.max(...yearsIn)+1,N=Y1-Y0;   /* the axis fits the data, so it grows by itself */
+const at=t=>{const d=new Date(t),y=d.getUTCFullYear(),a=Date.UTC(y,0,1);return Math.max(0,Math.min(100,(y-Y0+(d-a)/(Date.UTC(y+1,0,1)-a))/N*100))};
+const bar=(c,a,b)=>b>a?`<i class="${c}" style="left:${a.toFixed(2)}%;width:${(b-a).toFixed(2)}%"></i>`:"";
+function bars(s){
+  const T=at(today),e=s.eolDate?at(day(s.eolDate)):null,p=s.previewDate?at(day(s.previewDate)):null,g=s.gaDate?at(day(s.gaDate)):null;
+  let h="";
+  if(p!==null)h+=bar("pre",p,g??e??T);
+  /* Retiring starts when Microsoft announced it or, if we don't have that date, today. */
+  const end=e??T,dep=s.deprecatedDate?at(day(s.deprecatedDate)):s.status==="Deprecated"?Math.min(T,end):end;
+  if(g!==null)h+=bar("ga",g,Math.min(dep,end));
+  else if(p===null)h+=bar("unk",Math.max(0,Math.min(dep,end)-100/N*2),Math.min(dep,end));
+  if(dep<end)h+=bar("dep",dep,end);
+  if(e===null&&s.status!=="End of Life")h+=bar("on",T,100);
+  if(e!==null)h+=`<i class="end" style="left:${e.toFixed(2)}%"></i>`;
+  return h+`<i class="now" style="left:${T.toFixed(2)}%"></i>`;
+}
+const when=s=>s.eolDate?(s.days<0?"Ended ":"Ends ")+fmt(s.eolDate):s.status==="Deprecated"?"Retiring, no end date given":s.gaDate?"Since "+s.gaDate.slice(0,4):"Preview since "+s.previewDate.slice(0,4);
+function timeline(all){
+  const L=all.filter(dated),miss=all.length-L.length;
+  $("list").innerHTML=(L.map(s=>`<button class="tr" data-tl="${esc(s.name)}" aria-expanded="false"><span class="tn">${esc(s.name)}<small class="${tone(s)}">${when(s)}</small></span><span class="track" style="--n:${N}" aria-hidden="true">${bars(s)}</span></button>`).join("")||'<p class="none">No services with dates match. Clear the search or choose another category.</p>')
+    +`<p class="foot">${miss?miss+(miss===1?" service has":" services have")+" no dates on record, so "+(miss===1?"it isn't":"they aren't")+" shown. ":""}Most launch and preview dates haven't been checked with Microsoft.</p>`;
+  $("rc").textContent=(show==="all"?"":SHOW[show][0]+": ")+L.length+" of "+S.length;
+}
+function openRow(b){
+  const was=b.getAttribute("aria-expanded")==="true";
+  document.querySelectorAll(".tlcard").forEach(x=>x.remove());
+  document.querySelectorAll(".tr").forEach(x=>x.setAttribute("aria-expanded","false"));
+  if(was)return;
+  sel=b.dataset.tl;card();b.setAttribute("aria-expanded","true");
+  b.insertAdjacentHTML("afterend",`<div class="tlcard"><div class="card">${cardHTML()}</div></div>`);
+}
+$("axis").innerHTML=`<div class="key"><span><i class="pre"></i>Preview</span><span><i class="ga"></i>Available</span><span><i class="dep"></i>Retiring</span><span><i class="end"></i>Support ends</span><span><i class="now"></i>Today</span><span><i class="unk"></i>Launch date not known</span></div><div class="years" aria-hidden="true"><div>${Array.from({length:N},(_,i)=>`<span style="left:${i/N*100}%"${Y0+i===now.getFullYear()?' class="cur"':""}>${Y0+i}</span>`).join("")}</div></div>`;
+
 function cats(){
   const names=[...new Set(S.map(s=>s.category))].sort((a,b)=>a.localeCompare(b));
   const changed=show!=="all"||cat!=="All"||$("q").value;
@@ -217,6 +290,9 @@ function all(){
   tiles();cats();list();
   document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));
   $("sort").hidden=view==="dates";
+  $("main").classList.toggle("tl",view==="timeline");
+  $("axis").hidden=view!=="timeline";
+  $("lt").textContent=view==="timeline"?"Service Lifecycle Timeline":"Services";
 }
 const wide=()=>matchMedia("(min-width:900px)").matches;
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth";
@@ -228,24 +304,29 @@ function pick(name){
 }
 function toList(){const y=$("pick").getBoundingClientRect().top+scrollY-hh();if(wide()?scrollY>y:true)scrollTo({top:Math.max(0,y),behavior:wide()?"auto":calm})}
 /* Each number links to an address (#eol), so Back and bookmarks work. */
-function route(jump){const k=location.hash.slice(1);const to=SHOW[k]?k:"all";if(jump){cat="All";$("q").value=""}show=to;all();if(jump)toList()}
+function route(jump){
+  const [a,b]=location.hash.slice(1).split("/"),v=VIEWS.includes(a)?a:"list",k=Object.hasOwn(SHOW,b??a)?b??a:"all";
+  if(jump&&k!==show){cat="All";$("q").value=""}   /* a number clears the filters; changing view keeps them */
+  view=v;show=k;all();if(jump)toList();
+}
 addEventListener("hashchange",()=>route(true));
 $("tiles").addEventListener("click",e=>{const a=e.target.closest("a");if(a&&a.hash===location.hash&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();route(true)}});
 
 function csv(){
   const cell=v=>{v=String(v??"");if(/^[=+\-@]/.test(v))v="'"+v;return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
-  const rows=[["Service","Category","Status","Support ends","Days left","Risk","Move to","Notes","Source","Checked on"],...(view==="dates"?filtered().filter(s=>s.eolDate):filtered()).map(s=>[s.name,s.category,LABEL[s.status],s.eolDate,s.days===null?"":s.days<0?"Ended":s.days,RISKS[s.risk],s.replacement,s.notes,s.sourceUrl,s.checkedOn])];
+  const rows=[["Service","Category","Status","Support ends","Days left","Risk","Move to","Notes","Source","Checked on","Preview began","Launched","Retirement announced"],...(view==="dates"?filtered().filter(s=>s.eolDate):view==="timeline"?filtered().filter(dated):filtered()).map(s=>[s.name,s.category,LABEL[s.status],s.eolDate,s.days===null?"":s.days<0?"Ended":s.days,RISKS[s.risk],s.replacement,s.notes,s.sourceUrl,s.checkedOn,s.previewDate,s.gaDate,s.deprecatedDate])];
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+rows.map(r=>r.map(cell).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));
   a.download="azure-lifecycle.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;const d=b.dataset;
   if(d.pick)pick(d.pick);
-  else if(d.view){view=d.view;all();toList()}
+  else if(d.view){const h=addr(d.view,show);if(location.hash!==h)location.hash=h;route(true)}
+  else if(d.tl)openRow(b)
   else if(d.cat){cat=d.cat;all();toList()}
   else if("back" in d)toList();
   else if("csv" in d)csv();
-  else if("clear" in d){cat="All";$("q").value="";if(show!=="all")location.hash="all";else all()}
+  else if("clear" in d){cat="All";$("q").value="";if(show!=="all")location.hash=addr(view,"all");else all()}
 });
 $("q").addEventListener("input",()=>{cats();list()});
 $("sort").addEventListener("change",list);

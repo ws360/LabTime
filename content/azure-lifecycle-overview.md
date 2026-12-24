@@ -9,7 +9,7 @@ tags: [azure, lifecycle, retirement, end-of-support, migration]
 summary: What Azure Lifecycle Manager is: a searchable list of Azure services showing which are current, which are retiring and what to move to.
 about: the Azure Lifecycle Manager
 created: 2026-12-24T06:00:00Z
-updated: 2026-12-24T06:00:00Z
+updated: 2026-12-24T06:30:00Z
 ---
 
 ## What it is
@@ -23,6 +23,7 @@ Azure Lifecycle Manager tracks more than 250 Azure services through their life: 
 - Search, categories and sorting across the whole list.
 - For retiring services: the replacement, migration notes and steps, and a link to Microsoft's page.
 - A view by end date, grouped by year.
+- A timeline that shows each service from preview to end of support.
 - The list you're looking at as a CSV file.
 
 ## Where the information comes from
