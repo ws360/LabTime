@@ -2,7 +2,7 @@
 
 `azure@d'Forge:~#`
 
-**Which Azure services are current, which are retiring, when support ends and what to move to.** A single-page web app, shown on the site at [d'Forge / Microsoft Azure Lifecycle Manager](https://labtime.workstation360.net/#doc-azure-lifecycle) and on its own at [Technology Lifecycle](https://ws360.github.io/Technology-Lifecycle/).
+**Which Azure services are current, which are retiring, when support ends and what to move to.** A single-page web app, shown on the site at [d'Forge / Microsoft Azure Lifecycle Manager](https://labtime.workstation360.net/#doc-azure-lifecycle) and on its own at [Technology Lifecycle](https://technology-lifecycle.workstation360.net/).
 
 > **Moved from `ws360/azure-lifecycle`.** The original was a Python (Flask) app that ran on your own PC. This version runs in the browser with nothing to install. The original repo's commit history was merged into LabTime.
 
