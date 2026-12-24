@@ -323,12 +323,16 @@ function openModal(name) {
 
   if (s.replacement) {
     body += `<div class="migration-section"><h4>Recommended Replacement</h4><div class="migration-card"><div class="rec-title">${s.replacement}</div><div class="rec-desc">${s.migrationNotes || ''}</div></div></div>`;
+  } else if (s.migrationNotes) {
+    body += `<div class="migration-section"><h4>Notes</h4><div class="migration-card"><div class="rec-desc">${s.migrationNotes}</div></div></div>`;
   }
   if (s.migrationSteps && s.migrationSteps.length) {
     body += `<div class="migration-section"><h4>Migration Steps</h4><ol style="padding-left:18px;font-size:0.85rem;line-height:1.8;color:var(--text-secondary)">`;
     s.migrationSteps.forEach(step => { body += `<li>${step}</li>`; });
     body += `</ol></div>`;
   }
+  const sourceLink = s.sourceUrl ? ` <a href="${s.sourceUrl}" target="_blank" rel="noopener" style="color:inherit">Source</a>` : '';
+  body += `<p style="margin-top:16px;font-size:0.8rem;color:var(--text-secondary)">${s.checkedOn ? `Support status checked ${s.checkedOn}.${sourceLink}` : 'Support status not yet checked against Microsoft.'}</p>`;
 
   document.getElementById('modalBody').innerHTML = body;
   document.getElementById('modalOverlay').classList.add('active');
