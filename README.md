@@ -12,18 +12,19 @@ Runbooks and fixes from an EVE-NG Pro home lab: what broke, why, and the exact c
 
 **[Browse the guides on the site](https://ws360.github.io/LabTime/)** · [Add a guide](#add-a-guide)
 
-**A Workstation360 project** · [LabTime](https://ws360.github.io/LabTime/) · [Linux-Flags](https://ws360.github.io/Linux-Flags/)
+**A Workstation360 project** · [LabTime](https://ws360.github.io/LabTime/) · [Linux-Flags](https://ws360.github.io/Linux-Flags/) · [LifeCycle](https://ws360.github.io/LifeCycle/)
 
 ## The Workstation360 family
 
-LabTime and Linux-Flags are both built and maintained by **Workstation360 (WS360)**. They share the same lɪnʊksForge app.
+LabTime, Linux-Flags and LifeCycle are all built and maintained by **Workstation360 (WS360)**. LabTime includes both apps, and the other two each publish one of them on its own.
 
 | Project | What it is | Site | Repo |
 |---|---|---|---|
 | **LabTime** | Workstation360's lab documentation hub: hands-on Linux and cloud lab guides (lɪnʊksCave, cloudCave), with lɪnʊksForge and Microsoft Azure Lifecycle Manager built in. | [ws360.github.io/LabTime](https://ws360.github.io/LabTime/) | [ws360/LabTime](https://github.com/ws360/LabTime) |
 | **Linux-Flags** | lɪnʊksForge on its own: the rsync, tar, cp & scp command builder as a standalone app. | [ws360.github.io/Linux-Flags](https://ws360.github.io/Linux-Flags/) | [ws360/Linux-Flags](https://github.com/ws360/Linux-Flags) |
+| **LifeCycle** | Microsoft Azure Lifecycle Manager on its own: which Azure services are retiring, when support ends and what to move to. | [ws360.github.io/LifeCycle](https://ws360.github.io/LifeCycle/) | [ws360/LifeCycle](https://github.com/ws360/LifeCycle) |
 
-lɪnʊksForge is developed here in LabTime and published to Linux-Flags automatically (see [Publishing](#publishing)).
+Both apps are developed here in LabTime. lɪnʊksForge is published to Linux-Flags and Microsoft Azure Lifecycle Manager to LifeCycle automatically (see [Publishing](#publishing)).
 
 ## Guides
 
@@ -98,7 +99,9 @@ One-time setup: **Settings → Pages → Build and deployment → Source: GitHub
 
 `.github/workflows/sync-flagforge.yml` runs when `flagforge.html` or `content/flagforge-*.md` changes on `main`: it copies lɪnʊksForge to [Linux-Flags](https://github.com/ws360/Linux-Flags) (`index.html` and `docs/`). Edit lɪnʊksForge here, not in Linux-Flags. It needs the `LINUX_FLAGS_TOKEN` secret: a fine-grained token for ws360/Linux-Flags with **Contents: Read and write**.
 
-`.github/workflows/check-azure-updates.yml` runs every Monday: it reads Microsoft's Azure Updates feed, updates [Microsoft Azure Lifecycle Manager](azure-lifecycle/README.md) and republishes the site. Notices that need a person are opened as an issue. It needs no secret.
+`.github/workflows/check-azure-updates.yml` runs every Monday: it reads Microsoft's Azure Updates feed, updates [Microsoft Azure Lifecycle Manager](azure-lifecycle/README.md) and republishes the site, then starts the sync below. Notices that need a person are opened as an issue. It needs no secret.
+
+`.github/workflows/sync-lifecycle.yml` runs when `azure-lifecycle.html` or `content/azure-lifecycle-*.md` changes on `main`, and after a weekly check that saved something: it copies Microsoft Azure Lifecycle Manager to [LifeCycle](https://github.com/ws360/LifeCycle) (`index.html` and `docs/`). Edit the app here, not in LifeCycle. It needs the `LIFECYCLE_TOKEN` secret: a fine-grained token for ws360/LifeCycle with **Contents: Read and write**.
 
 `.github/workflows/update-about.yml` runs when a guide changes on `main`: it rebuilds the repo's **About** description from each guide's `about:` label (`tools/build_about.py`) and updates it on GitHub if it changed. It needs the `LABTIME_ABOUT_TOKEN` secret: a fine-grained token for ws360/LabTime with **Administration: Read and write**.
 
@@ -112,4 +115,4 @@ Code is under the [MIT License](LICENSES/MIT.txt). Guides are under [CC BY-NC 4.
 
 ---
 
-© Workstation360 (WS360) · [LabTime](https://ws360.github.io/LabTime/) · [Linux-Flags](https://ws360.github.io/Linux-Flags/)
+© Workstation360 (WS360) · [LabTime](https://ws360.github.io/LabTime/) · [Linux-Flags](https://ws360.github.io/Linux-Flags/) · [LifeCycle](https://ws360.github.io/LifeCycle/)

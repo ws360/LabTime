@@ -2,7 +2,8 @@ name: Check Microsoft for Azure updates
 
 # Keeps Microsoft Azure Lifecycle Manager current: reads Microsoft's Azure Updates feed,
 # updates azure-lifecycle/services.json and azure-lifecycle.html on main, and
-# republishes the site. Needs no secret.
+# republishes the site. It also starts sync-lifecycle.yml, which copies the app to
+# ws360/LifeCycle. This workflow itself needs no secret.
 
 on:
   schedule:
@@ -40,7 +41,7 @@ jobs:
     permissions:
       contents: write   # save the updated list
       issues: write     # open the report
-      actions: write    # start pages.yml: a push made by a workflow doesn't start it
+      actions: write    # start pages.yml and sync-lifecycle.yml: a push made by a workflow doesn't start them
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -61,6 +62,7 @@ jobs:
           git pull --rebase origin main
           git push origin HEAD:main
           gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main
+          gh workflow run sync-lifecycle.yml --repo "$GITHUB_REPOSITORY" --ref main
       - name: Open a report if there is something to read
         run: |
           [ -s "$RUNNER_TEMP/report.md" ] || exit 0

@@ -2,7 +2,7 @@
 
 `azure@d'Forge:~#`
 
-**Which Azure services are current, which are retiring, when support ends and what to move to.** A single-page web app, shown on the site at [d'Forge / Microsoft Azure Lifecycle Manager](https://ws360.github.io/LabTime/#doc-azure-lifecycle).
+**Which Azure services are current, which are retiring, when support ends and what to move to.** A single-page web app, shown on the site at [d'Forge / Microsoft Azure Lifecycle Manager](https://ws360.github.io/LabTime/#doc-azure-lifecycle) and on its own at [LifeCycle](https://ws360.github.io/LifeCycle/).
 
 > **Moved from `ws360/azure-lifecycle`.** The original was a Python (Flask) app that ran on your own PC. This version runs in the browser with nothing to install. The original repo's commit history was merged into LabTime.
 
@@ -32,6 +32,10 @@ The scripts use only the Python standard library.
    ```
 
 A service changes to "Support ended" by itself the day after its date. Risk levels and days left are worked out when the page opens.
+
+## Copy in LifeCycle
+
+[`sync-lifecycle.yml`](../.github/workflows/sync-lifecycle.yml) copies the app and its guides to [ws360/LifeCycle](https://github.com/ws360/LifeCycle) whenever they change. Edit them here, not there.
 
 ## Weekly check
 
