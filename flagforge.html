@@ -55,7 +55,7 @@ h1{font:700 clamp(30px,4vw,44px)/1.05 "Inter Tight",Inter,sans-serif;letter-spac
 @keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 main{max-width:1760px;margin:auto;padding:24px max(3vw,16px) 96px;display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
 .build{background:var(--g);color:#fff;border-radius:14px;padding:clamp(16px,2.4vw,26px)}
-@media(min-width:900px){main{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}.build{position:sticky;top:calc(var(--hh,0px) + 16px);max-height:calc(100vh - var(--hh,0px) - 32px);overflow:auto}}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}.build{position:sticky;top:calc(var(--hh,0px) + 16px);max-height:calc(100vh - var(--hh,0px) - var(--fh,0px) - 32px);overflow:auto}}
 .cmdbox{background:var(--deep);border-radius:10px;padding:18px 18px 14px}
 #cmd{display:block;font:500 clamp(18px,2.1vw,23px)/1.6 var(--mono);color:var(--lime);overflow-wrap:anywhere;margin:0}
 #cmd .pr,.cl .pr{color:#5fa58f;user-select:none}
@@ -140,14 +140,15 @@ h2{font:700 20px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 10px;letter-spaci
 .term{margin:12px 0 0;background:var(--deep);border-radius:8px;padding:12px 14px;font:13.5px/1.55 var(--mono);color:#e2efe9;overflow-x:auto;white-space:pre;min-height:3.4em}
 .term.dots{white-space:pre-wrap;overflow-wrap:anywhere}
 .cap{font-size:13px;color:var(--pale);margin:6px 0 0}
-.mini{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--g);color:var(--lime);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:none;align-items:center;gap:12px}
+.mini{position:fixed;left:0;right:0;bottom:var(--fh,0px);z-index:5;background:var(--g);color:var(--lime);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:none;align-items:center;gap:12px}
 .mini code{flex:1;font:14px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mini.show{display:flex}
 @media(min-width:900px){.mini.show{display:none}}
 /* Site footer (same as LabTime's). Shown when the app is opened on its own; LabTime's page already has one around the embed.
-   It sits at the end of the page, not pinned, so it never covers the command panel or the bottom command bar. */
+   Pinned to the bottom like LabTime's. Its height (--fh, set by script) is kept clear: the command panel ends above it on
+   wide screens, and the phone command bar sits just above it. */
 .embedded .sitefoot{display:none}
-.sitefoot{margin-top:40px;background:var(--bg);border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+.sitefoot{position:sticky;bottom:0;z-index:6;margin-top:40px;background:var(--bg);border-top:1px solid var(--line);color:var(--mut);font-size:14px;box-shadow:0 -6px 18px light-dark(rgba(15,26,23,.06),rgba(0,0,0,.35))}
 .sf-in-wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px 24px;padding:8px max(3vw,16px)}
 .sf-site a{color:var(--ink);font-weight:600;text-decoration:none}.sf-site a:hover{color:var(--selb);text-decoration:underline}
 .sf-author{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
@@ -157,7 +158,7 @@ h2{font:700 20px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 10px;letter-spaci
 .sf-in:hover{border-color:light-dark(#0a66c2,#70b5f9);color:light-dark(#0a66c2,#70b5f9)}
 .sf-links{justify-self:end;text-align:right}
 .sf-links a{color:var(--mut)}.sf-links a:hover{color:var(--selb)}
-@media(max-width:900px){.sf-in-wrap{grid-template-columns:minmax(0,1fr);justify-items:center;padding-bottom:72px}.sf-site,.sf-links{display:none}}
+@media(max-width:900px){.sf-in-wrap{grid-template-columns:minmax(0,1fr);justify-items:center}.sf-site,.sf-links{display:none}}
 @media(prefers-reduced-motion:reduce){.top{transition:none}.shake{animation:none}.tk,.switch i,.switch i::after{transition:none}}
 </style>
 </head>
@@ -209,6 +210,8 @@ h2{font:700 20px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 10px;letter-spaci
   <span class="sf-author">Built and tested by <b>Victor Fasanya</b><a class="sf-in" href="https://www.linkedin.com/in/victor-fasanya-a6675522" target="_blank" rel="noopener noreferrer" aria-label="Victor Fasanya on LinkedIn (opens in a new tab)"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></span>
   <span class="sf-links"><a href="https://ws360.github.io/LabTime/#library">All guides</a> · <a href="https://github.com/ws360/LabTime" target="_blank" rel="noopener noreferrer">ws360/LabTime</a></span>
 </div></footer>
+<script>/* --fh: the pinned footer's height (0 when hidden), kept clear by the command panel and the phone command bar */
+(()=>{const f=document.querySelector(".sitefoot"),r=document.documentElement,set=()=>r.style.setProperty("--fh",(f&&f.offsetParent!==null?f.offsetHeight:0)+"px");set();addEventListener("resize",set);if(window.ResizeObserver&&f)new ResizeObserver(set).observe(f)})();</script>
 <div class="mini" id="mini" aria-hidden="true"><code id="minicmd"></code><button class="btn" id="copy2">Copy</button></div>
 <script>
 {
