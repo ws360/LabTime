@@ -20,7 +20,7 @@ You need Git and Python. Tested with Python 3.12. In PowerShell:
 ```powershell
 cd "$HOME\Documents\GitHub"
 git clone https://github.com/ws360/azure-lifecycle.git
-cd "azure-lifecycle\Azure Technology\azure-lifecycle"
+cd azure-lifecycle
 py -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe app.py
@@ -31,7 +31,7 @@ Open http://127.0.0.1:5000. Press **Ctrl+C** in PowerShell to stop the app.
 After the first time, you only need:
 
 ```powershell
-cd "$HOME\Documents\GitHub\azure-lifecycle\Azure Technology\azure-lifecycle"
+cd "$HOME\Documents\GitHub\azure-lifecycle"
 .\.venv\Scripts\python.exe app.py
 ```
 
@@ -48,7 +48,7 @@ Days remaining are counted from today each time the page loads.
 
 ## Update the service list
 
-Edit `Azure Technology/azure-lifecycle/models/services.py`, then restart the app. Each service has a name, category, description, status, dates, replacement, migration notes and steps. Dates use `YYYY-MM-DD`.
+Edit `models/services.py`, then restart the app. Each service has a name, category, description, status, dates, replacement, migration notes and steps. Dates use `YYYY-MM-DD`.
 
 When you check a date, set `source_url` to the Microsoft page and `checked_on` to the day you checked. Both appear in the service's detail panel and the CSV export.
 
@@ -56,7 +56,7 @@ A service switches to `End of Life` on its own the day after its support date pa
 
 You can also change a status in the app, but that is not saved. It resets when you reload the page.
 
-To check your edits, run this from the `azure-lifecycle` app folder:
+To check your edits, run this from the `azure-lifecycle` folder:
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover tests
@@ -76,8 +76,6 @@ Optional environment variables:
 The defaults are for your own computer only. Before hosting it for others, turn debug mode off, set `SECRET_KEY` and use a production web server.
 
 ## Files
-
-All under `Azure Technology/azure-lifecycle/`:
 
 | Path | Contents |
 |---|---|
