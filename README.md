@@ -2,7 +2,7 @@
 
 A small Flask web app that tracks Azure services through their lifecycle: which are generally available, deprecated or at end of life, when support ends, and what to move to.
 
-> **Check dates with Microsoft before acting on them.** The service list is entered by hand in `models/services.py`. It does not update itself from Azure. Every deprecated and end-of-life entry, and every service added in the December 2026 expansion, was checked on December 23, 2026, mostly against Microsoft pages. Most of the original services listed as generally available, and most preview and launch dates, have **not** been checked. A blank launch date means it has not been looked up.
+> **Check dates with Microsoft before acting on them.** The service list is entered by hand in `models/services.py`. A weekly check adds retirement dates that Microsoft announces for whole services (see [Automatic updates](#automatic-updates)). Every deprecated and end-of-life entry, and every service added in the December 2026 expansion, was checked on December 23, 2026, mostly against Microsoft pages. Most of the original services listed as generally available, and most preview and launch dates, have **not** been checked. A blank launch date means it has not been looked up.
 
 ## What it does
 
@@ -46,6 +46,30 @@ cd "$HOME\Documents\GitHub\azure-lifecycle"
 
 Days remaining are counted from today each time the page loads.
 
+## Automatic updates
+
+Every Monday at about 6:17 AM Central (7:17 AM in summer), a GitHub job reads Microsoft's [Azure Updates](https://azure.microsoft.com/updates) feed. It runs on GitHub, so your PC can be off.
+
+| What Microsoft announces | What happens |
+|---|---|
+| A whole service in the list retires, with an exact date | Its status, date and source link change in the app |
+| A retirement date in the list changes | The date changes in the app |
+| A preview service in the list becomes generally available | Its status changes in the app |
+| One feature, version or region retires, or no exact date is given | Listed in a GitHub issue for you to read |
+| A service that is not in the list launches | Listed in the same issue, so you can decide whether to add it |
+
+The job saves changes straight to `main`, in `data/updates.json`, after the tests pass. It never edits `services.py`. If nothing needs reading, it opens no issue.
+
+**Get the latest on your PC:** double-click `start.bat`. It downloads the newest data, then starts the app. The dashboard shows the date of the last check.
+
+**Run it now:** on GitHub, open **Actions**, choose **Check Microsoft for Azure updates**, then **Run workflow**. To preview from PowerShell without saving anything:
+
+```powershell
+.\.venv\Scripts\python.exe tools\check_updates.py --dry-run
+```
+
+**Undo a change:** correct the service in `services.py` and set its `checked_on` to today. The more recent check wins.
+
 ## Update the service list
 
 Edit `models/services.py`, then restart the app. Each service has a name, category, description, status, dates, replacement, migration notes and steps. Dates use `YYYY-MM-DD`.
@@ -82,6 +106,10 @@ The defaults are for your own computer only. Before hosting it for others, turn 
 | `app.py` | Starts the app |
 | `config.py` | Settings |
 | `models/services.py` | The service list |
+| `data/` | Changes found by the weekly check, and when it last ran |
+| `tools/check_updates.py` | The weekly check |
+| `.github/workflows/` | The schedule for the weekly check |
+| `start.bat` | Gets the latest data, then starts the app |
 | `routes/main.py` | Page, `/api/services` and `/api/export` |
 | `tests/` | Checks for dates, statuses and duplicate names |
 | `templates/`, `static/` | Page layout, styles and scripts |
