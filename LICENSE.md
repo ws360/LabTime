@@ -15,7 +15,7 @@ The "In short" column is a summary. The linked license texts are what apply.
 
 ## Names, logos and images
 
-The LabTime, CloudCave, d'Forge, lɪnʊksForge (formerly FlagForge), Linux-Flags, LifeCycle, Microsoft Azure Lifecycle Manager and Workstation360 names and logos, and all other images in `assets/`, are not covered by the licenses above. Ask before reusing them.
+The LabTime, CloudCave, d'Forge, lɪnʊksForge (formerly FlagForge), Linux-Flags, Technology Lifecycle, Microsoft Azure Lifecycle Manager and Workstation360 names and logos, and all other images in `assets/`, are not covered by the licenses above. Ask before reusing them.
 
 Azure is a trademark of Microsoft. The EVE-NG, LocalStack and Kali logos and artwork, and any other third-party names and marks, belong to their owners. They appear only to identify those products, which do not endorse this project.
 
