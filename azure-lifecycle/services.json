@@ -628,6 +628,15 @@
   "checkedOn": "2026-12-23"
  },
  {
+  "name": "Azure Compute Spot plus",
+  "category": "Compute",
+  "description": "An enhanced tier of Azure Spot Virtual Machines, bringing greater runtime consistency and earlier eviction signals to interruption-tolerant workloads.",
+  "status": "Preview",
+  "previewDate": "2026-11-17",
+  "sourceUrl": "https://azure.microsoft.com/updates?id=581145",
+  "checkedOn": "2026-12-25"
+ },
+ {
   "name": "Azure Container Apps",
   "category": "Compute",
   "description": "Serverless container platform for running microservices and containerized applications with built-in autoscaling.",
