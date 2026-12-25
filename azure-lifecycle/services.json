@@ -1918,6 +1918,15 @@
   "checkedOn": "2026-12-23"
  },
  {
+  "name": "Azure Infrastructure Resiliency Manager",
+  "category": "Management",
+  "description": "Offering a unified, goal-driven experience to strengthen application resiliency across Azure.",
+  "status": "GA",
+  "gaDate": "2026-11-17",
+  "sourceUrl": "https://azure.microsoft.com/updates?id=580748",
+  "checkedOn": "2026-12-25"
+ },
+ {
   "name": "Azure Lighthouse",
   "category": "Management",
   "description": "Cross-tenant management platform enabling service providers to manage customer Azure resources at scale.",
