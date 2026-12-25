@@ -14,6 +14,7 @@
 | `azure-lifecycle/services.json` | The service list. **Edit this one.** |
 | `azure-lifecycle/catalog.py` | Checks `services.json` for mistakes and puts it into the app |
 | `azure-lifecycle/check_updates.py` | The weekly check of Microsoft's feed |
+| `azure-lifecycle/new_services.py` | Opens a pull request for each possible new service |
 | `azure-lifecycle/check_state.json` | When the feed was last read |
 | `azure-lifecycle/test_azure_lifecycle.py` | Tests |
 | `content/azure-lifecycle-*.md` | The guide pages on the site |
@@ -47,6 +48,12 @@ A service changes to "Support ended" by itself the day after its date. Risk leve
 | A retirement date in the list changes | The app updates |
 | A preview service in the list becomes generally available | The app updates |
 | One feature, version or region retires, or no exact date is given | Listed in an issue to read |
-| A service that is not in the list launches | Suggested in the same issue |
+| A service that is not in the list launches or enters preview | A pull request with a draft entry. Merge it to add the service, or close it if it's only a feature |
+
+**New services need one setting:** in LabTime, **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**. While it's off, they are listed in the issue instead.
+
+When a change to `services.json` is merged, the workflow puts it in the app and republishes the site.
+
+To look further back, enter a date such as `2026-11-01` when you run the workflow by hand.
 
 Preview what it would do, without saving: `python3 azure-lifecycle/check_updates.py --dry-run`
