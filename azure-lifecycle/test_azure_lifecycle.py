@@ -157,6 +157,17 @@ class NewServiceTests(unittest.TestCase):
         self.assertEqual(order, sorted(order))
 
 
+class TypedDateTests(unittest.TestCase):
+    def test_everyday_formats(self):
+        for text in ("2026-11-01", "2026-11-1", " 2026-11-01 ", "`2026-11-01`", "2026/11/1", "11/1/2026", "11-01-2026", "Nov 1, 2026", "November 1 2026"):
+            self.assertEqual(cu.typed_date(text), date(2026, 11, 1), text)
+
+    def test_nonsense_is_refused(self):
+        for text in ("last month", "2026-13-01", "2026-02-30", "11/26", "2099-01-01"):
+            with self.assertRaises(cu.argparse.ArgumentTypeError, msg=text):
+                cu.typed_date(text)
+
+
 class CatalogTests(unittest.TestCase):
     def test_services_file_is_sound(self):
         self.assertEqual(catalog.problems(catalog.read(catalog.SERVICES_FILE)), [])

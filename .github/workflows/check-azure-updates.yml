@@ -15,7 +15,7 @@ on:
   workflow_dispatch:         # "Run workflow" button for a manual check
     inputs:
       since:
-        description: "Look back to this date, such as 2026-11-01 (optional)"
+        description: "Look back to this date, such as 2026-11-01 (leave empty for a normal check)"
         required: false
   push:                      # a merged change to the list: put it in the app
     branches: [main]

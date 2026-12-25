@@ -234,10 +234,33 @@ def report(changes: list[dict], to_read: list[dict]) -> str:
     return "\n".join(lines) or "Nothing new.\n"
 
 
+def typed_date(text: str) -> date:
+    """A date as people type it: 2026-11-01, 2026-11-1, 11/1/2026 or Nov 1, 2026."""
+    text = text.strip(" `'\"")
+    if m := re.fullmatch(r"(20\d\d)[-/.](\d{1,2})[-/.](\d{1,2})", text):
+        year, month, day = m.groups()
+    elif m := re.fullmatch(r"(\d{1,2})[-/.](\d{1,2})[-/.](20\d\d)", text):      # US order: month first
+        month, day, year = m.groups()
+    elif found := find_dates(text):
+        return check_past(found[0])
+    else:
+        raise argparse.ArgumentTypeError(f"can't read the date {text!r}. Type it like 2026-11-01")
+    try:
+        return check_past(date(int(year), int(month), int(day)))
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"{text!r} isn't a real date. Type it as year-month-day, like 2026-11-01") from None
+
+
+def check_past(day: date) -> date:
+    if day > date.today():
+        raise argparse.ArgumentTypeError(f"{day} is in the future")
+    return day
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--dry-run", action="store_true", help="save nothing")
-    parser.add_argument("--since", type=date.fromisoformat, help="look back to this date (YYYY-MM-DD)")
+    parser.add_argument("--since", type=typed_date, help="look back to this date, such as 2026-11-01")
     parser.add_argument("--drafts", type=Path, help="write possible new services here, for new_services.py")
     parser.add_argument("--report", type=Path, help="write the report here if there is anything to tell")
     args = parser.parse_args()
