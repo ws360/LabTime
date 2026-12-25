@@ -4,11 +4,23 @@ name: Check Microsoft for Azure updates
 # updates azure-lifecycle/services.json and azure-lifecycle.html on main, and
 # republishes the site. It also starts sync-lifecycle.yml, which copies the app to
 # ws360/Technology-Lifecycle. This workflow itself needs no secret.
+#
+# Possible new services get a pull request each, for a person to merge or close. That
+# needs Settings > Actions > General > "Allow GitHub Actions to create and approve pull
+# requests". While it's off, they're listed in the report issue instead.
 
 on:
   schedule:
     - cron: "17 12 * * 1"   # Mondays at 12:17 UTC: 6:17 AM Central, 7:17 AM in summer
   workflow_dispatch:         # "Run workflow" button for a manual check
+    inputs:
+      since:
+        description: "Look back to this date, such as 2026-11-01 (optional)"
+        required: false
+  push:                      # a merged change to the list: put it in the app
+    branches: [main]
+    paths:
+      - azure-lifecycle/services.json
   pull_request:              # tests changes, and saves nothing
     paths:
       - azure-lifecycle/**
@@ -30,17 +42,48 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+      - name: Put the list in the page     # so a pull request only needs to change services.json
+        run: python3 azure-lifecycle/catalog.py
       - run: python3 -m unittest discover azure-lifecycle
       - name: Read Microsoft's live feed without saving
         run: python3 azure-lifecycle/check_updates.py --dry-run
 
+  publish:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write   # save the rebuilt page
+      actions: write    # start pages.yml and sync-lifecycle.yml
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Put the list in the page
+        run: |
+          python3 azure-lifecycle/catalog.py
+          python3 -m unittest discover azure-lifecycle
+      - name: Save and republish
+        run: |
+          git diff --quiet -- azure-lifecycle.html && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Microsoft Azure Lifecycle Manager: rebuild the page from services.json" -- azure-lifecycle.html
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main
+          gh workflow run sync-lifecycle.yml --repo "$GITHUB_REPOSITORY" --ref main
+
   update:
-    if: github.event_name != 'pull_request'
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: write   # save the updated list
       issues: write     # open the report
+      pull-requests: write   # suggest new services
       actions: write    # start pages.yml and sync-lifecycle.yml: a push made by a workflow doesn't start them
     env:
       GH_TOKEN: ${{ github.token }}
@@ -49,7 +92,9 @@ jobs:
         with:
           ref: main
       - name: Check Microsoft's feed
-        run: python3 azure-lifecycle/check_updates.py --report "$RUNNER_TEMP/report.md"
+        env:
+          SINCE: ${{ inputs.since }}
+        run: python3 azure-lifecycle/check_updates.py --drafts "$RUNNER_TEMP/drafts.json" --report "$RUNNER_TEMP/report.md" ${SINCE:+--since "$SINCE"}
       - name: Test the result
         run: python3 -m unittest discover azure-lifecycle
       - name: Save and republish
@@ -63,6 +108,12 @@ jobs:
           git push origin HEAD:main
           gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main
           gh workflow run sync-lifecycle.yml --repo "$GITHUB_REPOSITORY" --ref main
+      - name: Open a pull request for each possible new service
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --quiet origin main
+          python3 azure-lifecycle/new_services.py "$RUNNER_TEMP/drafts.json" --report "$RUNNER_TEMP/report.md"
       - name: Open a report if there is something to read
         run: |
           [ -s "$RUNNER_TEMP/report.md" ] || exit 0

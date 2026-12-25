@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import catalog
 import check_updates as cu
+import new_services as ns
 
 TODAY = date(2026, 12, 23)
 
@@ -92,7 +93,7 @@ class MatchTests(unittest.TestCase):
     def test_new_services_are_suggested_but_features_are_not(self):
         def kinds(title):
             return [i["kind"] for i in cu.review([{**notice(title, "2027-June", tags=("Features",)), "availabilities": []}], TODAY)[2]]
-        self.assertEqual(kinds("Generally Available: Azure Infrastructure Resiliency Manager"), ["new"])
+        self.assertEqual(kinds("Generally Available: Azure Imaginary Weather Station"), ["new"])      # invented, so it never joins the list
         for title in ("Generally Available: Azure Cosmos DB Shell", "Generally Available: Terraform support for Azure HorizonDB ",
                       "Generally Available: Azure HorizonDB now available in 15 regions", "Generally Available: Azure SQL updates for June"):
             self.assertEqual(kinds(title), [], title)
@@ -101,6 +102,59 @@ class MatchTests(unittest.TestCase):
         text = cu.report([], [{"title": "Hi @ws360 [x](http://evil.example)", "link": "https://azure.microsoft.com/updates?id=1", "kind": "new"}])
         self.assertNotIn("@ws360", text)
         self.assertNotIn("[x](", text)
+
+
+class NewServiceTests(unittest.TestCase):
+    """Three real notices, with Microsoft's wording shortened."""
+
+    def draft(self, title, text, categories=(), products=(), created="2026-11-17T16:00:00Z"):
+        item = {"id": "580748", "title": title, "description": text, "tags": ["Features"], "productCategories": list(categories),
+                "products": list(products), "created": created, "modified": created, "availabilities": []}
+        found = [i for i in cu.review([item], TODAY)[2] if i["kind"] == "new"]
+        return found[0]["draft"] if found else None
+
+    def setUp(self):
+        self.saved = cu.CATALOG, cu.KNOWN
+        cu.CATALOG = {k: v for k, v in cu.CATALOG.items() if k not in ("infrastructure resiliency manager", "multicloud interconnect")}
+        cu.KNOWN = cu.KNOWN - {"infrastructure resiliency manager", "multicloud interconnect"}
+
+    def tearDown(self):
+        cu.CATALOG, cu.KNOWN = self.saved
+
+    def test_generally_available(self):
+        d = self.draft("Generally Available: Azure Infrastructure Resiliency Manager",
+                       "<p>Azure Infrastructure Resiliency Manager is now generally available, offering a unified experience to strengthen resiliency across Azure. More.</p>")
+        self.assertEqual(d["entry"], {
+            "name": "Azure Infrastructure Resiliency Manager", "category": "Management", "status": "GA", "gaDate": "2026-11-17",
+            "description": "Offering a unified experience to strengthen resiliency across Azure.",
+            "sourceUrl": "https://azure.microsoft.com/updates?id=580748", "checkedOn": "2026-12-23"})
+        self.assertFalse(d["categoryFound"])
+
+    def test_preview(self):
+        d = self.draft("Public Preview: Azure Multicloud Interconnect",
+                       "Announcing the public preview of Azure Multicloud Interconnect, a managed service that provides private connectivity between clouds.",
+                       ["Hybrid + multicloud", "Networking"], ["Azure ExpressRoute"])
+        self.assertEqual((d["entry"]["status"], d["entry"]["previewDate"], d["entry"]["category"]), ("Preview", "2026-11-17", "Networking"))
+        self.assertEqual(d["entry"]["description"], "A managed service that provides private connectivity between clouds.")
+        self.assertIn("Azure ExpressRoute", ns.body(d, cu.safe))
+
+    def test_versions_are_not_services(self):
+        for title in ("Generally Available: Azure Linux 4.0", "Public Preview: Azure Payments HSM v2", "Generally Available: Azure MCP Server 3.0"):
+            self.assertIsNone(self.draft(title, "Text."), title)
+
+    def test_description_starts_cleanly(self):
+        self.assertEqual(cu.summary("Azure Compute Spot plus, now in public preview, is an enhanced tier of Azure Spot Virtual Machines.", "Azure Compute Spot plus"),
+                         "An enhanced tier of Azure Spot Virtual Machines.")
+
+    def test_long_text_is_cut_at_a_word(self):
+        text = cu.summary("Azure Thing helps teams " + "do many useful things " * 20, "Azure Thing")
+        self.assertTrue(len(text) <= 201 and text.endswith("…"), text)
+
+    def test_entry_goes_in_its_alphabetical_place(self):
+        d = self.draft("Generally Available: Azure Infrastructure Resiliency Manager", "It helps you plan for outages across Azure regions.")
+        services = ns.insert(catalog.read(catalog.SERVICES_FILE), d["entry"])
+        order = [(s["category"].lower(), s["name"].lower()) for s in services]
+        self.assertEqual(order, sorted(order))
 
 
 class CatalogTests(unittest.TestCase):

@@ -126,8 +126,48 @@ def may_be_new_service(name: str) -> bool:
         return False
     if re.search(r"\b(?:in|for|on|with|now|support|supports|via|from|to|and|updates?|sdk)\b", name, re.I):
         return False
+    if re.search(r"\bv?\d+(?:\.\d+)*$", name, re.I):      # "Azure Linux 4.0" is a version
+        return False
     padded = f" {key(name)} "
     return not any(f" {known} " in padded for known in KNOWN)
+
+
+# Microsoft's categories, most telling first: it also tags many services with broad ones, such as Internet of Things.
+CATEGORIES = [("Databases", "Database"), ("Identity", "Identity"), ("Storage", "Storage"), ("Networking", "Networking"),
+              ("Integration", "Integration"), ("AI + machine learning", "AI/ML"), ("Analytics", "Analytics"),
+              ("Security", "Security"), ("DevOps", "DevOps"), ("Developer tools", "DevOps"),
+              ("Management and governance", "Management"), ("Migration", "Management"), ("Compute", "Compute"),
+              ("Containers", "Compute"), ("Virtual desktop infrastructure", "Compute"), ("Web", "Compute"),
+              ("Mobile", "Compute"), ("Hybrid + multicloud", "Management"), ("Internet of Things", "IoT"), ("Media", "Media")]
+AVAILABLE = r"(?:generally available|in (?:public )?preview|available(?: in (?:public )?preview)?)"
+
+
+def summary(text: str, name: str) -> str:
+    """The first sentence that says what the service is, without "is now generally available"."""
+    text, who = clean(text), re.escape(name)
+    for sentence in re.split(r"(?<=[.!?])\s+", text):
+        for lead in (rf"^(?:the )?{who},? (?:is )?now {AVAILABLE}\s*[,.:!]?\s*(?:(?:and|which|it) )?(?:is )?",
+                     rf"^(?:we.re excited to announce|announcing|today we.re announcing) (?:the )?(?:public preview|general availability|preview) of {who}\s*[,.:!]?\s*",
+                     rf"^{who} is "):
+            sentence = re.sub(lead, "", sentence, flags=re.I)
+        if len(sentence) >= 30:
+            break
+    if len(sentence) > 200:
+        sentence = sentence[:200].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+    return sentence[:1].upper() + sentence[1:]
+
+
+def draft_entry(item: dict, name: str, stage: str, today: date) -> dict:
+    """What new_services.py puts in a pull request for a person to check."""
+    given = item.get("productCategories") or []
+    category = next((ours for theirs, ours in CATEGORIES if theirs in given), None)
+    released = stage == "generally available"
+    entry = {"name": name, "category": category or "Management",
+             "description": summary(item.get("description"), name) or name,
+             "status": "GA" if released else "Preview",
+             "gaDate" if released else "previewDate": item["created"][:10],
+             "sourceUrl": f"https://azure.microsoft.com/updates?id={item['id']}", "checkedOn": today.isoformat()}
+    return {"entry": entry, "categoryFound": bool(category), "products": [clean(p) for p in item.get("products") or []]}
 
 
 # ── Deciding what to do ──
@@ -161,7 +201,8 @@ def review(items: list[dict], today: date):
                                          "sourceUrl": link, "checkedOn": today.isoformat()}
                 changes.append({**note, "service": service["name"], "before": "Preview", "after": "Generally available"})
             elif not service and may_be_new_service(name):
-                to_read.append({**note, "kind": "new"})
+                to_read[:] = [i for i in to_read if key(i.get("name", "")) != key(name)]      # a later notice replaces an earlier one
+                to_read.append({**note, "kind": "new", "name": name, "draft": draft_entry(item, name, stage, today)})
     latest = {c["service"]: c for c in changes}      # a later notice replaces an earlier one
     return updates, list(latest.values()), to_read
 
@@ -184,7 +225,7 @@ def report(changes: list[dict], to_read: list[dict]) -> str:
         lines += [f"| {safe(c['service'])} | {c['before']} | {c['after']} | [Microsoft]({c['link']}) |" for c in changes]
         lines.append("")
     for kind, heading, text in (
-        ("new", "Possible new services", "Not in the app yet. Add the ones you want to `azure-lifecycle/services.json`."),
+        ("new", "Possible new services", "Not in the app yet. The weekly check opens a pull request for each one."),
         ("retirement", "Retirements to read", "These cover part of a service, a service not in the app, or give no exact date, so nothing was changed."),
     ):
         rows = [i for i in to_read if i["kind"] == kind]
@@ -197,6 +238,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--dry-run", action="store_true", help="save nothing")
     parser.add_argument("--since", type=date.fromisoformat, help="look back to this date (YYYY-MM-DD)")
+    parser.add_argument("--drafts", type=Path, help="write possible new services here, for new_services.py")
     parser.add_argument("--report", type=Path, help="write the report here if there is anything to tell")
     args = parser.parse_args()
 
@@ -211,8 +253,14 @@ def main():
 
     text = report(changes, to_read)
     print(f"Read {len(items)} notices since {since}, {len(fresh)} of them new.\n\n{text}")
+    new = [i for i in to_read if i["kind"] == "new"]
+    for i in new:
+        print(json.dumps(i["draft"]["entry"], indent=1, ensure_ascii=False))
+    if args.drafts:      # they get pull requests, so they stay out of the report
+        args.drafts.write_text(json.dumps([i["draft"] for i in new], ensure_ascii=False), encoding="utf-8")
+        to_read = [i for i in to_read if i["kind"] != "new"]
     if args.report and (changes or to_read):
-        args.report.write_text(text, encoding="utf-8")
+        args.report.write_text(report(changes, to_read), encoding="utf-8")
     if not args.dry_run:
         for service in SERVICES:
             service.update(updates.get(service["name"], {}))
