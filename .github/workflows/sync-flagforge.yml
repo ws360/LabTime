@@ -5,7 +5,7 @@ name: Sync lɪnʊksForge to Linux-Flags
 # edit FlagForge here, not in Linux-Flags (changes made there are overwritten).
 #
 #   LabTime                               ->  Linux-Flags
-#   flagforge.html                        ->  index.html
+#   flagforge.html                        ->  index.html  (footer repo link -> ws360/Linux-Flags)
 #   content/flagforge-overview.md         ->  docs/flagforge-overview.md
 #   content/flagforge-how-to-use.md       ->  docs/flagforge-how-to-use.md
 #   content/flagforge-app.md              ->  docs/flagforge-app.md  (embed path -> ../index.html)
@@ -64,6 +64,9 @@ jobs:
           dst=linux-flags
           mkdir -p "$dst/docs"
           cp "$src/flagforge.html" "$dst/index.html"
+          # The footer's repo link: point it at this site's own repo, not LabTime's.
+          sed -i 's#\(<a href="https://github\.com/ws360/\)LabTime\("[^>]*>ws360/\)LabTime</a>#\1Linux-Flags\2Linux-Flags</a>#' "$dst/index.html"
+          grep -q '>ws360/Linux-Flags</a>' "$dst/index.html" || { echo "::error::Footer repo link not found in index.html"; exit 1; }
           for f in overview how-to-use app; do
             cp "$src/content/flagforge-$f.md" "$dst/docs/flagforge-$f.md"
           done

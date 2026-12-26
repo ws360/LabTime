@@ -5,7 +5,7 @@ name: Sync Azure Lifecycle Manager to Technology Lifecycle
 # truth: edit the app here, not in Technology Lifecycle (changes made there are overwritten).
 #
 #   LabTime                                  ->  Technology-Lifecycle
-#   azure-lifecycle.html                     ->  index.html
+#   azure-lifecycle.html                     ->  index.html  (footer repo link -> ws360/Technology-Lifecycle)
 #   content/azure-lifecycle-overview.md      ->  docs/azure-lifecycle-overview.md
 #   content/azure-lifecycle-how-to-use.md    ->  docs/azure-lifecycle-how-to-use.md
 #   content/azure-lifecycle-app.md           ->  docs/azure-lifecycle-app.md  (embed path -> ../index.html)
@@ -70,6 +70,9 @@ jobs:
           dst=lifecycle
           mkdir -p "$dst/docs"
           cp "$src/azure-lifecycle.html" "$dst/index.html"
+          # The footer's repo link: point it at this site's own repo, not LabTime's.
+          sed -i 's#\(<a href="https://github\.com/ws360/\)LabTime\("[^>]*>ws360/\)LabTime</a>#\1Technology-Lifecycle\2Technology-Lifecycle</a>#' "$dst/index.html"
+          grep -q '>ws360/Technology-Lifecycle</a>' "$dst/index.html" || { echo "::error::Footer repo link not found in index.html"; exit 1; }
           for f in overview how-to-use app; do
             cp "$src/content/azure-lifecycle-$f.md" "$dst/docs/azure-lifecycle-$f.md"
           done
